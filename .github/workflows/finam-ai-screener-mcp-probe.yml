@@ -25,6 +25,6 @@ jobs:
 
       - name: Run read-only MCP and OAuth discovery
         env:
-          FINAM_MCP_ID: \${{ secrets.FINAM_MCP_ID }}
-          FINAM_MCP_TOKEN: \${{ secrets.FINAM_MCP_TOKEN }}
+          FINAM_MCP_ID: ${{ secrets.FINAM_MCP_ID }}
+          FINAM_MCP_TOKEN: ${{ secrets.FINAM_MCP_TOKEN }}
         run: python scripts/finam_ai_screener_mcp_probe.py
