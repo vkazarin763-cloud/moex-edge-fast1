@@ -8,6 +8,7 @@ be independently verified before total-return calculations are enabled.
 """
 from __future__ import annotations
 
+import json
 import re
 from datetime import date
 from typing import Callable
@@ -37,6 +38,21 @@ class FinamRequestError(RuntimeError):
         self.code = code[:40]
         self.detail = sanitize_error_detail(detail)
         super().__init__(self.code)
+
+
+def _deduplicate_events(events: list[dict]) -> tuple[list[dict], int]:
+    """Remove exact duplicate event payloads while retaining raw rows for audit."""
+    seen = set()
+    unique = []
+    duplicates_removed = 0
+    for event in events:
+        fingerprint = json.dumps(event, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+        if fingerprint in seen:
+            duplicates_removed += 1
+            continue
+        seen.add(fingerprint)
+        unique.append(event)
+    return unique, duplicates_removed
 
 
 def _date_params(prefix: str, value: date) -> dict[str, str]:
@@ -108,7 +124,7 @@ def fetch_event_pages(
                 }
                 payload = requester(f"{BASE}{endpoint}?{urlencode(params)}", token)
             if not isinstance(payload, dict) or not isinstance(payload.get(list_key), list):
-                return {"status": "INVALID_RESPONSE", "events": [], "pages": pages, "date_filter_mode": date_filter_mode}
+                return {"status": "INVALID_RESPONSE", "events": [], "raw_events": [], "raw_event_count": 0, "duplicate_events_removed": 0, "undated_event_count": 0, "pages": pages, "date_filter_mode": date_filter_mode}
             page = payload[list_key]
             events.extend(page)
             pages += 1
@@ -119,26 +135,32 @@ def fetch_event_pages(
             if has_next is None and len(page) < page_size:
                 break
             offset += len(page)
+        raw_events = list(events)
         if date_filter_mode == "local_fallback":
             events = [
-                event for event in events
+                event for event in raw_events
                 if _event_date(event) is None or start_date <= _event_date(event) <= end_date
             ]
+        unique_events, duplicates_removed = _deduplicate_events(events)
         return {
             "status": "OK" if pages < max_pages else "PAGE_LIMIT_REACHED",
-            "events": events,
+            "events": unique_events,
+            "raw_events": raw_events,
+            "raw_event_count": len(raw_events),
+            "duplicate_events_removed": duplicates_removed,
+            "undated_event_count": sum(_event_date(event) is None for event in raw_events),
             "pages": pages,
             "date_filter_mode": date_filter_mode,
         }
     except FinamRequestError as exc:
         return {
             "status": "UNAVAILABLE", "error_code": exc.code,
-            "error_detail": exc.detail, "events": [], "pages": pages,
+            "error_detail": exc.detail, "events": [], "raw_events": [], "raw_event_count": 0, "duplicate_events_removed": 0, "undated_event_count": 0, "pages": pages,
             "date_filter_mode": date_filter_mode,
         }
     except Exception as exc:
         code = str(exc).split(":", 1)[0][:40] or "REQUEST_FAILED"
-        return {"status": "UNAVAILABLE", "error_code": code, "events": [], "pages": pages, "date_filter_mode": date_filter_mode}
+        return {"status": "UNAVAILABLE", "error_code": code, "events": [], "raw_events": [], "raw_event_count": 0, "duplicate_events_removed": 0, "undated_event_count": 0, "pages": pages, "date_filter_mode": date_filter_mode}
 
 
 def fetch_instrument_corporate_actions(
