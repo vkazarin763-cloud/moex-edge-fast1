@@ -44,7 +44,7 @@ def parse_signal_details(text):
     """Return parsed direction plus a rejection reason for intake diagnostics."""
     # Reject retrospective trade reports: LONG/SHORT mentions are not current signals.
     retrospective = re.compile(
-        r"(?i)(закрыл[асьи]?|закрыт[аоы]?|закрыли\\s+(позици|сделк)|"
+        r"(?i)(закрыл(?:ся|ась|и|а)?|закрыт[аоы]?|закрыли\\s+(позици|сделк)|"
         r"закрыти[ея]\\s+(позици|сделк)|прошл[а-яё]*\\s+сделк|"
         r"истори[яи]\\s+сделк|closed\\s+(out|position|trade)|"
         r"close[ds]?\\s+(the\\s+)?(position|trade)|"
