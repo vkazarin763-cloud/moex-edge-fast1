@@ -241,7 +241,7 @@ jobs:
           GIGACHAT_MODEL: GigaChat
           TRADINGAGENTS_SMOKE_MODEL: openai/gpt-oss-20b
           OPENROUTER_MODEL: openrouter/free
-          PUBLIC_REVIEW_BATCH_SIZE: "1"
+          PUBLIC_REVIEW_BATCH_SIZE: "5"
           DIRECT_SIGNAL_REVIEW: ${{ inputs.manual_signal_review }}
           MANUAL_SIGNAL_TICKER: ${{ inputs.signal_ticker }}
           MANUAL_SIGNAL_DIRECTION: ${{ inputs.signal_direction }}
