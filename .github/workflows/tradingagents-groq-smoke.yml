@@ -226,6 +226,14 @@ jobs:
           python -m pip install "git+https://github.com/TauricResearch/TradingAgents.git@v0.7.1"
       - name: Create checkpoint directory
         run: mkdir -p data/research/review_state
+      - name: Install Russian Trusted Root CA for GigaChat fallback
+        run: |
+          curl --fail --location --silent --show-error --insecure \
+            "https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt" \
+            --output "$RUNNER_TEMP/russian_trusted_root_ca_pem.crt"
+          cat "$(python -m certifi)" "$RUNNER_TEMP/russian_trusted_root_ca_pem.crt" \
+            > "$RUNNER_TEMP/gigachat-ca-bundle.pem"
+          echo "GIGACHAT_CA_BUNDLE=$RUNNER_TEMP/gigachat-ca-bundle.pem" >> "$GITHUB_ENV"
       - name: Restore public signal review checkpoint
         uses: actions/cache/restore@v4
         with:
