@@ -60,7 +60,10 @@ def main():
       for event_kind in ("dividends","splits"):
        event_result=item["corporate_actions"][event_kind]
        counts["CORPORATE_ACTION_"+event_kind.upper()+"_"+event_result["status"]]+=1
+       counts["CORPORATE_ACTION_"+event_kind.upper()+"_RAW_EVENTS"]+=event_result.get("raw_event_count",len(event_result.get("events",[])))
        counts["CORPORATE_ACTION_"+event_kind.upper()+"_EVENTS"]+=len(event_result.get("events",[]))
+       counts["CORPORATE_ACTION_"+event_kind.upper()+"_DUPLICATES_REMOVED"]+=event_result.get("duplicate_events_removed",0)
+       counts["CORPORATE_ACTION_"+event_kind.upper()+"_UNDATED_EVENTS"]+=event_result.get("undated_event_count",0)
       metrics=compare(bars,evaluation_start=screen_start)
       for metric in metrics:
        if metric.get("status")=="OK":
