@@ -1,5 +1,11 @@
 name: External Signals AI Review and Paper Trader
 on:
+  push:
+    branches: [main]
+    paths:
+      - research_agent/external_signal_pipeline.py
+      - tests/test_external_signal_pipeline.py
+      - .github/workflows/external-signal-paper-trader.yml
   workflow_dispatch:
   schedule:
     - cron: "0 7-16 * * 1-5"
