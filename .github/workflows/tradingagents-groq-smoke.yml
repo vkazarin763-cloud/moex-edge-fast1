@@ -169,7 +169,8 @@ jobs:
           GIGACHAT_MODEL: GigaChat
         run: python scripts/tradingagents_gigachat_multi_role_smoke.py
   gigachat-agent-smoke:
-    if: github.event_name == 'workflow_dispatch' && inputs.test_mode == 'fallback_agent'
+    # Also run on evaluation-branch pushes to verify the real GigaChat fallback path.
+    if: (github.event_name == 'workflow_dispatch' && inputs.test_mode == 'fallback_agent') || github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
