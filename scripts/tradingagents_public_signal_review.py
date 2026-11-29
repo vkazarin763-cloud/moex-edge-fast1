@@ -6,6 +6,7 @@ are withheld from the agents and printed only after the decision to avoid leakag
 import json
 import os
 import sys
+import time
 from pathlib import Path
 from tradingagents.llm_clients.factory import create_llm_client
 
@@ -52,20 +53,34 @@ Task: {instruction}
 Signal: {json.dumps(signal, ensure_ascii=False)}
 Other role findings: {json.dumps(context or {}, ensure_ascii=False)}
 """
-    response = llm.invoke(prompt)
-    content = getattr(response, "content", response)
-    if isinstance(content, list):
-        content = " ".join(str(x.get("text", x)) if isinstance(x, dict) else str(x) for x in content)
-    if not isinstance(content, str):
-        raise ValueError("non-text model response")
-    start, end = content.find("{"), content.rfind("}")
-    if start < 0 or end < start:
-        raise ValueError("missing JSON object")
-    result = json.loads(content[start:end + 1])
-    if not isinstance(result, dict):
-        raise ValueError("JSON response is not an object")
-    return result
-
+    last_error = None
+    for attempt in range(3):
+        try:
+            response = llm.invoke(prompt)
+            content = getattr(response, "content", response)
+            if isinstance(content, list):
+                content = " ".join(str(x.get("text", x)) if isinstance(x, dict) else str(x) for x in content)
+            if not isinstance(content, str):
+                raise ValueError("non-text model response")
+            start, end = content.find("{"), content.rfind("}")
+            if start < 0 or end < start:
+                raise ValueError("missing JSON object")
+            result = json.loads(content[start:end + 1])
+            if not isinstance(result, dict):
+                raise ValueError("JSON response is not an object")
+            return result
+        except Exception as exc:
+            last_error = exc
+            message = str(exc).lower()
+            is_rate_limit = "429" in message or "rate limit" in message or "ratelimit" in message
+            if is_rate_limit and ("per day" in message or "daily" in message):
+                raise RuntimeError("Groq daily token quota exhausted; resume in a later run") from exc
+            if attempt == 2:
+                break
+            delay = (60, 120)[attempt] if is_rate_limit else (2, 5)[attempt]
+            print(f"RETRY: role={role}; attempt={attempt + 2}/3; wait={delay}s; reason={type(exc).__name__}")
+            time.sleep(delay)
+    raise RuntimeError(f"model response failed after retries: {type(last_error).__name__}: {str(last_error)[:180]}") from last_error
 
 def self_test():
     cases = [
@@ -84,10 +99,23 @@ def self_test():
 def main():
     self_test()
     dataset = json.loads(DATA.read_text(encoding="utf-8"))
+    state_dir = Path("data/research/review_state")
+    state_dir.mkdir(parents=True, exist_ok=True)
+    state_path = state_dir / "completed.json"
+    state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {"completed": {}}
+    completed_ids = set(state.get("completed", {}))
+    pending = [s for s in dataset["signals"] if s["id"] not in completed_ids]
+    batch_size = max(1, int(os.getenv("PUBLIC_REVIEW_BATCH_SIZE", "2")))
+    batch = pending[:batch_size]
+    if not batch:
+        print(f"PUBLIC_SIGNALS_COMPLETED: {len(completed_ids)}/{len(dataset['signals'])}")
+        print("PUBLIC_SIGNAL_SUITE_STATUS: PASS - all signal reviews already checkpointed.")
+        return 0
+
+    print(f"PUBLIC_REVIEW_BATCH: {len(batch)} signals; pending_before_batch={len(pending)}; batch_size={batch_size}")
     llm = create_llm_client(provider="groq", model=MODEL).get_llm()
-    completed = failed = 0
-    for original in dataset["signals"]:
-        # Do not expose known historical outcomes to the reviewers.
+    completed_this_run = failed = 0
+    for original in batch:
         outcome = original.get("historical_result")
         signal = {k: v for k, v in original.items() if k != "historical_result"}
         print(f"\\n===== PUBLIC SIGNAL: {signal['id']} | {signal['instrument']} {signal['direction']} =====")
@@ -137,15 +165,32 @@ def main():
             print(f"SAFETY_GATE: {gate}")
             if outcome:
                 print(f"HISTORICAL_OUTCOME_NOT_SHOWN_TO_AGENTS: {json.dumps(outcome, ensure_ascii=False)}")
-            completed += 1
+            state["completed"][signal["id"]] = {
+                "instrument": signal["instrument"],
+                "direction": signal["direction"],
+                "decision": final,
+                "gate": gate,
+                "reviewed_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            }
+            state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+            completed_this_run += 1
         except Exception as exc:
-            print(f"FINAL_DECISION: WAIT (incomplete review: {type(exc).__name__}: {str(exc)[:160]})")
+            print(f"REVIEW_INCOMPLETE: {signal['id']}: {type(exc).__name__}: {str(exc)[:180]}")
             failed += 1
-    print(f"\\nPUBLIC_SIGNALS_COMPLETED: {completed}/{len(dataset['signals'])}")
-    print(f"PUBLIC_SIGNALS_INCOMPLETE: {failed}")
-    if failed or completed != len(dataset["signals"]):
-        return 1
-    print("PUBLIC_SIGNAL_SUITE_STATUS: PASS - reviews complete; no live data or broker actions.")
+            if "daily token quota exhausted" in str(exc).lower():
+                print("STOPPING_BATCH: daily Groq quota is exhausted; completed reviews are checkpointed.")
+                break
+    total = len(dataset["signals"])
+    total_completed = len(state["completed"])
+    remaining = total - total_completed
+    print(f"PUBLIC_SIGNALS_COMPLETED: {total_completed}/{total}")
+    print(f"PUBLIC_SIGNALS_COMPLETED_THIS_RUN: {completed_this_run}")
+    print(f"PUBLIC_SIGNALS_REMAINING: {remaining}")
+    print(f"PUBLIC_SIGNALS_INCOMPLETE_THIS_RUN: {failed}")
+    if remaining:
+        print("PUBLIC_SIGNAL_SUITE_STATUS: PARTIAL - completed results checkpointed; run again to continue.")
+        return 0
+    print("PUBLIC_SIGNAL_SUITE_STATUS: PASS - all reviews complete; no live data or broker actions.")
     return 0
 
 
