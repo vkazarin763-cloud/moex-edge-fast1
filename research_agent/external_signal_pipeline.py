@@ -119,6 +119,11 @@ def quote(symbol):
 
 AI_CALL_STATS = {"attempts": 0, "successes": 0, "errors": [], "by_purpose": {}}
 
+
+def configured_groq_model():
+    """Use the configured model, but never pass an empty GitHub variable to Groq."""
+    return os.getenv("GROQ_MODEL", "").strip() or "openai/gpt-oss-20b"
+
 def call_ai(system, user, purpose="unspecified"):
     AI_CALL_STATS["attempts"] += 1
     bucket = AI_CALL_STATS["by_purpose"].setdefault(purpose, {"attempts": 0, "successes": 0, "errors": 0})
@@ -128,7 +133,7 @@ def call_ai(system, user, purpose="unspecified"):
         if not key: raise RuntimeError("GROQ_API_KEY missing")
         r=requests.post("https://api.groq.com/openai/v1/chat/completions",
           headers={"Authorization":"Bearer "+key},
-          json={"model":os.getenv("GROQ_MODEL","openai/gpt-oss-20b"),"temperature":0.1,"max_tokens":450,
+          json={"model":configured_groq_model(),"temperature":0.1,"max_tokens":450,
                 "response_format":{"type":"json_object"},
                 "messages":[{"role":"system","content":system},{"role":"user","content":user}]},timeout=45)
         if not r.ok:
