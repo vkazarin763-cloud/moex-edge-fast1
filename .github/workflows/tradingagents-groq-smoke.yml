@@ -1,4 +1,5 @@
 name: TradingAgents Groq isolated smoke test
+# Evaluation-only workflow; safe provider check, no trading actions.
 
 on:
   push:
