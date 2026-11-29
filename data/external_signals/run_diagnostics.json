@@ -1,87 +1,87 @@
 {
-  "timestamp_utc": "2026-11-29T17:43:23+00:00",
+  "timestamp_utc": "2026-11-29T17:44:00+00:00",
   "intake": {
-    "rss_items": 42,
+    "rss_items": 119,
     "telegram_items": 0,
-    "total_items": 42,
-    "unparsed_or_ambiguous": 3,
-    "stale": 29,
+    "total_items": 119,
+    "unparsed_or_ambiguous": 7,
+    "stale": 102,
     "already_seen": 10,
     "undated_items": 0,
     "rejection_reasons": {
       "multiple_tickers": 1,
-      "no_direction": 1,
-      "no_ticker": 1
+      "retrospective": 4,
+      "no_ticker": 2
     },
     "stale_samples": [
       {
         "source": "https://news.google.com/rss/search?q=(GMKN%20OR%20HEAD%20OR%20IRAO%20OR%20LKOH%20OR%20MAGN%20OR%20MDMG%20OR%20MOEX%20OR%20MTSS%20OR%20NLMK%20OR%20NVTK%20OR%20OZON)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
         "published_at": "Sun, 29 Nov 2026 03:23:37 GMT",
-        "age_hours": 14.33,
+        "age_hours": 14.34,
         "text": "В горы, Подмосковье или просто в гости с тортом: как россияне планируют провести День матери - Москвич Mag В горы, Подмосковье или просто в гости с тортом: как россияне планируют провести День матери Москвич Mag"
       },
       {
         "source": "https://news.google.com/rss/search?q=(GMKN%20OR%20HEAD%20OR%20IRAO%20OR%20LKOH%20OR%20MAGN%20OR%20MDMG%20OR%20MOEX%20OR%20MTSS%20OR%20NLMK%20OR%20NVTK%20OR%20OZON)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Sun, 29 Nov 2026 06:13:00 GMT",
+        "age_hours": 11.52,
+        "text": "Physical game disc sales are dying fast. GameStop CEO addresses publishers - iXBT.games Physical game disc sales are dying fast. GameStop CEO addresses publishers iXBT.games"
+      },
+      {
+        "source": "https://news.google.com/rss/search?q=(GMKN%20OR%20HEAD%20OR%20IRAO%20OR%20LKOH%20OR%20MAGN%20OR%20MDMG%20OR%20MOEX%20OR%20MTSS%20OR%20NLMK%20OR%20NVTK%20OR%20OZON)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
         "published_at": "Sun, 29 Nov 2026 07:19:31 GMT",
-        "age_hours": 10.4,
+        "age_hours": 10.41,
         "text": "У Wildberries и Ozon появился новый конкурент: известная российская сеть объединила пункты выдачи - Пруфы У Wildberries и Ozon появился новый конкурент: известная российская сеть объединила пункты выдачи Пруфы"
+      },
+      {
+        "source": "https://news.google.com/rss/search?q=(GMKN%20OR%20HEAD%20OR%20IRAO%20OR%20LKOH%20OR%20MAGN%20OR%20MDMG%20OR%20MOEX%20OR%20MTSS%20OR%20NLMK%20OR%20NVTK%20OR%20OZON)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Sun, 29 Nov 2026 08:09:16 GMT",
+        "age_hours": 9.58,
+        "text": "В Йошкар-Оле более ста атлетов вышли на ковер чемпионата по греко-римской борьбе - Pg12.ru В Йошкар-Оле более ста атлетов вышли на ковер чемпионата по греко-римской борьбе Pg12.ru"
+      },
+      {
+        "source": "https://news.google.com/rss/search?q=(GMKN%20OR%20HEAD%20OR%20IRAO%20OR%20LKOH%20OR%20MAGN%20OR%20MDMG%20OR%20MOEX%20OR%20MTSS%20OR%20NLMK%20OR%20NVTK%20OR%20OZON)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Sun, 29 Nov 2026 06:05:25 GMT",
+        "age_hours": 11.64,
+        "text": "«Вы растите будущее республики»: Юрий Зайцев поздравил женщин Марий Эл с Днём матери - Pg12.ru «Вы растите будущее республики»: Юрий Зайцев поздравил женщин Марий Эл с Днём матери Pg12.ru"
       },
       {
         "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20%22X5%20Group%22%20OR%20YDEX%20OR%20%22%D0%A2-%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8%22)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
         "published_at": "Fri, 27 Nov 2026 04:38:31 GMT",
-        "age_hours": 61.08,
+        "age_hours": 61.09,
         "text": "Ключевые акционеры «Циана» продали 52% акций на фоне оферты «Т-технологий» - Frank Media Ключевые акционеры «Циана» продали 52% акций на фоне оферты «Т-технологий» Frank Media"
       },
       {
         "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20%22X5%20Group%22%20OR%20YDEX%20OR%20%22%D0%A2-%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8%22)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
         "published_at": "Tue, 24 Nov 2026 14:36:00 GMT",
-        "age_hours": 123.12,
+        "age_hours": 123.13,
         "text": "«Циан» получил предложение «Т-Технологий» о покупке до 100% акций - Эксперт «Циан» получил предложение «Т-Технологий» о покупке до 100% акций Эксперт"
       },
       {
         "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20%22X5%20Group%22%20OR%20YDEX%20OR%20%22%D0%A2-%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8%22)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
         "published_at": "Tue, 24 Nov 2026 15:01:27 GMT",
-        "age_hours": 122.7,
+        "age_hours": 122.71,
         "text": "«Т-технологии» направили «Циану» оферту на выкуп до 100% акций - Ведомости «Т-технологии» направили «Циану» оферту на выкуп до 100% акций Ведомости"
       },
       {
         "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20%22X5%20Group%22%20OR%20YDEX%20OR%20%22%D0%A2-%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8%22)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
         "published_at": "Tue, 24 Nov 2026 12:21:00 GMT",
-        "age_hours": 125.37,
+        "age_hours": 125.38,
         "text": "\"Т-Технологии\" направили в \"Циан\" оферту на выкуп акций компании по цене 993,05 руб. за бумагу - Интерфакс \"Т-Технологии\" направили в \"Циан\" оферту на выкуп акций компании по цене 993,05 руб. за бумагу Интерфакс"
       },
       {
         "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20%22X5%20Group%22%20OR%20YDEX%20OR%20%22%D0%A2-%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8%22)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
         "published_at": "Tue, 24 Nov 2026 12:09:00 GMT",
-        "age_hours": 125.57,
+        "age_hours": 125.58,
         "text": "\"Циан\" получил предложение \"Т-Технологий\" о приобретении акций компании по цене 993,05 руб. за акцию - Финам \"Циан\" получил предложение \"Т-Технологий\" о приобретении акций компании по цене 993,05 руб. за акцию Финам"
-      },
-      {
-        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20%22X5%20Group%22%20OR%20YDEX%20OR%20%22%D0%A2-%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8%22)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Tue, 24 Nov 2026 12:46:32 GMT",
-        "age_hours": 124.95,
-        "text": "\"Т-Технологии\" направили в \"Циан\" предложение о приобретении до 100% акций - dp.ru \"Т-Технологии\" направили в \"Циан\" предложение о приобретении до 100% акций dp.ru"
-      },
-      {
-        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20%22X5%20Group%22%20OR%20YDEX%20OR%20%22%D0%A2-%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8%22)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Tue, 24 Nov 2026 12:12:25 GMT",
-        "age_hours": 125.52,
-        "text": "«Т-Технологии» предложили выкупить до 100% акций Циана - Московская перспектива «Т-Технологии» предложили выкупить до 100% акций Циана Московская перспектива"
-      },
-      {
-        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20%22X5%20Group%22%20OR%20YDEX%20OR%20%22%D0%A2-%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8%22)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Tue, 24 Nov 2026 12:41:49 GMT",
-        "age_hours": 125.03,
-        "text": "«Т-Технологии» направили оферту на выкуп «Циана» по 993,05 рубля за акцию - Abireg.ru «Т-Технологии» направили оферту на выкуп «Циана» по 993,05 рубля за акцию Abireg.ru"
       }
     ]
   },
   "classification": {
     "attempts": 3,
     "inferred_long_short": 0,
-    "abstentions": 1,
-    "errors": 2,
-    "max_attempts_per_run": 12
+    "abstentions": 3,
+    "errors": 0,
+    "max_attempts_per_run": 4
   },
   "groq": {
     "endpoint": "https://api.groq.com/openai/v1/chat/completions",
@@ -89,29 +89,20 @@
     "api_key_present": true,
     "api_key_prefix_looks_like_groq": true,
     "attempts": 3,
-    "successes": 1,
-    "errors": [
-      {
-        "purpose": "classification",
-        "error": "RuntimeError: Groq HTTP 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
-      },
-      {
-        "purpose": "classification",
-        "error": "RuntimeError: Groq HTTP 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
-      }
-    ],
+    "successes": 3,
+    "errors": [],
     "by_purpose": {
       "classification": {
         "attempts": 3,
-        "successes": 1,
-        "errors": 2
+        "successes": 3,
+        "errors": 0
       }
     }
   },
   "processing": {
     "candidates": 0,
     "specialist_reviews_completed": 0,
-    "rejected_pending": 2,
+    "rejected_pending": 0,
     "stale_pending": 0,
     "undated_pending": 0,
     "open_paper_positions": 0,
