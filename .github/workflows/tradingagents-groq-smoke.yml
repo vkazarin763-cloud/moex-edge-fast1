@@ -38,6 +38,20 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  static-check:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Checkout evaluation branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Compile fallback integration scripts
+        run: python -m py_compile scripts/tradingagents_public_signal_review.py scripts/tradingagents_gigachat_agent_smoke.py
+
   groq-validation:
     if: github.event_name == 'workflow_dispatch' && inputs.run_validation
     runs-on: ubuntu-latest
