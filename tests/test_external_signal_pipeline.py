@@ -1,10 +1,18 @@
 import unittest
 from unittest.mock import patch
 
-from research_agent.external_signal_pipeline import ai_classify, parse_signal, parse_signal_details
+from research_agent.external_signal_pipeline import ai_classify, configured_groq_model, parse_signal, parse_signal_details
 
 
 class ExternalSignalParserTests(unittest.TestCase):
+    @patch.dict("os.environ", {"GROQ_MODEL": ""})
+    def test_empty_groq_model_uses_safe_default(self):
+        self.assertEqual(configured_groq_model(), "openai/gpt-oss-20b")
+
+    @patch.dict("os.environ", {"GROQ_MODEL": "custom/model"})
+    def test_configured_groq_model_is_preserved(self):
+        self.assertEqual(configured_groq_model(), "custom/model")
+
     def test_explicit_single_ticker_direction_is_accepted(self):
         self.assertEqual(parse_signal_details("Trading idea: LONG SBER"), ("SBER", "LONG", "accepted"))
 
