@@ -1,0 +1,64 @@
+{
+  "dataset_id": "public_moex_signals_2026-11-29",
+  "collected_at": "2026-11-29",
+  "purpose": "Shadow evaluation of publicly available Russian-equity ideas. Historical posts are not current trade instructions.",
+  "rules": [
+    "Do not infer missing entry, stop, target, H1/H4 trend, spread, volume, event risk, or current market price.",
+    "Unknown required fields force WAIT; a stated reward/risk below 2.0 forces REJECT under this test policy.",
+    "No broker actions; no live orders."
+  ],
+  "signals": [
+    {
+      "id": "finam_AFLT_2026-11-27",
+      "source": "Telegram @finamalert",
+      "source_url": "https://t.me/s/finamalert",
+      "post_url": "https://t.me/finamalert/22135",
+      "published_at": "2026-11-27T12:15:00Z",
+      "instrument": "AFLT",
+      "market": "MOEX equities",
+      "direction": "LONG",
+      "timeframe": "3-4 weeks",
+      "entry_price": null,
+      "target_price": 37.68,
+      "stop_price": 30.66,
+      "stated_reward_risk_ratio": 0.99,
+      "stated_potential_percent": 10.21,
+      "source_notes": "Finam public post states Long, target 37.68 RUB, stop 30.66 RUB, R/R 0.99; exact entry price is not stated.",
+      "missing_fields": [
+        "entry_price",
+        "current_market_price",
+        "H1/H4_confirmation",
+        "spread",
+        "relative_volume",
+        "event_risk"
+      ]
+    },
+    {
+      "id": "signals_moex_OVK_2026-11-25",
+      "source": "Telegram @signals_moex",
+      "source_url": "https://t.me/s/signals_moex",
+      "post_url": "https://t.me/s/signals_moex",
+      "published_at": "2026-11-25T10:05:00Z",
+      "instrument": "OVK",
+      "market": "MOEX equities",
+      "direction": "LONG",
+      "timeframe": "intraday setup; exact timeframe not stated",
+      "entry_price": null,
+      "target_price": 21,
+      "stop_price": 18,
+      "stated_reward_risk_ratio": null,
+      "stated_potential_percent": null,
+      "source_notes": "Public post describes a long reaction after a selloff, target near 21 RUB, stop 18 RUB; entry is explicitly left to lower-timeframe confirmation and no exact entry price is given.",
+      "missing_fields": [
+        "entry_price",
+        "current_market_price",
+        "exact_timeframe",
+        "H1/H4_confirmation",
+        "spread",
+        "relative_volume",
+        "event_risk",
+        "reward_risk_ratio"
+      ]
+    }
+  ]
+}
