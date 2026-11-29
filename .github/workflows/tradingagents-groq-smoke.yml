@@ -49,7 +49,7 @@ jobs:
         with:
           python-version: "3.13"
       - name: Compile fallback integration scripts
-        run: python -m py_compile scripts/tradingagents_public_signal_review.py scripts/tradingagents_gigachat_agent_smoke.py scripts/tradingagents_gigachat_multi_role_smoke.py
+        run: python -m py_compile scripts/tradingagents_public_signal_review.py scripts/tradingagents_gigachat_agent_smoke.py scripts/tradingagents_gigachat_multi_role_smoke.py scripts/tradingagents_provider_chain_smoke.py
 
   provider-chain-smoke:
     if: github.event_name == 'workflow_dispatch' && inputs.test_mode == 'provider_chain'
