@@ -2,11 +2,13 @@
 import json
 import os
 import ssl
-import time
 import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
+from pathlib import Path
+
+import httpx
 
 
 def safe_body(raw):
@@ -25,7 +27,12 @@ def main():
     auth_key = os.environ.get("GIGACHAT_AUTH_KEY", "")
     if not auth_key:
         raise SystemExit("GIGACHAT_SMOKE_FAIL: GIGACHAT_AUTH_KEY is missing")
+
+    ca_bundle = os.getenv("GIGACHAT_CA_BUNDLE")
+    if not ca_bundle or not Path(ca_bundle).is_file():
+        raise SystemExit("GIGACHAT_SMOKE_FAIL: GIGACHAT_CA_BUNDLE is missing or not a file")
     model = os.getenv("GIGACHAT_MODEL", "GigaChat")
+
     payload = urllib.parse.urlencode({"scope": "GIGACHAT_API_PERS"}).encode()
     request = urllib.request.Request(
         "https://ngw.devices.sberbank.ru:9443/api/v2/oauth",
@@ -38,10 +45,7 @@ def main():
         },
         method="POST",
     )
-    context = ssl.create_default_context()
-    ca_bundle = os.getenv("GIGACHAT_CA_BUNDLE")
-    if ca_bundle:
-        context = ssl.create_default_context(cafile=ca_bundle)
+    context = ssl.create_default_context(cafile=ca_bundle)
     try:
         with urllib.request.urlopen(request, context=context, timeout=25) as response:
             token_data = json.loads(response.read().decode("utf-8"))
@@ -60,23 +64,26 @@ def main():
     print("GIGACHAT_OAUTH_OK: access token received; token value hidden")
 
     from langchain_openai import ChatOpenAI
-    client = ChatOpenAI(
-        model=model,
-        api_key=token,
-        base_url="https://api.giga.chat/v1",
-        temperature=0,
-        timeout=30,
-        max_retries=0,
-    )
-    try:
-        response = client.invoke("Reply with exactly this text: GIGACHAT_OK")
-        answer = getattr(response, "content", response)
-        print(f"GIGACHAT_CHAT_OK: model={model}; response={str(answer)[:300]}")
-    except Exception as exc:
-        status = getattr(getattr(exc, "response", None), "status_code", None)
-        body = getattr(exc, "body", None)
-        print(f"GIGACHAT_CHAT_FAIL: HTTP {status or 'unknown'}; {type(exc).__name__}: {safe_body(json.dumps(body, ensure_ascii=False) if isinstance(body, dict) else str(body if body is not None else exc))}")
-        raise SystemExit(1)
+    with httpx.Client(verify=ca_bundle, timeout=30) as http_client:
+        client = ChatOpenAI(
+            model=model,
+            api_key=token,
+            base_url="https://api.giga.chat/v1",
+            temperature=0,
+            timeout=30,
+            max_retries=0,
+            http_client=http_client,
+        )
+        try:
+            response = client.invoke("Reply with exactly this text: GIGACHAT_OK")
+            answer = getattr(response, "content", response)
+            print(f"GIGACHAT_CHAT_OK: model={model}; response={str(answer)[:300]}")
+        except Exception as exc:
+            status = getattr(getattr(exc, "response", None), "status_code", None)
+            body = getattr(exc, "body", None)
+            detail = safe_body(json.dumps(body, ensure_ascii=False) if isinstance(body, dict) else str(body if body is not None else exc))
+            print(f"GIGACHAT_CHAT_FAIL: HTTP {status or 'unknown'}; {type(exc).__name__}: {detail}")
+            raise SystemExit(1)
 
 
 if __name__ == "__main__":
