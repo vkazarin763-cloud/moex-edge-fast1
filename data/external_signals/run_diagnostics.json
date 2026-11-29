@@ -1,117 +1,65 @@
 {
-  "timestamp_utc": "2026-11-29T18:06:07+00:00",
-  "intake": {
-    "rss_items": 559,
-    "telegram_items": 0,
-    "total_items": 559,
-    "unparsed_or_ambiguous": 2,
-    "stale": 557,
-    "already_seen": 0,
-    "undated_items": 0,
-    "rejection_reasons": {
-      "no_ticker": 2
-    },
-    "stale_samples": [
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Sun, 29 Nov 2026 10:40:00 +0300",
-        "age_hours": 10.44,
-        "text": "В воскресенье на «СПБ Бирже» распродают «ЛУКОЙЛ» и «Русагро» Торговая сессия выходного дня на Мосбирже не проводится..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Sat, 28 Nov 2026 20:43:09 +0300",
-        "age_hours": 24.38,
-        "text": "На субботних торгах спросом пользовались акции «Русагро» и ВТБ Продажами отметились бумаги «М.видео», «ЭсЭфАй», «Астры», ОВК, «Сбера»..."
-      },
-      {
-        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-11-28&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sat, 28 Nov 2026 16:03:00 GMT",
-        "age_hours": 26.05,
-        "text": "ВТБ - бенефициар высокой ставки - Финам ВТБ - бенефициар высокой ставки Финам"
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Sat, 28 Nov 2026 18:54:51 +0300",
-        "age_hours": 26.19,
-        "text": "ВТБ - бенефициар высокой ставки Акции сильнее всех банков перепроданы с начала года, а по мультипликаторам недооценены..."
-      },
-      {
-        "source": "https://news.google.com/rss/search?q=(%22%D0%90%D0%A4%D0%9A%20%D0%A1%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%22%20OR%20%D0%90%D1%8D%D1%80%D0%BE%D1%84%D0%BB%D0%BE%D1%82%20OR%20%D0%90%D0%9B%D0%A0%D0%9E%D0%A1%D0%90%20OR%20%22%D0%91%D0%B0%D0%BD%D0%BA%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%22%20OR%20%D0%9C%D0%9A%D0%91%20OR%20%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D1%81%D1%82%D0%B0%D0%BB%D1%8C%20OR%20%D0%A6%D0%98%D0%90%D0%9D%20OR%20%22%D0%94%D0%9E%D0%9C.%D0%A0%D0%A4%22%20OR%20%22%D0%AD%D0%9D%2B%20%D0%93%D1%80%D1%83%D0%BF%D0%BF%22%20OR%20%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D1%84%D0%BB%D0%BE%D1%82%20OR%20%D0%93%D0%B0%D0%B7%D0%BF%D1%80%D0%BE%D0%BC)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-11-28&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sat, 28 Nov 2026 13:45:00 GMT",
-        "age_hours": 28.35,
-        "text": "Рубль испортил «Газпрому» прибыль - EADaily Рубль испортил «Газпрому» прибыль EADaily"
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Sat, 28 Nov 2026 14:44:10 +0300",
-        "age_hours": 30.37,
-        "text": "Госдолг и акции нашли поддержку В ближайшие дни рынок акций будет оценивать возможность неожиданной выплаты дивидендов от \"Газпрома\"..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Sat, 28 Nov 2026 11:47:06 +0300",
-        "age_hours": 33.32,
-        "text": "С 1 марта россияне при покупке смартфона за рубежом должны будут зарегистрировать его в базе IMEI Новые устройства, поступающие в продажу на территории России, будут регистрироваться поставщиками..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Sat, 28 Nov 2026 10:56:39 +0300",
-        "age_hours": 34.16,
-        "text": "В субботу на СПБ-Бирже покупают акции БСП, продают «Озон» Мосбиржа в эти выходные закрыта..."
-      },
-      {
-        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-11-28&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sat, 28 Nov 2026 07:29:43 GMT",
-        "age_hours": 34.61,
-        "text": "ВТБ увеличил чистую прибыль почти на 11% за десять месяцев - Ведомости Юг ВТБ увеличил чистую прибыль почти на 11% за десять месяцев Ведомости Юг"
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Sat, 28 Nov 2026 09:50:51 +0300",
-        "age_hours": 35.25,
-        "text": "Инфляция растет - что ждать от ЦБ в декабре? Чтобы сдержать инфляционное давление придётся либо сокращать бюджетный импульс, либо повышать ставку..."
-      }
+  "timestamp_utc": "2026-11-29T18:06:39+00:00",
+  "agent_smoke_test": {
+    "mode": "TEST_ONLY",
+    "status": "success",
+    "specialist_roles_completed": [
+      "trend",
+      "technical",
+      "bull",
+      "bear",
+      "risk"
     ],
-    "rejection_samples": [
-      {
-        "reason": "no_ticker",
-        "text": "Прогноз погоды на 30 ноября в Новосибирске сделали синоптики - Все новости Новосибирской области Прогноз погоды на 30 ноября в Новосибирске сделали синоптики Все новости Новосибирской области",
-        "published_at": "Sun, 29 Nov 2026 11:22:00 GMT",
-        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-11-28&hl=ru&gl=RU&ceid=RU:ru"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Россия планирует увеличить импорт топлива Новак сообщил, что справляться с атаками Киева на российские НПЗ позволяют дополнительные импортные поставки...",
-        "published_at": "Sun, 29 Nov 2026 13:09:16 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      }
-    ]
-  },
-  "classification": {
-    "attempts": 0,
-    "inferred_long_short": 0,
-    "abstentions": 0,
-    "errors": 0,
-    "max_attempts_per_run": 4
+    "specialists_completed": 5,
+    "coordinator_completed": true,
+    "decision": "REJECT",
+    "paper_trade_created": false,
+    "live_orders_enabled": false
   },
   "groq": {
-    "endpoint": "https://api.groq.com/openai/v1/chat/completions",
     "model": "openai/gpt-oss-20b",
     "api_key_present": true,
-    "api_key_prefix_looks_like_groq": true,
-    "attempts": 0,
-    "successes": 0,
+    "attempts": 6,
+    "successes": 6,
     "errors": [],
-    "by_purpose": {}
+    "by_purpose": {
+      "specialist_trend": {
+        "attempts": 1,
+        "successes": 1,
+        "errors": 0
+      },
+      "specialist_technical": {
+        "attempts": 1,
+        "successes": 1,
+        "errors": 0
+      },
+      "specialist_bull": {
+        "attempts": 1,
+        "successes": 1,
+        "errors": 0
+      },
+      "specialist_bear": {
+        "attempts": 1,
+        "successes": 1,
+        "errors": 0
+      },
+      "specialist_risk": {
+        "attempts": 1,
+        "successes": 1,
+        "errors": 0
+      },
+      "coordinator": {
+        "attempts": 1,
+        "successes": 1,
+        "errors": 0
+      }
+    }
   },
   "processing": {
     "candidates": 0,
-    "specialist_reviews_completed": 0,
-    "rejected_pending": 0,
-    "stale_pending": 0,
-    "undated_pending": 0,
+    "specialist_reviews_completed": 5,
     "open_paper_positions": 0,
+    "paper_trade_created": false,
     "live_orders_enabled": false
   }
 }
