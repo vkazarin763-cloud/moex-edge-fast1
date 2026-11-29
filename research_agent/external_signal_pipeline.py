@@ -155,6 +155,7 @@ def ai_classify(text):
         "Return JSON only: symbol (one ticker from the allowed list or null), direction (LONG, SHORT, or NEUTRAL), "
         "confidence (0..1), rationale. Infer direction only when the article provides a defensible current thesis; "
         "do not infer a trade from generic market news, historical trades, forecasts without evidence, or ambiguous references. "
+        "Do not infer SHORT from a temporary consumer-service outage or product issue unless the article documents material financial impact. "
         "If multiple tickers are materially discussed, or no single ticker is clear, return symbol null and NEUTRAL. "
         "Allowed tickers: " + ", ".join(sorted(TICKERS)),
         json.dumps({"publication": text[:3500]}, ensure_ascii=False), purpose="classification")
@@ -162,6 +163,11 @@ def ai_classify(text):
     direction = str(result.get("direction") or "NEUTRAL").upper()
     try: confidence = float(result.get("confidence", 0))
     except (TypeError, ValueError): confidence = 0
+    mentioned = [t for t in TICKERS
+                 if re.search(rf"(?<![A-Z0-9]){t}(?![A-Z0-9])", (text or "").upper())]
+    # AI must not choose one ticker from a publication materially naming several.
+    if len(mentioned) > 1 or (mentioned and mentioned[0] != symbol):
+        return None
     if symbol not in TICKERS or direction not in ("LONG", "SHORT") or confidence < 0.65:
         return None
     return {"symbol": symbol, "direction": direction, "confidence": confidence,
@@ -418,7 +424,19 @@ def main():
     unique_queue = []
     queued_ids = set()
     rejected_pending = 0
+    stale_pending = 0
+    undated_pending = 0
     for signal in queue:
+        # Persisted candidates must still satisfy the same freshness window at review time.
+        pending_published = parse_published(signal.get("published_at"))
+        if pending_published is None:
+            rejected_pending += 1
+            undated_pending += 1
+            continue
+        if now() - pending_published > timedelta(hours=MAX_AGE_HOURS):
+            rejected_pending += 1
+            stale_pending += 1
+            continue
         # Revalidate persisted entries so old false positives cannot reach AI review.
         parsed_symbol, parsed_direction = parse_signal(signal.get("text", ""))
         ai_valid = (signal.get("direction_source") == "AI"
@@ -432,7 +450,8 @@ def main():
             unique_queue.append(signal)
             queued_ids.add(signal.get("id"))
     if rejected_pending:
-        print(f"Discarded {rejected_pending} non-actionable/invalid pending signals.")
+        print(f"Discarded {rejected_pending} non-actionable/invalid pending signals "
+              f"(stale: {stale_pending}; undated: {undated_pending}).")
     candidates = unique_queue
     trades=read(DATA/"paper_trades.json",[])
     manage_positions(trades)
@@ -507,6 +526,8 @@ def main():
         },
         "processing": {
             "candidates": len(candidates), "specialist_reviews_completed": reviews,
+            "rejected_pending": rejected_pending, "stale_pending": stale_pending,
+            "undated_pending": undated_pending,
             "open_paper_positions": open_positions, "live_orders_enabled": False
         }
     }
