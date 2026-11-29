@@ -140,7 +140,7 @@ class GigaChatInvoker:
         import httpx
         self._http_client = httpx.Client(
             verify=self.ca_bundle if self.ca_bundle else True,
-            timeout=60,
+            timeout=45,
         )
         self._client = ChatOpenAI(
             model=self.model,
@@ -167,6 +167,9 @@ def build_llm_chain():
             continue
         try:
             llm = GigaChatInvoker(model) if provider == "gigachat" else create_llm_client(provider=provider, model=model).get_llm()
+            if provider == "gigachat":
+                # Initialize OAuth/model discovery once before concurrent specialist calls.
+                llm._get_client()
             clients.append((provider, model, llm))
             print(f"MODEL_PROVIDER_READY: {provider} / {model}")
         except Exception as exc:
@@ -189,8 +192,11 @@ Signal: {json.dumps(signal, ensure_ascii=False)}
 Other role findings: {json.dumps(context or {}, ensure_ascii=False)}
 """
     errors = []
+    deadline = time.monotonic() + SPECIALIST_TIMEOUT_SECONDS
     for provider, model, llm in llm_chain:
         for attempt in range(3):
+            if time.monotonic() >= deadline:
+                raise TimeoutError(f"Agent role {role} exceeded its {SPECIALIST_TIMEOUT_SECONDS}s budget.")
             try:
                 response = llm.invoke(prompt)
                 content = getattr(response, "content", response)
@@ -232,7 +238,11 @@ Other role findings: {json.dumps(context or {}, ensure_ascii=False)}
                     print(f"MODEL_PROVIDER_FAILED: {provider}; switching to next provider; reason={type(exc).__name__}: {detail[:240]}")
                     break
                 delay = (60, 120)[attempt] if is_rate_limit else (2, 5)[attempt]
-                print(f"RETRY: provider={provider}; role={role}; attempt={attempt + 2}/3; wait={delay}s")
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    break
+                delay = min(delay, remaining)
+                print(f"RETRY: provider={provider}; role={role}; attempt={attempt + 2}/3; wait={delay:.1f}s")
                 time.sleep(delay)
     raise RuntimeError("All configured model providers failed: " + " | ".join(errors[-12:]))
 
