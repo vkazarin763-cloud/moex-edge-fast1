@@ -44,6 +44,65 @@ def append(path, row):
 def clean(s):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(s or ""))).strip()[:8000]
 
+TICKER_ALIASES = {
+    "AFKS": [r"АФК\\s*СИСТЕМА", r"AFK\\s+SYSTEMA"],
+    "AFLT": [r"АЭРОФЛОТ"],
+    "ALRS": [r"АЛРОСА"],
+    "BSPB": [r"БАНК\\s+САНКТ-ПЕТЕРБУРГ"],
+    "CBOM": [r"МОСКОВСКИЙ\\s+КРЕДИТНЫЙ\\s+БАНК", r"МКБ"],
+    "CHMF": [r"СЕВЕРСТАЛЬ"],
+    "CNRU": [r"ЦИАН"],
+    "DOMRF": [r"ДОМ\\.?РФ"],
+    "ENPG": [r"ЭН\\+?\\s+ГРУП", r"EN\\+\\s+GROUP"],
+    "FLOT": [r"СОВКОМФЛОТ"],
+    "GAZP": [r"ГАЗПРОМ"],
+    "GMKN": [r"НОРИЛЬСКИЙ\\s+НИКЕЛЬ", r"НОРНИКЕЛЬ"],
+    "HEAD": [r"HEADHUNTER", r"ХЕДХАНТЕР"],
+    "IRAO": [r"ИНТЕР\\s+РАО"],
+    "LKOH": [r"ЛУКОЙЛ"],
+    "MAGN": [r"ММК", r"МАГНИТОГОРСКИЙ\\s+МЕТАЛЛУРГИЧЕСКИЙ"],
+    "MDMG": [r"МАТЬ\\s+И\\s+ДИТЯ", r"MD\\s+MEDICAL"],
+    "MOEX": [r"МОСКОВСКАЯ\\s+БИРЖА", r"MOEX\\s+GROUP"],
+    "MTSS": [r"МТС"],
+    "NLMK": [r"НЛМК", r"НОВОЛИПЕЦКИЙ\\s+МЕТАЛЛУРГИЧЕСКИЙ"],
+    "NVTK": [r"НОВАТЭК"],
+    "OZON": [r"ОЗОН"],
+    "PHOR": [r"ФОСАГРО"],
+    "PLZL": [r"ПОЛЮС"],
+    "POSI": [r"POSITIVE\\s+TECHNOLOGIES", r"ПОЗИТИВНЫЕ\\s+ТЕХНОЛОГИИ"],
+    "RAGR": [r"РУСАГРО"],
+    "RENI": [r"РЕНЕССАНС\\s+СТРАХОВАНИЕ"],
+    "ROSN": [r"РОСНЕФТЬ"],
+    "RTKM": [r"РОСТЕЛЕКОМ"],
+    "RUAL": [r"РУСАЛ"],
+    "SBER": [r"СБЕРБАНК", r"СБЕР"],
+    "SNGS": [r"СУРГУТНЕФТЕГАЗ"],
+    "SVCB": [r"СОВКОМБАНК"],
+    "T": [r"Т-БАНК", r"Т\\s+ТЕХНОЛОГИИ", r"T-TECHNOLOGIES"],
+    "TATN": [r"ТАТНЕФТЬ"],
+    "TRNFP": [r"ТРАНСНЕФТЬ"],
+    "VKCO": [r"ВК\\s+КОМПАНИЯ", r"VK\\s+COMPANY"],
+    "VTBR": [r"ВТБ"],
+    "X5": [r"X5\\s+GROUP", r"ИКС\\s+ПЯТЬ", r"ПЯТЁРОЧК", r"ПЯТЕРОЧК", r"ПЕРЕКРЁСТОК", r"ПЕРЕКРЕСТОК"],
+    "YDEX": [r"ЯНДЕКС"],
+}
+
+
+def mentioned_tickers(text):
+    upper = (text or "").upper()
+    found = set()
+    for ticker in TICKERS:
+        if ticker == "T":
+            if re.search(r"(?<![A-Z0-9])(?:\\$T|T@MOEX)(?![A-Z0-9])", upper):
+                found.add(ticker)
+        elif re.search(rf"(?<![A-Z0-9]){ticker}(?![A-Z0-9])", upper):
+            found.add(ticker)
+    for ticker, patterns in TICKER_ALIASES.items():
+        if any(re.search(pattern, upper, re.I) for pattern in patterns):
+            found.add(ticker)
+    return sorted(found)
+
+
 def parse_signal_details(text):
     """Return parsed direction plus a rejection reason for intake diagnostics."""
     # Reject retrospective trade reports: LONG/SHORT mentions are not current signals.
@@ -55,7 +114,7 @@ def parse_signal_details(text):
         r"trade\s+recap|post.?mortem|loss\s+on\s+(the\s+)?short)", re.I)
     if retrospective.search(text or ""):
         return None, None, "retrospective"
-    symbols = [t for t in TICKERS if re.search(rf"(?<![A-Z0-9]){t}(?![A-Z0-9])", (text or "").upper())]
+    symbols = mentioned_tickers(text)
     if not symbols:
         return None, None, "no_ticker"
     if len(symbols) > 1:
@@ -81,11 +140,10 @@ def ai_signal_is_valid(signal):
     except (TypeError, ValueError):
         return False
     text = str(signal.get("text") or "")
-    mentioned = [t for t in TICKERS
-                 if re.search(rf"(?<![A-Z0-9]){t}(?![A-Z0-9])", text.upper())]
+    mentioned = mentioned_tickers(text)
     if symbol not in TICKERS or direction not in ("LONG", "SHORT") or confidence < AI_MIN_CONFIDENCE:
         return False
-    if len(mentioned) > 1 or (mentioned and mentioned[0] != symbol):
+    if len(mentioned) != 1 or mentioned[0] != symbol:
         return False
     if TEMP_OUTAGE.search(text) and not MATERIAL_IMPACT.search(text):
         return False
@@ -386,9 +444,12 @@ def main():
     ai_classification_successes=0
     ai_classification_abstentions=0
     ai_classification_errors=0
+    # Review freshest publications first across all configured sources.
+    items.sort(key=lambda item: parse_published(item.get("published_at")) or datetime.min.replace(tzinfo=timezone.utc),
+               reverse=True)
     for item in items:
         symbol,direction,reason=parse_signal_details(item["text"])
-        if reason == "retrospective":
+        if reason in ("retrospective", "no_ticker", "multiple_tickers"):
             rejected_unparsed+=1
             rejection_reasons[reason]=rejection_reasons.get(reason,0)+1
             continue
@@ -430,7 +491,7 @@ def main():
                               "confidence", classification["confidence"])
                     else:
                         ai_classification_abstentions += 1
-                        print("AI abstained: no sufficiently clear ticker/direction or confidence below 0.65.")
+                        print("AI abstained: no single issuer, clear direction, or confidence >= 0.75.")
                 except Exception as exc:
                     classification_error = True
                     ai_classification_errors += 1
