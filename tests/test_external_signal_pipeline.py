@@ -24,6 +24,18 @@ class ExternalSignalParserTests(unittest.TestCase):
     def test_explicit_single_ticker_direction_is_accepted(self):
         self.assertEqual(parse_signal_details("Trading idea: LONG SBER"), ("SBER", "LONG", "accepted"))
 
+    def test_russian_issuer_alias_is_mapped_to_moex_ticker(self):
+        self.assertEqual(parse_signal_details("Сбербанк показал рост прибыли"), (None, None, "no_direction"))
+        self.assertEqual(parse_signal_details("Газпром и Сбербанк объявили результаты"), (None, None, "multiple_tickers"))
+
+    @patch("research_agent.external_signal_pipeline.call_ai")
+    def test_ai_can_classify_company_name_without_ticker_symbol(self, mocked):
+        mocked.return_value = {"symbol": "SBER", "direction": "LONG", "confidence": 0.82,
+                               "rationale": "Positive current earnings outlook"}
+        result = ai_classify("Сбербанк показал рост прибыли и повысил прогноз")
+        self.assertEqual(result["symbol"], "SBER")
+        self.assertEqual(result["direction"], "LONG")
+
     def test_retrospective_trade_report_is_rejected(self):
         self.assertEqual(parse_signal_details("Почему SHORT ALRS закрылся с убытком"), (None, None, "retrospective"))
 
