@@ -14,3 +14,6 @@ Telegram notes: the user can forward source posts directly to the bot. To read c
 Required secrets: GROQ_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID. Missing Groq credentials cause WAIT, never a virtual entry.
 
 History is stored in data/external_signals: sources.json, state.json, inbox.jsonl, reviews.jsonl and paper_trades.json.
+
+
+Virtual exits are processed from completed MOEX ISS H1 candles. If stop and target are both touched in one candle, stop is applied first. Round-trip costs are recorded as 0.26 percentage points. At most one open virtual position per ticker is allowed. Unprocessed and temporarily failed signals remain queued for later scheduled runs.
