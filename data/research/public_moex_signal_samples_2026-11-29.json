@@ -174,10 +174,10 @@
       }
     },
     {
-      "id": "investbatya_MOEX_BUY_15m_2026-11-14_1403",
+      "id": "investbatya_MOEX_BUY_15m_2026-11-14_0803",
       "source": "InvestBatya public signal statistics",
       "source_url": "https://www.investbatya.ru/signals/statistics?ticker=MOEX",
-      "published_at": "2026-11-14T14:03:00+03:00",
+      "published_at": "2026-11-14T08:03:00+03:00",
       "instrument": "MOEX",
       "market": "MOEX equities",
       "direction": "LONG",
@@ -228,6 +228,54 @@
         "time_to_event": "3.2 h",
         "closed_at": "2026-11-04T13:15:00+03:00"
       }
+    },
+    {
+      "id": "signals_moex_PLZL_LONG_15m_date_unknown",
+      "source": "Telegram @signals_moex",
+      "source_url": "https://t.me/s/signals_moex",
+      "post_url": "https://t.me/s/signals_moex/6224",
+      "published_at": null,
+      "instrument": "PLZL",
+      "market": "MOEX equities",
+      "direction": "LONG",
+      "timeframe": "15m",
+      "entry_price": 11450,
+      "target_price": 11670,
+      "stop_price": 11360,
+      "stated_reward_risk_ratio": null,
+      "source_notes": "Public channel post states LONG from 11,450 RUB, stop 11,360 RUB, target zone around 11,670 RUB. Publication date not exposed in archived page; not a current signal.",
+      "missing_fields": [
+        "publication_timestamp",
+        "current_market_price",
+        "H1/H4_confirmation",
+        "spread",
+        "relative_volume",
+        "event_risk"
+      ]
+    },
+    {
+      "id": "signals_moex_SNGSP_SHORT_15m_date_unknown",
+      "source": "Telegram @signals_moex",
+      "source_url": "https://t.me/s/signals_moex",
+      "post_url": "https://t.me/s/signals_moex/6224",
+      "published_at": null,
+      "instrument": "SNGSP",
+      "market": "MOEX equities",
+      "direction": "SHORT",
+      "timeframe": "15m",
+      "entry_price": 61.4,
+      "target_price": 60.4,
+      "stop_price": 61.63,
+      "stated_reward_risk_ratio": null,
+      "source_notes": "Public channel post states SHORT from 61.4 RUB, stop 61.63 RUB, target zone around 60.4 RUB. Publication date not exposed in archived page; not a current signal.",
+      "missing_fields": [
+        "publication_timestamp",
+        "current_market_price",
+        "H1/H4_confirmation",
+        "spread",
+        "relative_volume",
+        "event_risk"
+      ]
     }
   ]
 }
