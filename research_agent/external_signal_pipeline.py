@@ -298,6 +298,31 @@ def manage_positions(trades):
 def main():
     AI_CALL_STATS.update({"attempts": 0, "successes": 0, "errors": [], "by_purpose": {}})
     DATA.mkdir(parents=True,exist_ok=True)
+    if os.getenv("AGENT_SMOKE_TEST", "").strip().lower() in ("1", "true", "yes"):
+        try:
+            smoke = run_agent_smoke_test()
+        except Exception as exc:
+            smoke = {"mode": "TEST_ONLY", "status": "failed",
+                     "error": f"{type(exc).__name__}: {str(exc)[:400]}",
+                     "paper_trade_created": False, "live_orders_enabled": False}
+        diagnostics = {
+            "timestamp_utc": stamp(),
+            "agent_smoke_test": smoke,
+            "groq": {
+                "model": configured_groq_model(),
+                "api_key_present": bool(os.getenv("GROQ_API_KEY", "").strip()),
+                **AI_CALL_STATS
+            },
+            "processing": {
+                "candidates": 0, "specialist_reviews_completed": smoke.get("specialists_completed", 0),
+                "open_paper_positions": 0, "paper_trade_created": False,
+                "live_orders_enabled": False
+            }
+        }
+        (DATA/"run_diagnostics.json").write_text(
+            json.dumps(diagnostics, ensure_ascii=False, indent=2), encoding="utf-8")
+        print("Agent smoke test diagnostics:", json.dumps(diagnostics, ensure_ascii=False, sort_keys=True))
+        return 0 if smoke.get("status") == "success" else 1
     state=read(DATA/"state.json",{"seen":[],"telegram_offset":None})
     seen=set(state.get("seen",[])); cfg=read(DATA/"sources.json",{"rss_feeds":[]})
     items=[]
