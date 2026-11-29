@@ -263,6 +263,36 @@ def self_test():
 def main():
     self_test()
     dataset = json.loads(DATA.read_text(encoding="utf-8"))
+    if os.getenv("DIRECT_SIGNAL_REVIEW", "").lower() == "true":
+        ticker = os.getenv("MANUAL_SIGNAL_TICKER", "").strip().upper()
+        direction = os.getenv("MANUAL_SIGNAL_DIRECTION", "").strip().upper()
+        if not ticker or direction not in ("LONG", "SHORT"):
+            raise ValueError("Manual signal review requires ticker and LONG/SHORT direction.")
+        def optional_price(key):
+            value = os.getenv(key, "").strip()
+            if not value:
+                return None
+            try:
+                price = float(value.replace(",", "."))
+                if price <= 0:
+                    raise ValueError("price must be positive")
+                return price
+            except ValueError as exc:
+                raise ValueError(f"Invalid {key}: enter a positive number or leave blank.") from exc
+        manual = {
+            "id": "MANUAL-" + ticker + "-" + direction + "-" + str(int(time.time())),
+            "instrument": ticker,
+            "direction": direction,
+            "entry_price": optional_price("MANUAL_SIGNAL_ENTRY"),
+            "target_price": optional_price("MANUAL_SIGNAL_TARGET"),
+            "stop_price": optional_price("MANUAL_SIGNAL_STOP"),
+            "source": os.getenv("MANUAL_SIGNAL_SOURCE", "").strip() or "user supplied",
+            "missing_fields": [],
+            "historical_result": None,
+        }
+        manual["missing_fields"] = [field for field in ("entry_price", "target_price", "stop_price") if manual[field] is None]
+        dataset = {"signals": [manual]}
+        print("DIRECT_MANUAL_SIGNAL_MODE: ON; sample queue bypassed; no historical outcome")
     state_dir = Path("data/research/review_state")
     state_dir.mkdir(parents=True, exist_ok=True)
     state_path = state_dir / "completed.json"
