@@ -1,0 +1,123 @@
+name: TradingAgents Groq isolated evaluation
+# Evaluation-only. Public review never places orders or connects to a broker.
+
+on:
+  push:
+    branches:
+      - experiment/tradingagents-groq-evaluation
+    paths:
+      - ".github/workflows/tradingagents-groq-smoke.yml"
+      - "scripts/tradingagents_groq_smoke.py"
+      - "scripts/tradingagents_synthetic_team_test.py"
+      - "scripts/tradingagents_public_signal_review.py"
+      - "data/research/public_moex_signal_samples_2026-11-29.json"
+  workflow_dispatch:
+    inputs:
+      run_validation:
+        description: "Run the extra provider + four-scenario validation (uses additional Groq quota)"
+        required: true
+        type: boolean
+        default: false
+      gigachat_smoke:
+        description: "Run only the isolated GigaChat OAuth + chat test (no signal review, Groq or OpenRouter)"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tradingagents-groq-evaluation
+  cancel-in-progress: false
+
+jobs:
+  groq-validation:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout evaluation branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install pinned upstream TradingAgents
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "git+https://github.com/TauricResearch/TradingAgents.git@v0.7.1"
+      - name: Verify native Groq provider
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          TRADINGAGENTS_SMOKE_MODEL: openai/gpt-oss-20b
+        run: python scripts/tradingagents_groq_smoke.py
+      - name: Run four-case six-role synthetic decision suite
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          TRADINGAGENTS_SMOKE_MODEL: openai/gpt-oss-20b
+        run: python scripts/tradingagents_synthetic_team_test.py
+
+  gigachat-smoke:
+    if: github.event_name == 'workflow_dispatch' && inputs.gigachat_smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout evaluation branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install minimal client dependency
+        run: python -m pip install "langchain-openai==1.8.5"
+      - name: Test GigaChat OAuth and one chat completion
+        env:
+          GIGACHAT_AUTH_KEY: ${{ secrets.GIGACHAT_AUTH_KEY }}
+          GIGACHAT_MODEL: GigaChat
+        run: python scripts/tradingagents_gigachat_smoke.py
+
+  public-signal-review:
+    needs: groq-validation
+    if: github.event_name == 'workflow_dispatch' && always() && !inputs.gigachat_smoke && (needs.groq-validation.result == 'success' || needs.groq-validation.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout evaluation branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install pinned upstream TradingAgents
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "git+https://github.com/TauricResearch/TradingAgents.git@v0.7.1"
+      - name: Create checkpoint directory
+        run: mkdir -p data/research/review_state
+      - name: Restore public signal review checkpoint
+        uses: actions/cache/restore@v4
+        with:
+          path: data/research/review_state/
+          key: public-review-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            public-review-${{ github.ref_name }}-
+      - name: Review next public MOEX signal batch with six-role team
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GIGACHAT_AUTH_KEY: ${{ secrets.GIGACHAT_AUTH_KEY }}
+          GIGACHAT_MODEL: GigaChat
+          TRADINGAGENTS_SMOKE_MODEL: openai/gpt-oss-20b
+          OPENROUTER_MODEL: openrouter/free
+          PUBLIC_REVIEW_BATCH_SIZE: "2"
+        run: python scripts/tradingagents_public_signal_review.py
+      - name: Save public signal review checkpoint
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/research/review_state/
+          key: public-review-${{ github.ref_name }}-${{ github.run_id }}
