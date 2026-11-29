@@ -58,4 +58,19 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/external_signals
-          git diff --cached --quiet || (git commit -m "Update external signal review and paper trading history [skip ci]" && git push)
+          if git diff --cached --quiet; then
+            echo "No signal history changes to commit."
+            exit 0
+          fi
+          git commit -m "Update external signal review and paper trading history [skip ci]"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "Signal history committed."
+              exit 0
+            fi
+            echo "Push race detected; rebasing on latest main (attempt $attempt)."
+            git fetch origin main
+            git rebase origin/main
+          done
+          echo "Unable to push signal history after three attempts."
+          exit 1
