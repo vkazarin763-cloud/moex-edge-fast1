@@ -14,7 +14,6 @@ MODEL = os.getenv("TRADINGAGENTS_SMOKE_MODEL", "openai/gpt-oss-20b")
 PROVIDER_SPECS = [
     ("groq", MODEL, "GROQ_API_KEY"),
     ("openrouter", os.getenv("OPENROUTER_MODEL", "openrouter/free"), "OPENROUTER_API_KEY"),
-    ("nvidia", os.getenv("NVIDIA_MODEL", "meta/llama-3.3-70b-instruct"), "NVIDIA_API_KEY"),
 ]
 DATA = Path("data/research/public_moex_signal_samples_2026-11-29.json")
 
@@ -61,7 +60,7 @@ def build_llm_chain():
         except Exception as exc:
             print(f"MODEL_PROVIDER_INIT_FAILED: {provider}: {type(exc).__name__}: {str(exc)[:140]}")
     if not clients:
-        raise RuntimeError("No model providers configured. Add GROQ_API_KEY, OPENROUTER_API_KEY or NVIDIA_API_KEY.")
+        raise RuntimeError("No model providers configured. Add GROQ_API_KEY or OPENROUTER_API_KEY.")
     return clients
 
 
