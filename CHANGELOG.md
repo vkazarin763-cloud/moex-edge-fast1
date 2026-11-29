@@ -177,3 +177,11 @@
 
 ## 2026-11-21 — Finam mode safety observation
 - Safety CI run 44864354084 reported derived `FINAM_DRY_RUN=live`. No order was sent. Scheduled and standard manual executor workflows hardcode DRY_RUN; two separate manual workflows remain live-capable behind explicit confirmations. Recorded in handoff; no configuration was changed.
+
+## 2026-11-29 — исследование корпоративных действий и стратегий
+- В Finam REST corporate-actions диагностику добавлена проверка enum `sort_direction=ASC`; предыдущие запросы с lowercase `asc` возвращали HTTP 400. Повторный read-only batch подтвердил 56/56 dividend endpoint и 41/41 split endpoint.
+- В артефакте `weekly-strategy-research`: 206 dividend rows, 7 split rows (1 точный повтор TRNFP), 56 квалифицированных инструментов, 7 с недостаточной историей; все 2 184 сравнения с депозитом остались `NOT_COMPARABLE`.
+- Добавлена дедупликация точных повторов corporate-action payloads с сохранением сырых строк и раздельным подсчётом raw/unique/duplicate/undated событий; результат ожидает нового CI и артефакта.
+- Добавлен снимок покрытия правил распределений ПИФ Банка России (2026-09-30): 19/19 тикеров сопоставлены по ISIN, право на выплаты пайщикам не предусмотрено. Это не заменяет историческую проверку изменений правил.
+- MOEX ISS не подключается к стратегии: TLS-проверка в runner не прошла, а официальные условия ISS требуют договора для использования за пределами ознакомления. HTTP downgrade исключён из probe.
+- Исследовательские правила не меняют торговый контур; реальные заявки не отправляются.
