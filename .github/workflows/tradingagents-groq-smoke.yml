@@ -9,6 +9,8 @@ on:
       - ".github/workflows/tradingagents-groq-smoke.yml"
       - "scripts/tradingagents_groq_smoke.py"
       - "scripts/tradingagents_synthetic_team_test.py"
+      - "scripts/tradingagents_public_signal_review.py"
+      - "data/research/public_moex_signal_samples_2026-11-29.json"
   workflow_dispatch:
 
 permissions:
@@ -44,3 +46,8 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           TRADINGAGENTS_SMOKE_MODEL: openai/gpt-oss-20b
         run: python scripts/tradingagents_synthetic_team_test.py
+      - name: Review public MOEX signal samples with six-role team
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          TRADINGAGENTS_SMOKE_MODEL: openai/gpt-oss-20b
+        run: python scripts/tradingagents_public_signal_review.py
