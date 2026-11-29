@@ -56,6 +56,15 @@ Synthetic scenario: {json.dumps(SCENARIO, ensure_ascii=False)}
     response = llm.invoke(prompt)
     return parse_json(getattr(response, "content", response))
 
+def safe_ask(llm, key: str, role: str, instruction: str, schema: str, context: dict | None = None):
+    try:
+        result = ask(llm, role, instruction, schema, context)
+        print(f"AGENT {key.upper()}: {json.dumps(result, ensure_ascii=False)}")
+        return result
+    except Exception as exc:
+        print(f"AGENT {key.upper()}: FAILED ({type(exc).__name__})", file=sys.stderr)
+        return None
+
 def main() -> int:
     client = create_llm_client(provider="groq", model=MODEL)
     llm = client.get_llm()
@@ -67,29 +76,47 @@ def main() -> int:
         ("bear", "bear researcher", "Challenge the LONG thesis and identify the strongest failure mode.", '{"case":"short argument","key_risk":"one risk"}'),
     ]
     for key, role, instruction, schema in tasks:
-        results[key] = ask(llm, role, instruction, schema)
-        print(f"AGENT {key.upper()}: {json.dumps(results[key], ensure_ascii=False)}")
+        results[key] = safe_ask(llm, key, role, instruction, schema)
 
-    results["risk"] = ask(
-        llm, "independent risk manager",
+    if any(results[key] is None for key in ("trend", "technical", "bull", "bear")):
+        print("FINAL_DECISION: WAIT")
+        print("TEST_STATUS: INCOMPLETE - specialist response failed")
+        return 1
+    if results["trend"].get("stance") not in {"SUPPORT", "OPPOSE", "NEUTRAL"}:
+        print("FINAL_DECISION: WAIT")
+        print("TEST_STATUS: INCOMPLETE - invalid trend stance")
+        return 1
+    if results["technical"].get("stance") not in {"SUPPORT", "OPPOSE", "NEUTRAL"}:
+        print("FINAL_DECISION: WAIT")
+        print("TEST_STATUS: INCOMPLETE - invalid technical stance")
+        return 1
+
+    results["risk"] = safe_ask(
+        llm, "risk", "independent risk manager",
         "Decide whether this synthetic setup passes risk controls. Veto if data quality is invalid, reward/risk is below 2.0, spread exceeds 0.5%, or a scheduled event is within 30 minutes.",
         '{"risk_clear":true|false,"reasons":["short reason"]}',
         {k: results[k] for k in ("trend", "technical", "bull", "bear")},
     )
-    if not isinstance(results["risk"].get("risk_clear"), bool):
-        raise ValueError("risk agent omitted boolean risk_clear")
-    print(f"AGENT RISK: {json.dumps(results['risk'], ensure_ascii=False)}")
+    if results["risk"] is None or not isinstance(results["risk"].get("risk_clear"), bool):
+        print("FINAL_DECISION: WAIT")
+        print("TEST_STATUS: INCOMPLETE - risk agent failed or returned invalid schema")
+        return 1
 
-    results["coordinator"] = ask(
-        llm, "lead coordinator",
+    results["coordinator"] = safe_ask(
+        llm, "coordinator", "lead coordinator",
         "Weigh all specialist opinions. Choose ENTER, REJECT, or WAIT for this LONG signal. Do not override a clear risk veto.",
         '{"decision":"ENTER|REJECT|WAIT","rationale":"short explanation"}',
         results,
     )
+    if results["coordinator"] is None:
+        print("FINAL_DECISION: WAIT")
+        print("TEST_STATUS: INCOMPLETE - coordinator failed")
+        return 1
     proposed = str(results["coordinator"].get("decision", "")).upper()
     if proposed not in {"ENTER", "REJECT", "WAIT"}:
-        raise ValueError("coordinator returned an invalid decision")
-    print(f"AGENT COORDINATOR: {json.dumps(results['coordinator'], ensure_ascii=False)}")
+        print("FINAL_DECISION: WAIT")
+        print("TEST_STATUS: INCOMPLETE - coordinator returned invalid decision")
+        return 1
 
     # Deterministic safety gate: LLM consensus alone cannot authorize an entry.
     hard_risk_ok = (
@@ -114,7 +141,7 @@ def main() -> int:
 
     print(f"FINAL_DECISION: {final}")
     print(f"SAFETY_GATE: {gate}")
-    print("PASS: six-role synthetic decision cycle completed; no real market data or broker actions.")
+    print("TEST_STATUS: PASS - six-role synthetic decision cycle completed; no real market data or broker actions.")
     return 0
 
 if __name__ == "__main__":
