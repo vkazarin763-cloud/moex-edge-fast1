@@ -268,6 +268,7 @@ def main():
     rejected_seen=0
     rejection_reasons={}
     rejection_samples=[]
+    ai_classification_attempts=0
     for item in items:
         symbol,direction,reason=parse_signal_details(item["text"])
         if reason == "retrospective":
@@ -290,7 +291,8 @@ def main():
             rejection_reasons[reason]=rejection_reasons.get(reason,0)+1
             if len(rejection_samples)<8:
                 rejection_samples.append({"reason":reason,"text":item["text"][:280]})
-            if len(candidates) < MAX_PER_RUN and sum(1 for x in candidates if x.get("direction_source") == "AI") < 12:
+            if ai_classification_attempts < 12:
+                ai_classification_attempts += 1
                 try:
                     classification = ai_classify(item["text"])
                     if classification:
