@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Read-only MOEX ISS probe; TLS verification is always enabled."""
+"""Manual-only MOEX ISS connectivity probe.
+
+Do not run in the profit-oriented research workflow without confirming data-use
+rights with MOEX. TLS verification is mandatory; never downgrade to HTTP.
+"""
 import json
 import ssl
 from urllib.error import HTTPError, URLError
@@ -8,7 +12,6 @@ from urllib.request import Request, urlopen
 ISS = "https://iss.moex.com/iss"
 URLS = [
     f"{ISS}/statistics/engines/stock/splits.json?iss.meta=off",
-    "http://iss.moex.com/iss/statistics/engines/stock/splits.json?iss.meta=off",
     f"{ISS}/cci/corp-actions/dividends.json?iss.meta=off",
 ]
 
@@ -19,7 +22,7 @@ def main():
         print(f"\nURL {url}")
         try:
             request = Request(url, headers={"Accept": "application/json", "User-Agent": "moex-edge-readonly-research/1.0"})
-            with urlopen(request, timeout=20, context=context if url.startswith("https:") else None) as response:
+            with urlopen(request, timeout=20, context=context) as response:
                 raw = response.read(200_000).decode("utf-8", "replace")
                 print("HTTP", response.status, "FINAL_URL", response.geturl(), "CONTENT_TYPE", response.headers.get("Content-Type"))
             try:
