@@ -36,8 +36,8 @@ The four specialists are independent and may run concurrently. They must not rec
 ## Resource limits
 
 - At most four concurrent specialist requests.
-- Each provider client has a 60-second request timeout.
-- Specialist phase has a 210-second orchestration timeout.
+- GigaChat HTTP requests use a 45-second timeout; other providers retain their configured client timeouts.
+- Each role has a 210-second overall retry/orchestration budget; the parallel specialist phase also has a 210-second join timeout.
 - Each GigaChat response is capped at 700 output tokens.
 - Provider retries are bounded; authentication failures and daily quota exhaustion must not loop indefinitely.
 - Do not add a separate planning-model call: planning is deterministic and free.
