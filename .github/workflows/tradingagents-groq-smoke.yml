@@ -35,6 +35,42 @@ on:
         required: true
         type: boolean
         default: false
+      manual_signal_review:
+        description: "Review the manually entered signal instead of sample queue"
+        required: true
+        type: boolean
+        default: false
+      signal_ticker:
+        description: "Ticker, e.g. AFLT"
+        required: false
+        type: string
+        default: ""
+      signal_direction:
+        description: "LONG or SHORT"
+        required: false
+        type: choice
+        options: [LONG, SHORT]
+        default: LONG
+      signal_entry:
+        description: "Entry price (optional; blank means unknown)"
+        required: false
+        type: string
+        default: ""
+      signal_target:
+        description: "Target price (optional)"
+        required: false
+        type: string
+        default: ""
+      signal_stop:
+        description: "Stop price (optional)"
+        required: false
+        type: string
+        default: ""
+      signal_source:
+        description: "Source URL or name"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -206,6 +242,13 @@ jobs:
           TRADINGAGENTS_SMOKE_MODEL: openai/gpt-oss-20b
           OPENROUTER_MODEL: openrouter/free
           PUBLIC_REVIEW_BATCH_SIZE: "1"
+          DIRECT_SIGNAL_REVIEW: ${{ inputs.manual_signal_review }}
+          MANUAL_SIGNAL_TICKER: ${{ inputs.signal_ticker }}
+          MANUAL_SIGNAL_DIRECTION: ${{ inputs.signal_direction }}
+          MANUAL_SIGNAL_ENTRY: ${{ inputs.signal_entry }}
+          MANUAL_SIGNAL_TARGET: ${{ inputs.signal_target }}
+          MANUAL_SIGNAL_STOP: ${{ inputs.signal_stop }}
+          MANUAL_SIGNAL_SOURCE: ${{ inputs.signal_source }}
         run: python scripts/tradingagents_public_signal_review.py
       - name: Save public signal review checkpoint
         if: always()
