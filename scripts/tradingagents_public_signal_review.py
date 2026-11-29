@@ -1,27 +1,55 @@
-"""Evaluate public MOEX signal candidates with the six-role Groq team.
+"""Review historical public MOEX signals with a six-role Groq team.
 
-Historical public posts only. Unknown fields stay unknown; no market-data lookup,
-no broker connection, no order placement. This is a shadow triage, not a backtest.
+No market-data lookup, broker connection, or order placement. Historical outcomes
+are withheld from the agents and printed only after the decision to avoid leakage.
 """
 import json
 import os
 import sys
 from pathlib import Path
-
 from tradingagents.llm_clients.factory import create_llm_client
 
 MODEL = os.getenv("TRADINGAGENTS_SMOKE_MODEL", "openai/gpt-oss-20b")
 DATA = Path("data/research/public_moex_signal_samples_2026-11-29.json")
 
 
+def calculate_reward_risk(signal):
+    """Calculate R/R only from explicit entry, target, stop and direction."""
+    entry, target, stop = (signal.get(k) for k in ("entry_price", "target_price", "stop_price"))
+    direction = signal.get("direction")
+    if any(v is None for v in (entry, target, stop)) or direction not in ("LONG", "SHORT"):
+        return None
+    try:
+        entry, target, stop = float(entry), float(target), float(stop)
+    except (TypeError, ValueError):
+        return None
+    if direction == "LONG":
+        reward, risk = target - entry, entry - stop
+    else:
+        reward, risk = entry - target, stop - entry
+    if reward <= 0 or risk <= 0:
+        return None
+    return round(reward / risk, 4)
+
+
+def validate_rr(signal):
+    calculated = calculate_reward_risk(signal)
+    stated = signal.get("stated_reward_risk_ratio")
+    mismatch = None
+    if calculated is not None and stated is not None:
+        mismatch = abs(calculated - float(stated)) > max(0.05, abs(calculated) * 0.10)
+    return calculated, mismatch
+
+
 def ask(llm, role, signal, instruction, schema, context=None):
     prompt = f"""You are {role} in a cautious six-role review team.
-Review ONLY this public signal record. Do not fetch or invent current prices,
-technical indicators, events, or missing values. Explicitly treat null/unknown as unknown.
-This is a historical public idea, not a live instruction.
+Review ONLY this public historical signal. Never fetch or invent prices, indicators,
+events, entry prices, or missing values. Explicitly treat null/unknown as unknown.
+CRITICAL: Do NOT calculate, estimate, or guess reward/risk, percentages, or prices.
+If entry_price is null, say reward/risk cannot be calculated. Never assume an entry.
 Return exactly one JSON object matching: {schema}
 Task: {instruction}
-Signal record: {json.dumps(signal, ensure_ascii=False)}
+Signal: {json.dumps(signal, ensure_ascii=False)}
 Other role findings: {json.dumps(context or {}, ensure_ascii=False)}
 """
     response = llm.invoke(prompt)
@@ -39,19 +67,36 @@ Other role findings: {json.dumps(context or {}, ensure_ascii=False)}
     return result
 
 
+def self_test():
+    cases = [
+        ({"direction":"LONG","entry_price":100,"target_price":120,"stop_price":90}, 2.0),
+        ({"direction":"SHORT","entry_price":100,"target_price":80,"stop_price":110}, 2.0),
+        ({"direction":"LONG","entry_price":None,"target_price":120,"stop_price":90}, None),
+        ({"direction":"LONG","entry_price":100,"target_price":90,"stop_price":110}, None),
+    ]
+    for signal, expected in cases:
+        actual = calculate_reward_risk(signal)
+        if actual != expected:
+            raise AssertionError(f"R/R validator failed: expected {expected}, got {actual}")
+    print("DETERMINISTIC_RR_VALIDATOR: PASS (LONG, SHORT, missing entry, invalid geometry)")
+
+
 def main():
+    self_test()
     dataset = json.loads(DATA.read_text(encoding="utf-8"))
     llm = create_llm_client(provider="groq", model=MODEL).get_llm()
-    completed = 0
-    failed = 0
-    for signal in dataset["signals"]:
+    completed = failed = 0
+    for original in dataset["signals"]:
+        # Do not expose known historical outcomes to the reviewers.
+        outcome = original.get("historical_result")
+        signal = {k: v for k, v in original.items() if k != "historical_result"}
         print(f"\\n===== PUBLIC SIGNAL: {signal['id']} | {signal['instrument']} {signal['direction']} =====")
         findings = {}
         roles = [
-            ("trend", "trend analyst", "Assess what trend evidence is actually present. Return stance SUPPORT/OPPOSE/NEUTRAL/UNKNOWN.", '{"stance":"SUPPORT|OPPOSE|NEUTRAL|UNKNOWN","reason":"..."}'),
-            ("technical", "technical analyst", "Assess setup quality using only stated values. Return stance SUPPORT/OPPOSE/NEUTRAL/UNKNOWN.", '{"stance":"SUPPORT|OPPOSE|NEUTRAL|UNKNOWN","reason":"..."}'),
-            ("bull", "bull researcher", "Give the strongest case for the published direction, using only source facts.", '{"case":"...","assumptions":["..."]}'),
-            ("bear", "bear researcher", "Challenge the published idea and identify failure modes and missing evidence.", '{"case":"...","risks":["..."]}'),
+            ("trend", "trend analyst", "Assess only stated trend evidence. Use SUPPORT/OPPOSE/NEUTRAL/UNKNOWN.", '{"stance":"SUPPORT|OPPOSE|NEUTRAL|UNKNOWN","reason":"..."}'),
+            ("technical", "technical analyst", "Assess setup quality using only stated values. Use SUPPORT/OPPOSE/NEUTRAL/UNKNOWN.", '{"stance":"SUPPORT|OPPOSE|NEUTRAL|UNKNOWN","reason":"..."}'),
+            ("bull", "bull researcher", "Give the strongest case for the published direction using source facts only; no invented numeric claims.", '{"case":"...","assumptions":["..."],"rr_calculation":null}'),
+            ("bear", "bear researcher", "Challenge the idea and identify failure modes and missing evidence; no invented numeric claims.", '{"case":"...","risks":["..."],"rr_calculation":null}'),
         ]
         try:
             for key, role, task, schema in roles:
@@ -59,35 +104,39 @@ def main():
                 print(f"AGENT_{key.upper()}: {json.dumps(findings[key], ensure_ascii=False)}")
             findings["risk"] = ask(
                 llm, "independent risk manager", signal,
-                "Return risk_clear=true only if entry, stop, target, current price, H1/H4 confirmation, spread, volume and event risk are all adequately known; veto stated R/R below 2.0. Otherwise false.",
+                "Return risk_clear=true only if entry, stop, target, current price, H1/H4 confirmation, spread, volume and event risk are all adequately known. Veto R/R below 2.0 when it is explicitly stated or deterministically calculable. If entry is missing, R/R is unknown.",
                 '{"risk_clear":true|false,"reasons":["..."]}', findings)
             print(f"AGENT_RISK: {json.dumps(findings['risk'], ensure_ascii=False)}")
             findings["coordinator"] = ask(
                 llm, "lead coordinator", signal,
-                "Choose ENTER, REJECT or WAIT based only on the evidence and role findings. Missing critical data means WAIT; never invent it.",
+                "Choose ENTER, REJECT or WAIT based only on evidence and role findings. Missing critical data means WAIT; never invent it.",
                 '{"decision":"ENTER|REJECT|WAIT","rationale":"..."}', findings)
             print(f"AGENT_COORDINATOR: {json.dumps(findings['coordinator'], ensure_ascii=False)}")
-            rr = signal.get("stated_reward_risk_ratio")
-            required_missing = any(signal.get(k) is None for k in ("entry_price", "target_price", "stop_price"))
-            if rr is not None and rr < 2.0:
-                final = "REJECT"
-                gate = "stated reward/risk below 2.0"
-            elif required_missing or signal.get("missing_fields"):
-                final = "WAIT"
-                gate = "critical fields missing; no inference allowed"
+
+            rr, mismatch = validate_rr(signal)
+            print(f"DETERMINISTIC_RR: {rr if rr is not None else 'UNKNOWN'}")
+            if mismatch:
+                print(f"RR_SOURCE_MISMATCH: calculated={rr}, stated={signal.get('stated_reward_risk_ratio')}")
+            stated = signal.get("stated_reward_risk_ratio")
+            missing = any(signal.get(k) is None for k in ("entry_price", "target_price", "stop_price"))
+            if (stated is not None and float(stated) < 2.0) or (rr is not None and rr < 2.0):
+                final, gate = "REJECT", "stated or calculated reward/risk below 2.0"
+            elif mismatch:
+                final, gate = "WAIT", "source reward/risk conflicts with deterministic calculation"
+            elif missing or signal.get("missing_fields"):
+                final, gate = "WAIT", "critical fields missing; no inference allowed"
             elif findings["risk"].get("risk_clear") is not True:
-                final = "WAIT"
-                gate = "risk manager did not clear"
+                final, gate = "WAIT", "risk manager did not clear"
             elif (findings["coordinator"].get("decision") == "ENTER"
                   and findings["trend"].get("stance") == "SUPPORT"
                   and findings["technical"].get("stance") == "SUPPORT"):
-                final = "ENTER"
-                gate = "all evidence and confirmations passed"
+                final, gate = "ENTER", "all evidence and confirmations passed"
             else:
-                final = "WAIT"
-                gate = "insufficient confirmation"
+                final, gate = "WAIT", "insufficient confirmation"
             print(f"FINAL_DECISION: {final}")
             print(f"SAFETY_GATE: {gate}")
+            if outcome:
+                print(f"HISTORICAL_OUTCOME_NOT_SHOWN_TO_AGENTS: {json.dumps(outcome, ensure_ascii=False)}")
             completed += 1
         except Exception as exc:
             print(f"FINAL_DECISION: WAIT (incomplete review: {type(exc).__name__}: {str(exc)[:160]})")
