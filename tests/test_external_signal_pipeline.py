@@ -60,6 +60,12 @@ class ExternalSignalParserTests(unittest.TestCase):
         self.assertEqual(result["direction_source"], "AI")
 
     @patch("research_agent.external_signal_pipeline.call_ai")
+    def test_ai_does_not_choose_one_ticker_from_multi_ticker_article(self, mocked):
+        mocked.return_value = {"symbol": "GAZP", "direction": "LONG", "confidence": 0.9,
+                               "rationale": "Test"}
+        self.assertIsNone(ai_classify("GAZP and VTBR are both discussed in this publication"))
+
+    @patch("research_agent.external_signal_pipeline.call_ai")
     def test_ai_neutral_or_low_confidence_is_not_a_signal(self, mocked):
         mocked.return_value = {"symbol": "SBER", "direction": "NEUTRAL", "confidence": 0.99}
         self.assertIsNone(ai_classify("Обзор рынка без торговой идеи"))
