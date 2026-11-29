@@ -81,7 +81,7 @@ jobs:
 
   public-signal-review:
     needs: groq-validation
-    if: always() && !inputs.gigachat_smoke && (needs.groq-validation.result == 'success' || needs.groq-validation.result == 'skipped')
+    if: github.event_name == 'workflow_dispatch' && always() && !inputs.gigachat_smoke && (needs.groq-validation.result == 'success' || needs.groq-validation.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
