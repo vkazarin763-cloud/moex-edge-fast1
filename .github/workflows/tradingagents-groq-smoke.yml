@@ -46,8 +46,22 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           TRADINGAGENTS_SMOKE_MODEL: openai/gpt-oss-20b
         run: python scripts/tradingagents_synthetic_team_test.py
-      - name: Review public MOEX signal samples with six-role team
+      - name: Restore public signal review checkpoint
+        uses: actions/cache/restore@v4
+        with:
+          path: data/research/review_state/
+          key: public-review-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            public-review-${{ github.ref_name }}-
+      - name: Review next public MOEX signal batch with six-role team
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           TRADINGAGENTS_SMOKE_MODEL: openai/gpt-oss-20b
+          PUBLIC_REVIEW_BATCH_SIZE: "2"
         run: python scripts/tradingagents_public_signal_review.py
+      - name: Save public signal review checkpoint
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/research/review_state/
+          key: public-review-${{ github.ref_name }}-${{ github.run_id }}
