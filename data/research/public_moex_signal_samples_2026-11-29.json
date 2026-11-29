@@ -291,7 +291,7 @@
       "target_price": null,
       "stop_price": null,
       "stated_reward_risk_ratio": null,
-      "source_notes": "ETP Invest lists NR4_Breakout LONG position dated 2026-11-19 with observed strategy P/L -0.10% on snapshot dated 2026-11-19. This is a strategy-position snapshot, not a fully closed trade record.",
+      "source_notes": "ETP Invest historical strategy-position snapshot: Breakout-2026-11-19; reported position direction and observation only. No individual stop/target or closed-trade status is provided.",
       "missing_fields": [
         "target_price",
         "stop_price",
@@ -323,7 +323,7 @@
       "target_price": null,
       "stop_price": null,
       "stated_reward_risk_ratio": null,
-      "source_notes": "ETP Invest lists MACD_Classic SHORT position dated 2026-11-18 with observed strategy P/L 1.46% on snapshot dated 2026-11-19. This is a strategy-position snapshot, not a fully closed trade record.",
+      "source_notes": "ETP Invest historical strategy-position snapshot: Classic-2026-11-18; reported position direction and observation only. No individual stop/target or closed-trade status is provided.",
       "missing_fields": [
         "target_price",
         "stop_price",
@@ -355,7 +355,7 @@
       "target_price": null,
       "stop_price": null,
       "stated_reward_risk_ratio": null,
-      "source_notes": "ETP Invest lists MACD_Zero_Line LONG position dated 2026-11-12 with observed strategy P/L -2.00% on snapshot dated 2026-11-19. This is a strategy-position snapshot, not a fully closed trade record.",
+      "source_notes": "ETP Invest historical strategy-position snapshot: Line-2026-11-12; reported position direction and observation only. No individual stop/target or closed-trade status is provided.",
       "missing_fields": [
         "target_price",
         "stop_price",
@@ -387,7 +387,7 @@
       "target_price": null,
       "stop_price": null,
       "stated_reward_risk_ratio": null,
-      "source_notes": "ETP Invest lists OBV_Trend LONG position dated 2026-11-11 with observed strategy P/L -1.85% on snapshot dated 2026-11-19. This is a strategy-position snapshot, not a fully closed trade record.",
+      "source_notes": "ETP Invest historical strategy-position snapshot: Trend-2026-11-11; reported position direction and observation only. No individual stop/target or closed-trade status is provided.",
       "missing_fields": [
         "target_price",
         "stop_price",
@@ -419,7 +419,7 @@
       "target_price": null,
       "stop_price": null,
       "stated_reward_risk_ratio": null,
-      "source_notes": "ETP Invest lists NR7_Inside_Day LONG position dated 2026-11-05 with observed strategy P/L -0.44% on snapshot dated 2026-11-19. This is a strategy-position snapshot, not a fully closed trade record.",
+      "source_notes": "ETP Invest historical strategy-position snapshot: Day-2026-11-05; reported position direction and observation only. No individual stop/target or closed-trade status is provided.",
       "missing_fields": [
         "target_price",
         "stop_price",
@@ -451,7 +451,7 @@
       "target_price": null,
       "stop_price": null,
       "stated_reward_risk_ratio": null,
-      "source_notes": "ETP Invest lists Internal_Bar_Strength SHORT position dated 2026-10-29 with observed strategy P/L 2.16% on snapshot dated 2026-11-19. This is a strategy-position snapshot, not a fully closed trade record.",
+      "source_notes": "ETP Invest historical strategy-position snapshot: Strength-2026-10-29; reported position direction and observation only. No individual stop/target or closed-trade status is provided.",
       "missing_fields": [
         "target_price",
         "stop_price",
@@ -483,7 +483,7 @@
       "target_price": null,
       "stop_price": null,
       "stated_reward_risk_ratio": null,
-      "source_notes": "ETP Invest lists Donchian_55 LONG position dated 2026-10-27 with observed strategy P/L -0.77% on snapshot dated 2026-11-19. This is a strategy-position snapshot, not a fully closed trade record.",
+      "source_notes": "ETP Invest historical strategy-position snapshot: 55-2026-10-27; reported position direction and observation only. No individual stop/target or closed-trade status is provided.",
       "missing_fields": [
         "target_price",
         "stop_price",
@@ -515,7 +515,7 @@
       "target_price": null,
       "stop_price": null,
       "stated_reward_risk_ratio": null,
-      "source_notes": "ETP Invest lists Keltner_Channel LONG position dated 2026-10-27 with observed strategy P/L -0.77% on snapshot dated 2026-11-19. This is a strategy-position snapshot, not a fully closed trade record.",
+      "source_notes": "ETP Invest historical strategy-position snapshot: Channel-2026-10-27; reported position direction and observation only. No individual stop/target or closed-trade status is provided.",
       "missing_fields": [
         "target_price",
         "stop_price",
@@ -547,7 +547,7 @@
       "target_price": null,
       "stop_price": null,
       "stated_reward_risk_ratio": null,
-      "source_notes": "ETP Invest lists Darvas_Box LONG position dated 2026-10-27 with observed strategy P/L 1.13% on snapshot dated 2026-11-19. This is a strategy-position snapshot, not a fully closed trade record.",
+      "source_notes": "ETP Invest historical strategy-position snapshot: Box-2026-10-27; reported position direction and observation only. No individual stop/target or closed-trade status is provided.",
       "missing_fields": [
         "target_price",
         "stop_price",
@@ -579,7 +579,7 @@
       "target_price": null,
       "stop_price": null,
       "stated_reward_risk_ratio": null,
-      "source_notes": "ETP Invest lists Turtle_System_2 LONG position dated 2026-10-27 with observed strategy P/L -0.41% on snapshot dated 2026-11-19. This is a strategy-position snapshot, not a fully closed trade record.",
+      "source_notes": "ETP Invest historical strategy-position snapshot: 2-2026-10-27; reported position direction and observation only. No individual stop/target or closed-trade status is provided.",
       "missing_fields": [
         "target_price",
         "stop_price",
@@ -611,7 +611,7 @@
       "target_price": null,
       "stop_price": null,
       "stated_reward_risk_ratio": null,
-      "source_notes": "ETP Invest lists Z_Score_2_5 SHORT position dated 2026-10-27 with observed strategy P/L 0.57% on snapshot dated 2026-11-19. This is a strategy-position snapshot, not a fully closed trade record.",
+      "source_notes": "ETP Invest historical strategy-position snapshot: 5-2026-10-27; reported position direction and observation only. No individual stop/target or closed-trade status is provided.",
       "missing_fields": [
         "target_price",
         "stop_price",
@@ -643,7 +643,7 @@
       "target_price": null,
       "stop_price": null,
       "stated_reward_risk_ratio": null,
-      "source_notes": "ETP Invest lists EMA_20_50 LONG position dated 2026-10-20 with observed strategy P/L 3.27% on snapshot dated 2026-11-19. This is a strategy-position snapshot, not a fully closed trade record.",
+      "source_notes": "ETP Invest historical strategy-position snapshot: 50-2026-10-20; reported position direction and observation only. No individual stop/target or closed-trade status is provided.",
       "missing_fields": [
         "target_price",
         "stop_price",
@@ -675,7 +675,7 @@
       "target_price": null,
       "stop_price": null,
       "stated_reward_risk_ratio": null,
-      "source_notes": "ETP Invest lists DMI_Cross LONG position dated 2026-10-14 with observed strategy P/L 3.44% on snapshot dated 2026-11-19. This is a strategy-position snapshot, not a fully closed trade record.",
+      "source_notes": "ETP Invest historical strategy-position snapshot: Cross-2026-10-14; reported position direction and observation only. No individual stop/target or closed-trade status is provided.",
       "missing_fields": [
         "target_price",
         "stop_price",
@@ -707,7 +707,7 @@
       "target_price": null,
       "stop_price": null,
       "stated_reward_risk_ratio": null,
-      "source_notes": "ETP Invest lists Bollinger_Bands SHORT position dated 2026-10-13 with observed strategy P/L -2.75% on snapshot dated 2026-11-19. This is a strategy-position snapshot, not a fully closed trade record.",
+      "source_notes": "ETP Invest historical strategy-position snapshot: Bands-2026-10-13; reported position direction and observation only. No individual stop/target or closed-trade status is provided.",
       "missing_fields": [
         "target_price",
         "stop_price",
@@ -739,7 +739,7 @@
       "target_price": null,
       "stop_price": null,
       "stated_reward_risk_ratio": null,
-      "source_notes": "ETP Invest lists Squeeze_Breakout LONG position dated 2026-10-13 with observed strategy P/L 2.55% on snapshot dated 2026-11-19. This is a strategy-position snapshot, not a fully closed trade record.",
+      "source_notes": "ETP Invest historical strategy-position snapshot: Breakout-2026-10-13; reported position direction and observation only. No individual stop/target or closed-trade status is provided.",
       "missing_fields": [
         "target_price",
         "stop_price",
@@ -771,7 +771,7 @@
       "target_price": null,
       "stop_price": null,
       "stated_reward_risk_ratio": null,
-      "source_notes": "ETP Invest lists Volume_Breakout LONG position dated 2026-10-13 with observed strategy P/L 2.55% on snapshot dated 2026-11-19. This is a strategy-position snapshot, not a fully closed trade record.",
+      "source_notes": "ETP Invest historical strategy-position snapshot: Breakout-2026-10-13; reported position direction and observation only. No individual stop/target or closed-trade status is provided.",
       "missing_fields": [
         "target_price",
         "stop_price",
@@ -803,7 +803,7 @@
       "target_price": null,
       "stop_price": null,
       "stated_reward_risk_ratio": null,
-      "source_notes": "ETP Invest lists SMA_10_30 LONG position dated 2026-10-08 with observed strategy P/L 6.80% on snapshot dated 2026-11-19. This is a strategy-position snapshot, not a fully closed trade record.",
+      "source_notes": "ETP Invest historical strategy-position snapshot: 30-2026-10-08; reported position direction and observation only. No individual stop/target or closed-trade status is provided.",
       "missing_fields": [
         "target_price",
         "stop_price",
@@ -835,7 +835,7 @@
       "target_price": null,
       "stop_price": null,
       "stated_reward_risk_ratio": null,
-      "source_notes": "ETP Invest lists Momentum_1M LONG position dated 2026-10-07 with observed strategy P/L 5.13% on snapshot dated 2026-11-19. This is a strategy-position snapshot, not a fully closed trade record.",
+      "source_notes": "ETP Invest historical strategy-position snapshot: 1M-2026-10-07; reported position direction and observation only. No individual stop/target or closed-trade status is provided.",
       "missing_fields": [
         "target_price",
         "stop_price",
