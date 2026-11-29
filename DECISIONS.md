@@ -167,3 +167,12 @@
 - Live-trial guardrails remain: manual workflow choice must be explicitly `LIVE_ONE_MIN_LOT`; read-only audit must pass; at most one new order per workflow run; minimum full exchange lot; maximum 10 open positions; scheduled scanner workflow remains hard-pinned to DRY_RUN. A single manual workflow dispatch is not a continuous all-day service; further executions require separate manual dispatches unless a separately reviewed schedule is configured.
 - No live dispatch was performed by the assistant. The current repository variable `FINAM_DRY_RUN` was not re-read in this checkpoint; the successful run above explicitly used true.
 - Before each live dispatch, independently verify Finam has no unexpected open positions/orders and confirm the instrument's actual minimum lot and available funds. If any order outcome is ambiguous or protection (SL/TP) is not confirmed, stop further runs and reconcile in Finam manually. Never blindly retry an ambiguous order.
+
+
+## 2026-11-29 — обязательное исследовательское ограничение
+- Новая директива владельца: **не включать реальную торговлю**, не отправлять брокерские заявки и не запускать live-workflow. Это решение имеет приоритет над историческими записями от 2026-11-15/16 о боевом режиме.
+- Продолжать только read-only исследование в `vkazarin763-cloud/moex-edge-fast1`; старый репозиторий `moex-edge-fast` не изменять. Не создавать новые секреты и не подключать платные сервисы.
+- Finam corporate-actions API подтвердил доступность при `sort_direction=ASC`: в пакете от 2026-11-28 получено 206 дивидендных записей и 7 записей о сплитах; обнаружен точный дубль TRNFP. Сырые события сохранять, уникальные события считать отдельно.
+- Дата Finam dividend — дата закрытия реестра, не ex-date. Не корректировать OHLCV по этой дате. Сравнение с депозитом оставлять `NOT_COMPARABLE` до подтверждения ex-date mapping и полной total-return методики.
+- Снимок Банка России от 2026-09-30: у 19/19 фондов из исследуемого списка право на денежные выплаты пайщикам не предусмотрено. Это не доказывает неизменность правил на всём историческом периоде.
+- Не использовать MOEX ISS в прибыльном исследовании без подтверждённых прав: официальная страница ISS указывает, что данные доступны для ознакомления, а иное использование требует договора. TLS verification не обходить.
