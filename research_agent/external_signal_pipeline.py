@@ -117,16 +117,31 @@ def quote(symbol):
         if price>0: return {"price":price,"updated_at":row[ix["UPDATETIME"]],"board":row[ix["BOARDID"]]}
     return None
 
-def call_ai(system, user):
+AI_CALL_STATS = {"attempts": 0, "successes": 0, "errors": [], "by_purpose": {}}
+
+def call_ai(system, user, purpose="unspecified"):
+    AI_CALL_STATS["attempts"] += 1
+    bucket = AI_CALL_STATS["by_purpose"].setdefault(purpose, {"attempts": 0, "successes": 0, "errors": 0})
+    bucket["attempts"] += 1
     key=os.getenv("GROQ_API_KEY","").strip()
-    if not key: raise RuntimeError("GROQ_API_KEY missing")
-    r=requests.post("https://api.groq.com/openai/v1/chat/completions",
-      headers={"Authorization":"Bearer "+key},
-      json={"model":os.getenv("GROQ_MODEL","openai/gpt-oss-20b"),"temperature":0.1,"max_tokens":450,
-            "response_format":{"type":"json_object"},
-            "messages":[{"role":"system","content":system},{"role":"user","content":user}]},timeout=45)
-    r.raise_for_status()
-    return json.loads(r.json()["choices"][0]["message"]["content"])
+    try:
+        if not key: raise RuntimeError("GROQ_API_KEY missing")
+        r=requests.post("https://api.groq.com/openai/v1/chat/completions",
+          headers={"Authorization":"Bearer "+key},
+          json={"model":os.getenv("GROQ_MODEL","openai/gpt-oss-20b"),"temperature":0.1,"max_tokens":450,
+                "response_format":{"type":"json_object"},
+                "messages":[{"role":"system","content":system},{"role":"user","content":user}]},timeout=45)
+        if not r.ok:
+            detail=clean(r.text)[:500]
+            raise RuntimeError(f"Groq HTTP {r.status_code}: {detail or r.reason}")
+        result=json.loads(r.json()["choices"][0]["message"]["content"])
+        AI_CALL_STATS["successes"] += 1
+        bucket["successes"] += 1
+        return result
+    except Exception as exc:
+        bucket["errors"] += 1
+        AI_CALL_STATS["errors"].append({"purpose": purpose, "error": f"{type(exc).__name__}: {str(exc)[:500]}"})
+        raise
 
 def ai_classify(text):
     """Infer a ticker and direction from a fresh publication; abstain when evidence is weak."""
@@ -137,7 +152,7 @@ def ai_classify(text):
         "do not infer a trade from generic market news, historical trades, forecasts without evidence, or ambiguous references. "
         "If multiple tickers are materially discussed, or no single ticker is clear, return symbol null and NEUTRAL. "
         "Allowed tickers: " + ", ".join(sorted(TICKERS)),
-        json.dumps({"publication": text[:3500]}, ensure_ascii=False))
+        json.dumps({"publication": text[:3500]}, ensure_ascii=False), purpose="classification")
     symbol = str(result.get("symbol") or "").upper()
     direction = str(result.get("direction") or "NEUTRAL").upper()
     try: confidence = float(result.get("confidence", 0))
@@ -155,10 +170,10 @@ def review(signal, q):
     for role, task in ROLES.items():
         panel[role]=call_ai("You are an independent MOEX "+role+" specialist. "+task+
           " Return JSON: stance (LONG/SHORT/NEUTRAL/BLOCK), confidence (0..1), risk_block (boolean), rationale. "
-          "No fabricated facts.",context)
+          "No fabricated facts.",context,purpose="specialist_"+role)
     coordinator=call_ai("You coordinate independent trading reviewers. Return JSON: decision (CONFIRM/WAIT/REJECT), confidence, rationale. "
       "CONFIRM only if trend and technical both match proposed direction, risk_block is false, confidence >=0.65. Otherwise WAIT or REJECT.",
-      json.dumps({"signal":signal,"reviews":panel},ensure_ascii=False))
+      json.dumps({"signal":signal,"reviews":panel},ensure_ascii=False),purpose="coordinator")
     direction=signal["direction"]
     gate=(panel["trend"].get("stance")==direction and panel["technical"].get("stance")==direction
           and not panel["risk"].get("risk_block") and panel["risk"].get("stance")!="BLOCK")
@@ -248,6 +263,7 @@ def manage_positions(trades):
             print("Paper position update deferred:", trade["symbol"], type(exc).__name__)
 
 def main():
+    AI_CALL_STATS.update({"attempts": 0, "successes": 0, "errors": [], "by_purpose": {}})
     DATA.mkdir(parents=True,exist_ok=True)
     state=read(DATA/"state.json",{"seen":[],"telegram_offset":None})
     seen=set(state.get("seen",[])); cfg=read(DATA/"sources.json",{"rss_feeds":[]})
@@ -269,6 +285,9 @@ def main():
     rejection_reasons={}
     rejection_samples=[]
     ai_classification_attempts=0
+    ai_classification_successes=0
+    ai_classification_abstentions=0
+    ai_classification_errors=0
     for item in items:
         symbol,direction,reason=parse_signal_details(item["text"])
         if reason == "retrospective":
@@ -297,13 +316,16 @@ def main():
                 try:
                     classification = ai_classify(item["text"])
                     if classification:
+                        ai_classification_successes += 1
                         print("AI classified publication:", classification["symbol"], classification["direction"],
                               "confidence", classification["confidence"])
                     else:
+                        ai_classification_abstentions += 1
                         print("AI abstained: no sufficiently clear ticker/direction or confidence below 0.65.")
                 except Exception as exc:
                     classification_error = True
-                    print("AI classification deferred:", type(exc).__name__, str(exc)[:300])
+                    ai_classification_errors += 1
+                    print("AI classification deferred:", type(exc).__name__, str(exc)[:500])
         if not classification:
             if not classification_error:
                 seen.add(ident)
@@ -391,7 +413,32 @@ def main():
     state["pending_signals"]=retry_signals+candidates[MAX_PER_RUN:]
     (DATA/"state.json").write_text(json.dumps(state,ensure_ascii=False,indent=2),encoding="utf-8")
     (DATA/"paper_trades.json").write_text(json.dumps(trades,ensure_ascii=False,indent=2),encoding="utf-8")
-    print(f"Collected {len(candidates)} candidates; AI reviews {reviews}; open paper positions {sum(t['status']=='OPEN' for t in trades)}.")
+    open_positions = sum(t["status"]=="OPEN" for t in trades)
+    diagnostics = {
+        "timestamp_utc": stamp(),
+        "intake": {
+            "rss_items": rss_count, "telegram_items": len(tg), "total_items": len(items),
+            "unparsed_or_ambiguous": rejected_unparsed, "stale": rejected_stale,
+            "already_seen": rejected_seen, "rejection_reasons": rejection_reasons
+        },
+        "classification": {
+            "attempts": ai_classification_attempts, "inferred_long_short": ai_classification_successes,
+            "abstentions": ai_classification_abstentions, "errors": ai_classification_errors,
+            "max_attempts_per_run": 12
+        },
+        "groq": {
+            "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+            "model": os.getenv("GROQ_MODEL","").strip() or "openai/gpt-oss-20b (code default)",
+            **AI_CALL_STATS
+        },
+        "processing": {
+            "candidates": len(candidates), "specialist_reviews_completed": reviews,
+            "open_paper_positions": open_positions, "live_orders_enabled": False
+        }
+    }
+    (DATA/"run_diagnostics.json").write_text(json.dumps(diagnostics,ensure_ascii=False,indent=2),encoding="utf-8")
+    print("Run diagnostics:", json.dumps(diagnostics,ensure_ascii=False,sort_keys=True))
+    print(f"Collected {len(candidates)} candidates; AI reviews {reviews}; open paper positions {open_positions}.")
     return 0
 
 if __name__=="__main__": raise SystemExit(main())
