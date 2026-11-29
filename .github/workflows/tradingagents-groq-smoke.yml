@@ -10,6 +10,7 @@ on:
       - "scripts/tradingagents_groq_smoke.py"
       - "scripts/tradingagents_synthetic_team_test.py"
       - "scripts/tradingagents_public_signal_review.py"
+      - "scripts/tradingagents_gigachat_agent_smoke.py"
       - "data/research/public_moex_signal_samples_2026-11-29.json"
   workflow_dispatch:
     inputs:
@@ -20,6 +21,11 @@ on:
         default: false
       gigachat_smoke:
         description: "Run only the isolated GigaChat OAuth + chat test (no signal review, Groq or OpenRouter)"
+        required: true
+        type: boolean
+        default: false
+      gigachat_agent_smoke:
+        description: "Run one synthetic agent fallback test: simulated primary failure -> GigaChat only"
         required: true
         type: boolean
         default: false
@@ -87,9 +93,40 @@ jobs:
           GIGACHAT_MODEL: GigaChat
         run: python scripts/tradingagents_gigachat_smoke.py
 
+  gigachat-agent-smoke:
+    if: github.event_name == 'workflow_dispatch' && inputs.gigachat_agent_smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout evaluation branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install pinned TradingAgents and minimal GigaChat client
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "git+https://github.com/TauricResearch/TradingAgents.git@v0.7.1"
+          python -m pip install "langchain-openai==1.8.5"
+      - name: Install Russian Trusted Root CA for GigaChat
+        run: |
+          curl --fail --location --silent --show-error --insecure \
+            "https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt" \
+            --output "$RUNNER_TEMP/russian_trusted_root_ca_pem.crt"
+          cat "$(python -m certifi)" "$RUNNER_TEMP/russian_trusted_root_ca_pem.crt" \
+            > "$RUNNER_TEMP/gigachat-ca-bundle.pem"
+          echo "GIGACHAT_CA_BUNDLE=$RUNNER_TEMP/gigachat-ca-bundle.pem" >> "$GITHUB_ENV"
+      - name: Test agent fallback through GigaChat (one request)
+        env:
+          GIGACHAT_AUTH_KEY: ${{ secrets.GIGACHAT_AUTH_KEY }}
+          GIGACHAT_MODEL: GigaChat
+        run: python scripts/tradingagents_gigachat_agent_smoke.py
+
   public-signal-review:
     needs: groq-validation
-    if: github.event_name == 'workflow_dispatch' && always() && !inputs.gigachat_smoke && (needs.groq-validation.result == 'success' || needs.groq-validation.result == 'skipped')
+    if: github.event_name == 'workflow_dispatch' && always() && !inputs.gigachat_smoke && !inputs.gigachat_agent_smoke && (needs.groq-validation.result == 'success' || needs.groq-validation.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
