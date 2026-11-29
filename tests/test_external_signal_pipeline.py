@@ -1,8 +1,9 @@
 import unittest
+from datetime import datetime, timezone
 from unittest.mock import patch
 
 from research_agent.external_signal_pipeline import (ai_classify, configured_groq_model, parse_signal,
-                                                       parse_signal_details, run_agent_smoke_test, ai_signal_is_valid)
+                                                       parse_signal_details, run_agent_smoke_test, ai_signal_is_valid, rss_query_url)
 
 
 class ExternalSignalParserTests(unittest.TestCase):
@@ -13,6 +14,12 @@ class ExternalSignalParserTests(unittest.TestCase):
     @patch.dict("os.environ", {"GROQ_MODEL": "custom/model"})
     def test_configured_groq_model_is_preserved(self):
         self.assertEqual(configured_groq_model(), "custom/model")
+
+    def test_rss_query_uses_a_rolling_after_date_filter(self):
+        url = "https://news.google.com/rss/search?q=SBER%20when%3A1d&hl=ru"
+        ref = datetime(2026, 11, 29, 17, 0, tzinfo=timezone.utc)
+        self.assertIn("after%3A2026-11-28", rss_query_url(url, ref))
+        self.assertNotIn("when%3A1d", rss_query_url(url, ref))
 
     def test_explicit_single_ticker_direction_is_accepted(self):
         self.assertEqual(parse_signal_details("Trading idea: LONG SBER"), ("SBER", "LONG", "accepted"))
