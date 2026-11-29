@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - research_agent/external_signal_pipeline.py
+      - data/external_signals/sources.json
       - tests/test_external_signal_pipeline.py
       - .github/workflows/external-signal-paper-trader.yml
   workflow_dispatch:
