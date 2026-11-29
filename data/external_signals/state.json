@@ -1,5 +1,11 @@
 {
-  "seen": [],
+  "seen": [
+    "f2e35e91fe60109bcccf50192f2f12aa02b02bc196d7bb7b6924373486ada368",
+    "79a02f111891b7cf85d8ddb3807fd1a4860b12416c7a4af4f30b87a105ba5954",
+    "74bb8f7badb9e11fb1469023ec66fb00091e0463ccbcc951ab18693551c7158b",
+    "f303c364ce7be57089a82234ee874f37fa3b357ab47edab285c90f9df128b920",
+    "84a2ad5e2a9526265c5db02ce2b3454988a330df77e06608252f4d2ab8c59ad1"
+  ],
   "telegram_offset": null,
   "pending_signals": []
 }

@@ -1,11 +1,11 @@
 {
-  "timestamp_utc": "2026-11-29T16:57:14+00:00",
+  "timestamp_utc": "2026-11-29T17:00:53+00:00",
   "intake": {
-    "rss_items": 227,
+    "rss_items": 191,
     "telegram_items": 0,
-    "total_items": 227,
+    "total_items": 191,
     "unparsed_or_ambiguous": 6,
-    "stale": 221,
+    "stale": 185,
     "already_seen": 0,
     "rejection_reasons": {
       "retrospective": 1,
@@ -16,44 +16,23 @@
   "classification": {
     "attempts": 5,
     "inferred_long_short": 0,
-    "abstentions": 0,
-    "errors": 5,
+    "abstentions": 5,
+    "errors": 0,
     "max_attempts_per_run": 12
   },
   "groq": {
     "endpoint": "https://api.groq.com/openai/v1/chat/completions",
-    "model": "openai/gpt-oss-20b (code default)",
+    "model": "openai/gpt-oss-20b",
     "api_key_present": true,
     "api_key_prefix_looks_like_groq": true,
     "attempts": 5,
-    "successes": 0,
-    "errors": [
-      {
-        "purpose": "classification",
-        "error": "RuntimeError: Groq HTTP 404: {\"error\":{\"message\":\"The model `` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}"
-      },
-      {
-        "purpose": "classification",
-        "error": "RuntimeError: Groq HTTP 404: {\"error\":{\"message\":\"The model `` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}"
-      },
-      {
-        "purpose": "classification",
-        "error": "RuntimeError: Groq HTTP 404: {\"error\":{\"message\":\"The model `` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}"
-      },
-      {
-        "purpose": "classification",
-        "error": "RuntimeError: Groq HTTP 404: {\"error\":{\"message\":\"The model `` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}"
-      },
-      {
-        "purpose": "classification",
-        "error": "RuntimeError: Groq HTTP 404: {\"error\":{\"message\":\"The model `` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}"
-      }
-    ],
+    "successes": 5,
+    "errors": [],
     "by_purpose": {
       "classification": {
         "attempts": 5,
-        "successes": 0,
-        "errors": 5
+        "successes": 5,
+        "errors": 0
       }
     }
   },
