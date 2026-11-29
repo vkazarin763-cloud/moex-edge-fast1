@@ -7,6 +7,10 @@ import json
 import os
 import sys
 import time
+import ssl
+import uuid
+import urllib.parse
+import urllib.request
 from pathlib import Path
 from tradingagents.llm_clients.factory import create_llm_client
 
@@ -14,6 +18,7 @@ MODEL = os.getenv("TRADINGAGENTS_SMOKE_MODEL", "openai/gpt-oss-20b")
 PROVIDER_SPECS = [
     ("groq", MODEL, "GROQ_API_KEY"),
     ("openrouter", os.getenv("OPENROUTER_MODEL", "openrouter/free"), "OPENROUTER_API_KEY"),
+    ("gigachat", os.getenv("GIGACHAT_MODEL", "GigaChat"), "GIGACHAT_AUTH_KEY"),
 ]
 DATA = Path("data/research/public_moex_signal_samples_2026-11-29.json")
 
@@ -46,6 +51,55 @@ def validate_rr(signal):
     return calculated, mismatch
 
 
+class GigaChatInvoker:
+    """OpenAI-compatible GigaChat client with automatic 30-minute OAuth refresh."""
+
+    def __init__(self, model):
+        self.model = model
+        self.auth_key = os.environ["GIGACHAT_AUTH_KEY"]
+        self.ca_bundle = os.getenv("GIGACHAT_CA_BUNDLE")
+        self._access_token = None
+        self._token_expires_at = 0
+        self._client = None
+
+    def _get_client(self):
+        if self._client is not None and time.time() < self._token_expires_at - 60:
+            return self._client
+
+        payload = urllib.parse.urlencode({"scope": "GIGACHAT_API_PERS"}).encode()
+        request = urllib.request.Request(
+            "https://ngw.devices.sberbank.ru:9443/api/v2/oauth",
+            data=payload,
+            headers={
+                "Content-Type": "application/x-www-form-urlencoded",
+                "Accept": "application/json",
+                "RqUID": str(uuid.uuid4()),
+                "Authorization": "Basic " + self.auth_key,
+            },
+            method="POST",
+        )
+        context = ssl.create_default_context(cafile=self.ca_bundle) if self.ca_bundle else ssl.create_default_context()
+        with urllib.request.urlopen(request, context=context, timeout=20) as response:
+            token_data = json.loads(response.read().decode("utf-8"))
+        self._access_token = token_data["access_token"]
+
+        # GigaChat access tokens live for 30 minutes. Refresh slightly early.
+        self._token_expires_at = time.time() + 25 * 60
+        from langchain_openai import ChatOpenAI
+        self._client = ChatOpenAI(
+            model=self.model,
+            api_key=self._access_token,
+            base_url="https://api.giga.chat/v1",
+            temperature=0,
+            timeout=60,
+            max_retries=0,
+        )
+        return self._client
+
+    def invoke(self, prompt):
+        return self._get_client().invoke(prompt)
+
+
 def build_llm_chain():
     """Create only providers whose credentials are present; never print secrets."""
     clients = []
@@ -54,13 +108,13 @@ def build_llm_chain():
             print(f"MODEL_PROVIDER_SKIPPED: {provider} (missing {key_name})")
             continue
         try:
-            llm = create_llm_client(provider=provider, model=model).get_llm()
+            llm = GigaChatInvoker(model) if provider == "gigachat" else create_llm_client(provider=provider, model=model).get_llm()
             clients.append((provider, model, llm))
             print(f"MODEL_PROVIDER_READY: {provider} / {model}")
         except Exception as exc:
             print(f"MODEL_PROVIDER_INIT_FAILED: {provider}: {type(exc).__name__}: {str(exc)[:140]}")
     if not clients:
-        raise RuntimeError("No model providers configured. Add GROQ_API_KEY or OPENROUTER_API_KEY.")
+        raise RuntimeError("No model providers configured. Add GROQ_API_KEY, OPENROUTER_API_KEY or GIGACHAT_AUTH_KEY.")
     return clients
 
 
