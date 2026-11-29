@@ -4,7 +4,8 @@
   "purpose": "Shadow evaluation of publicly available Russian-equity ideas. Historical posts are not current trade instructions.",
   "rules": [
     "Do not infer missing entry, stop, target, H1/H4 trend, spread, volume, event risk, or current market price.",
-    "Unknown required fields force WAIT; a stated reward/risk below 2.0 forces REJECT under this test policy.",
+    "Unknown required fields force WAIT; a stated or calculated reward/risk below 2.0 forces REJECT under this test policy.",
+    "Historical outcomes are withheld from agents and shown only after their decision.",
     "No broker actions; no live orders."
   ],
   "signals": [
@@ -13,7 +14,7 @@
       "source": "Telegram @finamalert",
       "source_url": "https://t.me/s/finamalert",
       "post_url": "https://t.me/finamalert/22135",
-      "published_at": "2026-11-27T12:15:00Z",
+      "published_at": "2026-11-27T15:15:00+03:00",
       "instrument": "AFLT",
       "market": "MOEX equities",
       "direction": "LONG",
@@ -37,9 +38,9 @@
       "id": "signals_moex_OVK_2026-11-25",
       "source": "Telegram @signals_moex",
       "source_url": "https://t.me/s/signals_moex",
-      "post_url": "https://t.me/s/signals_moex",
-      "published_at": "2026-11-25T10:05:00Z",
-      "instrument": "OVK",
+      "post_url": "https://telemetr.me/content/signals_moex",
+      "published_at": "2026-11-25T13:05:00+03:00",
+      "instrument": "ОВК",
       "market": "MOEX equities",
       "direction": "LONG",
       "timeframe": "intraday setup; exact timeframe not stated",
@@ -48,7 +49,7 @@
       "stop_price": 18,
       "stated_reward_risk_ratio": null,
       "stated_potential_percent": null,
-      "source_notes": "Public post describes a long reaction after a selloff, target near 21 RUB, stop 18 RUB; entry is explicitly left to lower-timeframe confirmation and no exact entry price is given.",
+      "source_notes": "Public post describes long reaction after a selloff, target near 21 RUB, stop 18 RUB; entry is explicitly left to lower-timeframe confirmation.",
       "missing_fields": [
         "entry_price",
         "current_market_price",
@@ -59,6 +60,174 @@
         "event_risk",
         "reward_risk_ratio"
       ]
+    },
+    {
+      "id": "investbatya_MOEX_BUY_15m_2026-11-24_1803",
+      "source": "InvestBatya public signal statistics",
+      "source_url": "https://www.investbatya.ru/signals/statistics?ticker=MOEX",
+      "published_at": "2026-11-24T18:03:00+03:00",
+      "instrument": "MOEX",
+      "market": "MOEX equities",
+      "direction": "LONG",
+      "timeframe": "15m",
+      "entry_price": 157.17,
+      "target_price": 157.8866,
+      "stop_price": 156.4534,
+      "stated_reward_risk_ratio": null,
+      "source_notes": "Public historical BUY 15m signal, INVERTED_HAMMER; exact entry, SL and TP1 listed.",
+      "missing_fields": [
+        "current_market_price",
+        "H1/H4_confirmation",
+        "spread",
+        "relative_volume",
+        "event_risk"
+      ],
+      "historical_result": {
+        "status": "WIN",
+        "return_percent": 0.46,
+        "time_to_event": "37 min",
+        "closed_at": "2026-11-24T18:40:00+03:00"
+      }
+    },
+    {
+      "id": "investbatya_MOEX_BUY_15m_2026-11-20_0103",
+      "source": "InvestBatya public signal statistics",
+      "source_url": "https://www.investbatya.ru/signals/statistics?ticker=MOEX",
+      "published_at": "2026-11-20T01:03:00+03:00",
+      "instrument": "MOEX",
+      "market": "MOEX equities",
+      "direction": "LONG",
+      "timeframe": "15m",
+      "entry_price": 162.04,
+      "target_price": 162.4618,
+      "stop_price": 161.6182,
+      "stated_reward_risk_ratio": null,
+      "source_notes": "Public historical BUY 15m signal, HAMMER; exact entry, SL and TP1 listed.",
+      "missing_fields": [
+        "current_market_price",
+        "H1/H4_confirmation",
+        "spread",
+        "relative_volume",
+        "event_risk"
+      ],
+      "historical_result": {
+        "status": "LOSS",
+        "return_percent": -0.26,
+        "time_to_event": "5.9 h",
+        "closed_at": "2026-11-20T07:00:00+03:00"
+      }
+    },
+    {
+      "id": "investbatya_MOEX_BUY_1h_2026-11-19_1703",
+      "source": "InvestBatya public signal statistics",
+      "source_url": "https://www.investbatya.ru/signals/statistics?ticker=MOEX",
+      "published_at": "2026-11-19T17:03:00+03:00",
+      "instrument": "MOEX",
+      "market": "MOEX equities",
+      "direction": "LONG",
+      "timeframe": "1h",
+      "entry_price": 162.23,
+      "target_price": 164.1705,
+      "stop_price": 160.2896,
+      "stated_reward_risk_ratio": null,
+      "source_notes": "Public historical BUY 1h signal, HAMMER; exact entry, SL and TP1 listed.",
+      "missing_fields": [
+        "current_market_price",
+        "H1/H4_confirmation",
+        "spread",
+        "relative_volume",
+        "event_risk"
+      ],
+      "historical_result": {
+        "status": "LOSS",
+        "return_percent": -1.2,
+        "time_to_event": "13.1 h",
+        "closed_at": "2026-11-20T06:40:00+03:00"
+      }
+    },
+    {
+      "id": "investbatya_MOEX_SELL_1d_2026-11-17_0003",
+      "source": "InvestBatya public signal statistics",
+      "source_url": "https://www.investbatya.ru/signals/statistics?ticker=MOEX",
+      "published_at": "2026-11-17T00:03:00+03:00",
+      "instrument": "MOEX",
+      "market": "MOEX equities",
+      "direction": "SHORT",
+      "timeframe": "1d",
+      "entry_price": 163.8,
+      "target_price": 159.472,
+      "stop_price": 168.128,
+      "stated_reward_risk_ratio": null,
+      "source_notes": "Public historical SELL 1d signal, TWEEZER; exact entry, SL and TP1 listed.",
+      "missing_fields": [
+        "current_market_price",
+        "H1/H4_confirmation",
+        "spread",
+        "relative_volume",
+        "event_risk"
+      ],
+      "historical_result": {
+        "status": "WIN",
+        "return_percent": 2.64,
+        "time_to_event": "3.3 d",
+        "closed_at": "2026-11-20T06:45:00+03:00"
+      }
+    },
+    {
+      "id": "investbatya_MOEX_BUY_15m_2026-11-14_1403",
+      "source": "InvestBatya public signal statistics",
+      "source_url": "https://www.investbatya.ru/signals/statistics?ticker=MOEX",
+      "published_at": "2026-11-14T14:03:00+03:00",
+      "instrument": "MOEX",
+      "market": "MOEX equities",
+      "direction": "LONG",
+      "timeframe": "15m",
+      "entry_price": 167.4,
+      "target_price": 167.947,
+      "stop_price": 166.853,
+      "stated_reward_risk_ratio": null,
+      "source_notes": "Public historical BUY 15m signal, HAMMER; exact entry, SL and TP1 listed.",
+      "missing_fields": [
+        "current_market_price",
+        "H1/H4_confirmation",
+        "spread",
+        "relative_volume",
+        "event_risk"
+      ],
+      "historical_result": {
+        "status": "WIN",
+        "return_percent": 0.33,
+        "time_to_event": "4.9 h",
+        "closed_at": "2026-11-14T13:00:00+03:00"
+      }
+    },
+    {
+      "id": "investbatya_MOEX_BUY_15m_2026-11-04_0803",
+      "source": "InvestBatya public signal statistics",
+      "source_url": "https://www.investbatya.ru/signals/statistics?ticker=MOEX",
+      "published_at": "2026-11-04T08:03:00+03:00",
+      "instrument": "MOEX",
+      "market": "MOEX equities",
+      "direction": "LONG",
+      "timeframe": "15m",
+      "entry_price": 161.1,
+      "target_price": 161.7906,
+      "stop_price": 160.4094,
+      "stated_reward_risk_ratio": null,
+      "source_notes": "Public historical BUY 15m signal, INVERTED_HAMMER; exact entry, SL and TP1 listed.",
+      "missing_fields": [
+        "current_market_price",
+        "H1/H4_confirmation",
+        "spread",
+        "relative_volume",
+        "event_risk"
+      ],
+      "historical_result": {
+        "status": "WIN",
+        "return_percent": 0.43,
+        "time_to_event": "3.2 h",
+        "closed_at": "2026-11-04T13:15:00+03:00"
+      }
     }
   ]
 }
