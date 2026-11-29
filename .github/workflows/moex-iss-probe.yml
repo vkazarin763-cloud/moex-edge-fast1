@@ -1,9 +1,5 @@
-name: MOEX ISS Corporate Actions Probe (Read Only)
+name: MOEX ISS Corporate Actions Probe (Manual, Read Only)
 on:
-  pull_request:
-    paths:
-      - scripts/probe_moex_iss_corporate_actions.py
-      - .github/workflows/moex-iss-probe.yml
   workflow_dispatch:
 permissions:
   contents: read
