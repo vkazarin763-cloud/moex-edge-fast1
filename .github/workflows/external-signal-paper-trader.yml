@@ -1,0 +1,36 @@
+name: External Signals AI Review and Paper Trader
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 7-16 * * 1-5"
+permissions:
+  contents: write
+concurrency:
+  group: external-signal-paper-trader
+  cancel-in-progress: false
+jobs:
+  collect-review-paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: \${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependency
+        run: python -m pip install --disable-pip-version-check requests
+      - name: Collect signals and run AI review
+        env:
+          GROQ_API_KEY: \${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: \${{ vars.GROQ_MODEL }}
+          TELEGRAM_BOT_TOKEN: \${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: \${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m research_agent.external_signal_pipeline
+      - name: Commit signal history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/external_signals
+          git diff --cached --quiet || (git commit -m "Update external signal review and paper trading history [skip ci]" && git push)
