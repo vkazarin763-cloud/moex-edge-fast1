@@ -61,6 +61,7 @@ class GigaChatInvoker:
         self._access_token = None
         self._token_expires_at = 0
         self._client = None
+        self._http_client = None
 
     def _get_client(self):
         if self._client is not None and time.time() < self._token_expires_at - 60:
@@ -83,9 +84,33 @@ class GigaChatInvoker:
             token_data = json.loads(response.read().decode("utf-8"))
         self._access_token = token_data["access_token"]
 
+        # Discover account-accessible model IDs; configured aliases may not exist.
+        models_request = urllib.request.Request(
+            "https://api.giga.chat/v1/models",
+            headers={"Authorization": "Bearer " + self._access_token, "Accept": "application/json"},
+            method="GET",
+        )
+        with urllib.request.urlopen(models_request, context=context, timeout=25) as response:
+            models_payload = json.loads(response.read().decode("utf-8"))
+        model_ids = [
+            item.get("id") for item in models_payload.get("data", [])
+            if isinstance(item, dict) and isinstance(item.get("id"), str) and item.get("id")
+        ]
+        if not model_ids:
+            raise RuntimeError("GigaChat /v1/models returned no model IDs")
+        if self.model not in model_ids:
+            preference = ("GigaChat-2", "GigaChat", "GigaChat-2-Pro", "GigaChat-2-Max", "GigaChat-3-Ultra")
+            self.model = next((name for name in preference if name in model_ids), model_ids[0])
+        print(f"GIGACHAT_FALLBACK_MODEL_SELECTED: {self.model}")
+
         # GigaChat access tokens live for 30 minutes. Refresh slightly early.
         self._token_expires_at = time.time() + 25 * 60
         from langchain_openai import ChatOpenAI
+        import httpx
+        self._http_client = httpx.Client(
+            verify=self.ca_bundle if self.ca_bundle else True,
+            timeout=60,
+        )
         self._client = ChatOpenAI(
             model=self.model,
             api_key=self._access_token,
@@ -93,6 +118,7 @@ class GigaChatInvoker:
             temperature=0,
             timeout=60,
             max_retries=0,
+            http_client=self._http_client,
         )
         return self._client
 
@@ -145,7 +171,7 @@ Other role findings: {json.dumps(context or {}, ensure_ascii=False)}
                 result = json.loads(content[start:end + 1])
                 if not isinstance(result, dict):
                     raise ValueError("JSON response is not an object")
-                print(f"MODEL_PROVIDER_USED: {provider} / {model}")
+                print(f"MODEL_PROVIDER_USED: {provider} / {getattr(llm, 'model', model)}")
                 return result
             except Exception as exc:
                 message = str(exc).lower()
