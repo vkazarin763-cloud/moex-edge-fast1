@@ -36,6 +36,13 @@ Status: extracted from the user-supplied official Bank of Russia XLSX. Research-
 | TGLD | RU000A101X50 | БПИФ рыночных финансовых инструментов «Т-Капитал Золото» | ООО «Т-Капитал» | не предусмотрено | не предусмотрено | 321 | 4098 |
 | TMOS | RU000A101X76 | БПИФ рыночных финансовых инструментов «Т-Капитал Индекс МосБиржи» | ООО «Т-Капитал» | не предусмотрено | не предусмотрено | 323 | 4100 |
 
+## Cross-check with Finam weekly batch — 2026-11-28
+
+- The research universe contains these 19 funds. The read-only weekly batch qualified 15/19 with at least 200 validated weekly bars; 4/19 (AMNR, AMNY, BCSD, SBCB) remain below the history threshold.
+- Finam's historical dividend endpoint returned `OK` for all 15 qualified funds and returned zero event rows for them.
+- Combined with the 2026-09-30 Bank of Russia snapshot, this is consistent with no cash distributions to unitholders for the qualified sample at the snapshot date. It does **not** prove that fund rules were unchanged throughout the full five-year price-history window.
+- No fund price/NAV adjustment is enabled. Deposit comparisons remain `NOT_COMPARABLE` until the complete return basis is independently established.
+
 ## Interpretation and limitations
 
 - The regulator workbook reports that the right of unitholders to receive trust-management income is not provided for these 19 funds, and therefore no payment frequency is specified.
