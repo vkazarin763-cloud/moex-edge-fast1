@@ -11,6 +11,11 @@ from pathlib import Path
 from tradingagents.llm_clients.factory import create_llm_client
 
 MODEL = os.getenv("TRADINGAGENTS_SMOKE_MODEL", "openai/gpt-oss-20b")
+PROVIDER_SPECS = [
+    ("groq", MODEL, "GROQ_API_KEY"),
+    ("openrouter", os.getenv("OPENROUTER_MODEL", "openrouter/free"), "OPENROUTER_API_KEY"),
+    ("nvidia", os.getenv("NVIDIA_MODEL", "meta/llama-3.3-70b-instruct"), "NVIDIA_API_KEY"),
+]
 DATA = Path("data/research/public_moex_signal_samples_2026-11-29.json")
 
 
@@ -42,7 +47,25 @@ def validate_rr(signal):
     return calculated, mismatch
 
 
-def ask(llm, role, signal, instruction, schema, context=None):
+def build_llm_chain():
+    """Create only providers whose credentials are present; never print secrets."""
+    clients = []
+    for provider, model, key_name in PROVIDER_SPECS:
+        if not os.getenv(key_name):
+            print(f"MODEL_PROVIDER_SKIPPED: {provider} (missing {key_name})")
+            continue
+        try:
+            llm = create_llm_client(provider=provider, model=model).get_llm()
+            clients.append((provider, model, llm))
+            print(f"MODEL_PROVIDER_READY: {provider} / {model}")
+        except Exception as exc:
+            print(f"MODEL_PROVIDER_INIT_FAILED: {provider}: {type(exc).__name__}: {str(exc)[:140]}")
+    if not clients:
+        raise RuntimeError("No model providers configured. Add GROQ_API_KEY, OPENROUTER_API_KEY or NVIDIA_API_KEY.")
+    return clients
+
+
+def ask(llm_chain, role, signal, instruction, schema, context=None):
     prompt = f"""You are {role} in a cautious six-role review team.
 Review ONLY this public historical signal. Never fetch or invent prices, indicators,
 events, entry prices, or missing values. Explicitly treat null/unknown as unknown.
@@ -53,34 +76,39 @@ Task: {instruction}
 Signal: {json.dumps(signal, ensure_ascii=False)}
 Other role findings: {json.dumps(context or {}, ensure_ascii=False)}
 """
-    last_error = None
-    for attempt in range(3):
-        try:
-            response = llm.invoke(prompt)
-            content = getattr(response, "content", response)
-            if isinstance(content, list):
-                content = " ".join(str(x.get("text", x)) if isinstance(x, dict) else str(x) for x in content)
-            if not isinstance(content, str):
-                raise ValueError("non-text model response")
-            start, end = content.find("{"), content.rfind("}")
-            if start < 0 or end < start:
-                raise ValueError("missing JSON object")
-            result = json.loads(content[start:end + 1])
-            if not isinstance(result, dict):
-                raise ValueError("JSON response is not an object")
-            return result
-        except Exception as exc:
-            last_error = exc
-            message = str(exc).lower()
-            is_rate_limit = "429" in message or "rate limit" in message or "ratelimit" in message
-            if is_rate_limit and ("per day" in message or "daily" in message):
-                raise RuntimeError("Groq daily token quota exhausted; resume in a later run") from exc
-            if attempt == 2:
-                break
-            delay = (60, 120)[attempt] if is_rate_limit else (2, 5)[attempt]
-            print(f"RETRY: role={role}; attempt={attempt + 2}/3; wait={delay}s; reason={type(exc).__name__}")
-            time.sleep(delay)
-    raise RuntimeError(f"model response failed after retries: {type(last_error).__name__}: {str(last_error)[:180]}") from last_error
+    errors = []
+    for provider, model, llm in llm_chain:
+        for attempt in range(3):
+            try:
+                response = llm.invoke(prompt)
+                content = getattr(response, "content", response)
+                if isinstance(content, list):
+                    content = " ".join(str(x.get("text", x)) if isinstance(x, dict) else str(x) for x in content)
+                if not isinstance(content, str):
+                    raise ValueError("non-text model response")
+                start, end = content.find("{"), content.rfind("}")
+                if start < 0 or end < start:
+                    raise ValueError("missing JSON object")
+                result = json.loads(content[start:end + 1])
+                if not isinstance(result, dict):
+                    raise ValueError("JSON response is not an object")
+                print(f"MODEL_PROVIDER_USED: {provider} / {model}")
+                return result
+            except Exception as exc:
+                message = str(exc).lower()
+                is_rate_limit = "429" in message or "rate limit" in message or "ratelimit" in message
+                is_daily_limit = is_rate_limit and ("per day" in message or "daily" in message or "tokens per day" in message)
+                errors.append(f"{provider}: {type(exc).__name__}: {str(exc)[:120]}")
+                if is_daily_limit:
+                    print(f"MODEL_PROVIDER_DAILY_LIMIT: {provider}; switching to next provider")
+                    break
+                if attempt == 2:
+                    print(f"MODEL_PROVIDER_FAILED: {provider}; switching to next provider")
+                    break
+                delay = (60, 120)[attempt] if is_rate_limit else (2, 5)[attempt]
+                print(f"RETRY: provider={provider}; role={role}; attempt={attempt + 2}/3; wait={delay}s")
+                time.sleep(delay)
+    raise RuntimeError("All configured model providers failed: " + " | ".join(errors[-6:]))
 
 def self_test():
     cases = [
@@ -113,7 +141,7 @@ def main():
         return 0
 
     print(f"PUBLIC_REVIEW_BATCH: {len(batch)} signals; pending_before_batch={len(pending)}; batch_size={batch_size}")
-    llm = create_llm_client(provider="groq", model=MODEL).get_llm()
+    llm_chain = build_llm_chain()
     completed_this_run = failed = 0
     for original in batch:
         outcome = original.get("historical_result")
@@ -128,15 +156,15 @@ def main():
         ]
         try:
             for key, role, task, schema in roles:
-                findings[key] = ask(llm, role, signal, task, schema)
+                findings[key] = ask(llm_chain, role, signal, task, schema)
                 print(f"AGENT_{key.upper()}: {json.dumps(findings[key], ensure_ascii=False)}")
             findings["risk"] = ask(
-                llm, "independent risk manager", signal,
+                llm_chain, "independent risk manager", signal,
                 "Return risk_clear=true only if entry, stop, target, current price, H1/H4 confirmation, spread, volume and event risk are all adequately known. Veto R/R below 2.0 when it is explicitly stated or deterministically calculable. If entry is missing, R/R is unknown.",
                 '{"risk_clear":true|false,"reasons":["..."]}', findings)
             print(f"AGENT_RISK: {json.dumps(findings['risk'], ensure_ascii=False)}")
             findings["coordinator"] = ask(
-                llm, "lead coordinator", signal,
+                llm_chain, "lead coordinator", signal,
                 "Choose ENTER, REJECT or WAIT based only on evidence and role findings. Missing critical data means WAIT; never invent it.",
                 '{"decision":"ENTER|REJECT|WAIT","rationale":"..."}', findings)
             print(f"AGENT_COORDINATOR: {json.dumps(findings['coordinator'], ensure_ascii=False)}")
