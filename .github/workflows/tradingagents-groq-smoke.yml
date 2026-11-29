@@ -205,7 +205,7 @@ jobs:
           GIGACHAT_MODEL: GigaChat
           TRADINGAGENTS_SMOKE_MODEL: openai/gpt-oss-20b
           OPENROUTER_MODEL: openrouter/free
-          PUBLIC_REVIEW_BATCH_SIZE: "2"
+          PUBLIC_REVIEW_BATCH_SIZE: "1"
         run: python scripts/tradingagents_public_signal_review.py
       - name: Save public signal review checkpoint
         if: always()
