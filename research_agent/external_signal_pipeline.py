@@ -133,6 +133,77 @@ def send(text):
         try: requests.post(f"https://api.telegram.org/bot{token}/sendMessage",json={"chat_id":chat,"text":text},timeout=15)
         except Exception as e: print("Telegram notify failed:",type(e).__name__)
 
+def parse_published(value):
+    if not value:
+        return None
+    if isinstance(value, (int, float)):
+        return datetime.fromtimestamp(value, timezone.utc)
+    try:
+        from email.utils import parsedate_to_datetime
+        parsed = parsedate_to_datetime(str(value))
+        return parsed.replace(tzinfo=timezone.utc) if parsed.tzinfo is None else parsed.astimezone(timezone.utc)
+    except Exception:
+        try:
+            parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+            return parsed.replace(tzinfo=timezone.utc) if parsed.tzinfo is None else parsed.astimezone(timezone.utc)
+        except ValueError:
+            return None
+
+def manage_positions(trades):
+    """Close virtual positions on completed H1 bars; stop wins intrabar ties."""
+    current_msk = now().astimezone(MOSCOW)
+    for trade in trades:
+        if trade.get("status") != "OPEN":
+            continue
+        entry_time = datetime.fromisoformat(trade["entry_time_utc"].replace("Z", "+00:00")).astimezone(MOSCOW)
+        since = entry_time - timedelta(hours=2)
+        url = f"{MOEX}/engines/stock/markets/shares/boards/TQBR/securities/{trade['symbol']}/candles.json"
+        try:
+            response = requests.get(url, params={
+                "from": since.strftime("%Y-%m-%d"), "till": current_msk.strftime("%Y-%m-%d"),
+                "interval": 60, "iss.meta": "off"
+            }, timeout=20)
+            response.raise_for_status()
+            block = response.json().get("candles", {})
+            ix = {name: i for i, name in enumerate(block.get("columns", []))}
+            last_seen = trade.get("last_processed_bar")
+            for row in block.get("data", []):
+                begin = datetime.fromisoformat(str(row[ix["begin"]]))
+                if begin.tzinfo is None:
+                    begin = begin.replace(tzinfo=MOSCOW)
+                bar_end = begin + timedelta(hours=1)
+                if begin <= entry_time or bar_end > current_msk:
+                    continue
+                if last_seen and begin.isoformat() <= last_seen:
+                    continue
+                high, low = float(row[ix["high"]]), float(row[ix["low"]])
+                entry, stop, target = map(float, (trade["entry_price"], trade["stop_price"], trade["target_price"]))
+                direction = trade["direction"]
+                exit_price, reason = None, None
+                if direction == "LONG":
+                    if low <= stop:
+                        exit_price, reason = stop, "STOP"
+                    elif high >= target:
+                        exit_price, reason = target, "TARGET"
+                else:
+                    if high >= stop:
+                        exit_price, reason = stop, "STOP"
+                    elif low <= target:
+                        exit_price, reason = target, "TARGET"
+                trade["last_processed_bar"] = begin.isoformat()
+                if exit_price is not None:
+                    gross = (exit_price / entry - 1) * (1 if direction == "LONG" else -1) * 100
+                    trade.update({
+                        "status": "CLOSED", "exit_price": exit_price,
+                        "exit_time_utc": bar_end.astimezone(timezone.utc).isoformat(timespec="seconds"),
+                        "exit_reason": reason, "gross_return_pct": round(gross, 4),
+                        "net_return_pct": round(gross - 0.26, 4), "data_origin": "MOEX ISS completed H1"
+                    })
+                    send(f"MOEX EDGE PAPER CLOSED {trade['symbol']} {direction} {reason} | net {trade['net_return_pct']}%")
+                    break
+        except Exception as exc:
+            print("Paper position update deferred:", trade["symbol"], type(exc).__name__)
+
 def main():
     DATA.mkdir(parents=True,exist_ok=True)
     state=read(DATA/"state.json",{"seen":[],"telegram_offset":None})
@@ -148,16 +219,22 @@ def main():
         if not symbol: continue
         ident=hashlib.sha256((item["source"]+"|"+item["source_id"]+"|"+symbol+"|"+direction).encode()).hexdigest()
         if ident in seen: continue
-        try:
-            if item.get("published_at"):
-                from email.utils import parsedate_to_datetime
-                dt=parsedate_to_datetime(str(item["published_at"]))
-                if dt.tzinfo is None: dt=dt.replace(tzinfo=timezone.utc)
-                if now()-dt.astimezone(timezone.utc)>timedelta(hours=MAX_AGE_HOURS): continue
-        except Exception: pass
+        published = parse_published(item.get("published_at"))
+        if published and now() - published > timedelta(hours=MAX_AGE_HOURS):
+            continue
         item.update({"id":ident,"symbol":symbol,"direction":direction,"observed_at_utc":stamp()})
         candidates.append(item)
+    # Preserve unprocessed Telegram/RSS signals across scheduled runs.
+    queue = state.get("pending_signals", []) + candidates
+    unique_queue = []
+    queued_ids = set()
+    for signal in queue:
+        if signal.get("id") not in seen and signal.get("id") not in queued_ids:
+            unique_queue.append(signal)
+            queued_ids.add(signal.get("id"))
+    candidates = unique_queue
     trades=read(DATA/"paper_trades.json",[])
+    manage_positions(trades)
     reviews=0
     for signal in candidates[:MAX_PER_RUN]:
         result={"decision":"WAIT","reason":"not reviewed"}
@@ -168,14 +245,18 @@ def main():
                 append(DATA/"reviews.jsonl",{"signal":signal,"quote":q,"review":verdict,"reviewed_at_utc":stamp()})
                 reviews+=1
                 if verdict["decision"]=="CONFIRM":
-                    entry=float(q["price"]); d=signal["direction"]
-                    stop=entry*(1-STOP_PCT/100) if d=="LONG" else entry*(1+STOP_PCT/100)
-                    target=entry*(1+TARGET_PCT/100) if d=="LONG" else entry*(1-TARGET_PCT/100)
-                    trades.append({"signal_id":signal["id"],"symbol":signal["symbol"],"direction":d,
-                      "source":signal["source"],"source_url":signal.get("url"),"entry_time_utc":stamp(),
-                      "entry_price":entry,"stop_price":round(stop,6),"target_price":round(target,6),
-                      "stop_pct":STOP_PCT,"target_pct":TARGET_PCT,"status":"OPEN","data_origin":"MOEX ISS LAST"})
-                    send(f"MOEX EDGE PAPER {signal['symbol']} {d} CONFIRM | entry {entry} | SL {stop:.4f} | TP {target:.4f}")
+                    if any(t.get("status")=="OPEN" and t.get("symbol")==signal["symbol"] for t in trades):
+                        result["decision"]="WAIT"
+                        result["reason"]="an open virtual position already exists for this ticker"
+                    else:
+                        entry=float(q["price"]); d=signal["direction"]
+                        stop=entry*(1-STOP_PCT/100) if d=="LONG" else entry*(1+STOP_PCT/100)
+                        target=entry*(1+TARGET_PCT/100) if d=="LONG" else entry*(1-TARGET_PCT/100)
+                        trades.append({"signal_id":signal["id"],"symbol":signal["symbol"],"direction":d,
+                          "source":signal["source"],"source_url":signal.get("url"),"entry_time_utc":stamp(),
+                          "entry_price":entry,"stop_price":round(stop,6),"target_price":round(target,6),
+                          "stop_pct":STOP_PCT,"target_pct":TARGET_PCT,"status":"OPEN","data_origin":"MOEX ISS LAST"})
+                        send(f"MOEX EDGE PAPER {signal['symbol']} {d} CONFIRM | entry {entry} | SL {stop:.4f} | TP {target:.4f}")
                 else: send(f"MOEX EDGE {signal['symbol']} {signal['direction']} {verdict['decision']}")
             else: result={"decision":"WAIT","reason":"MOEX ISS quote unavailable"}
         except Exception as e:
@@ -183,7 +264,7 @@ def main():
         append(DATA/"inbox.jsonl",{"signal":signal,"result":result,"processed_at_utc":stamp()})
         seen.add(signal["id"])
     state["seen"]=list(seen)[-10000:]; state["telegram_offset"]=next_offset
-    state["pending"]=[x["id"] for x in candidates[MAX_PER_RUN:]]
+    state["pending_signals"]=candidates[MAX_PER_RUN:]
     (DATA/"state.json").write_text(json.dumps(state,ensure_ascii=False,indent=2),encoding="utf-8")
     (DATA/"paper_trades.json").write_text(json.dumps(trades,ensure_ascii=False,indent=2),encoding="utf-8")
     print(f"Collected {len(candidates)} candidates; AI reviews {reviews}; open paper positions {sum(t['status']=='OPEN' for t in trades)}.")
