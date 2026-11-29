@@ -1,6 +1,7 @@
 import unittest
+from unittest.mock import patch
 
-from research_agent.external_signal_pipeline import parse_signal, parse_signal_details
+from research_agent.external_signal_pipeline import ai_classify, parse_signal, parse_signal_details
 
 
 class ExternalSignalParserTests(unittest.TestCase):
@@ -21,6 +22,22 @@ class ExternalSignalParserTests(unittest.TestCase):
 
     def test_legacy_parser_interface_is_preserved(self):
         self.assertEqual(parse_signal("LONG SBER"), ("SBER", "LONG"))
+
+    @patch("research_agent.external_signal_pipeline.call_ai")
+    def test_ai_can_infer_direction_without_explicit_long_short(self, mocked):
+        mocked.return_value = {"symbol": "SBER", "direction": "LONG", "confidence": 0.82,
+                               "rationale": "Positive current earnings outlook"}
+        result = ai_classify("Сбербанк показал рост прибыли и повысил прогноз")
+        self.assertEqual(result["symbol"], "SBER")
+        self.assertEqual(result["direction"], "LONG")
+        self.assertEqual(result["direction_source"], "AI")
+
+    @patch("research_agent.external_signal_pipeline.call_ai")
+    def test_ai_neutral_or_low_confidence_is_not_a_signal(self, mocked):
+        mocked.return_value = {"symbol": "SBER", "direction": "NEUTRAL", "confidence": 0.99}
+        self.assertIsNone(ai_classify("Обзор рынка без торговой идеи"))
+        mocked.return_value = {"symbol": "SBER", "direction": "SHORT", "confidence": 0.51}
+        self.assertIsNone(ai_classify("Слабый неподтверждённый тезис"))
 
 
 if __name__ == "__main__":
