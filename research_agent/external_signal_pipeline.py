@@ -40,19 +40,33 @@ def append(path, row):
 def clean(s):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(s or ""))).strip()[:8000]
 
-def parse_signal(text):
+def parse_signal_details(text):
+    """Return parsed direction plus a rejection reason for intake diagnostics."""
     # Reject retrospective trade reports: LONG/SHORT mentions are not current signals.
     retrospective = re.compile(
-        r"(?i)(закрыл[асьи]?|закрыт[аоы]?|закрыли\s+(позици|сделк)|"
-        r"закрыти[ея]\s+(позици|сделк)|прошл[а-яё]*\s+сделк|"
-        r"истори[яи]\s+сделк|closed\s+(out|position|trade)|"
-        r"close[ds]?\s+(the\s+)?(position|trade)|"
-        r"trade\s+recap|post.?mortem|loss\s+on\s+(the\s+)?short)", re.I)
+        r"(?i)(закрыл[асьи]?|закрыт[аоы]?|закрыли\\s+(позици|сделк)|"
+        r"закрыти[ея]\\s+(позици|сделк)|прошл[а-яё]*\\s+сделк|"
+        r"истори[яи]\\s+сделк|closed\\s+(out|position|trade)|"
+        r"close[ds]?\\s+(the\\s+)?(position|trade)|"
+        r"trade\\s+recap|post.?mortem|loss\\s+on\\s+(the\\s+)?short)", re.I)
     if retrospective.search(text or ""):
-        return None, None
-    symbols = [t for t in TICKERS if re.search(rf"(?<![A-Z0-9]){t}(?![A-Z0-9])", text.upper())]
-    dirs = [d for d, p in DIRECTIONS.items() if p.search(text)]
-    return (symbols[0], dirs[0]) if len(symbols) == 1 and len(dirs) == 1 else (None, None)
+        return None, None, "retrospective"
+    symbols = [t for t in TICKERS if re.search(rf"(?<![A-Z0-9]){t}(?![A-Z0-9])", (text or "").upper())]
+    if not symbols:
+        return None, None, "no_ticker"
+    if len(symbols) > 1:
+        return None, None, "multiple_tickers"
+    dirs = [d for d, p in DIRECTIONS.items() if p.search(text or "")]
+    if not dirs:
+        return None, None, "no_direction"
+    if len(dirs) > 1:
+        return None, None, "multiple_directions"
+    return symbols[0], dirs[0], "accepted"
+
+
+def parse_signal(text):
+    symbol, direction, _ = parse_signal_details(text)
+    return symbol, direction
 
 def rss(url):
     r = requests.get(url, timeout=20, headers={"User-Agent":"MOEX-EDGE/1.0"})
@@ -232,10 +246,15 @@ def main():
     rejected_unparsed=0
     rejected_stale=0
     rejected_seen=0
+    rejection_reasons={}
+    rejection_samples=[]
     for item in items:
-        symbol,direction=parse_signal(item["text"])
+        symbol,direction,reason=parse_signal_details(item["text"])
         if not symbol:
             rejected_unparsed+=1
+            rejection_reasons[reason]=rejection_reasons.get(reason,0)+1
+            if len(rejection_samples)<8:
+                rejection_samples.append({"reason":reason,"text":item["text"][:280]})
             continue
         ident=hashlib.sha256((item["source"]+"|"+item["source_id"]+"|"+symbol+"|"+direction).encode()).hexdigest()
         if ident in seen:
@@ -249,6 +268,10 @@ def main():
         candidates.append(item)
     print(f"Intake diagnostics: RSS items {rss_count}; Telegram items {len(tg)}; "
           f"unparsed/ambiguous {rejected_unparsed}; stale {rejected_stale}; already seen {rejected_seen}.")
+    if rejection_reasons:
+        print("Intake rejection breakdown:", json.dumps(rejection_reasons, ensure_ascii=False, sort_keys=True))
+    for sample in rejection_samples:
+        print("Intake rejected sample:", sample["reason"], sample["text"])
     # Preserve unprocessed Telegram/RSS signals across scheduled runs.
     queue = state.get("pending_signals", []) + candidates
     unique_queue = []
