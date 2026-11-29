@@ -8,6 +8,7 @@ on:
     paths:
       - ".github/workflows/tradingagents-groq-smoke.yml"
       - "scripts/tradingagents_groq_smoke.py"
+      - "scripts/tradingagents_synthetic_team_test.py"
   workflow_dispatch:
 
 permissions:
