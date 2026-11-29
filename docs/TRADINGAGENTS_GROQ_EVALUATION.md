@@ -21,7 +21,7 @@ This current v1.x product is not the same interface/architecture as the earlier 
 - Upstream's current v1.x `docs/models.md` provider table does **not** list Groq as a named provider.
 - Current upstream documentation does support a generic OpenAI-compatible provider, with configurable base URL and model key. Groq exposes an OpenAI-compatible endpoint, so a compatibility experiment may be possible, but it has not yet been verified end-to-end against the current v1.x CLI.
 - An upstream env example contains a `GROQ_API_KEY` line, but that alone is not sufficient proof that the current v1.x provider registry supports Groq natively. Treat the docs/models provider table and an actual smoke test as authoritative.
-- Earlier upstream release notes mention Groq in the expanded provider registry in the v0.x line. If the current v1.x compatibility route fails, evaluate a pinned v0.x release separately rather than silently mixing APIs from two generations.
+- The official upstream v0.7.1 tag still contains the original Python/LangGraph multi-agent trading framework. Its README explicitly lists `groq` as a supported `llm_provider`, documents `GROQ_API_KEY`, and exposes the Python `TradingAgentsGraph.propagate()` interface. This is the stronger match for the requested decision committee. Pin v0.7.1 for the first Groq test rather than using current v1.0.1.
 
 ## Fit for the user's objective
 
@@ -29,14 +29,17 @@ Target function is a signal decision committee: independently assess an already-
 
 The current upstream v1.x default agents are research specialists, not a prebuilt trade execution/approval committee. Custom Markdown agents/skills could make it useful as an analyst team, but a deterministic decision contract and a separate integration adapter would still be needed. No broker execution should ever be part of this evaluation.
 
-## Safe next experiment
+## Preferred target and safe next experiment
+
+Preferred target: upstream tag `v0.7.1` (original Python/LangGraph trading-decision framework), not current `main` / v1.0.1.
 
 1. Keep this branch isolated from `main`.
-2. Pin an upstream release/tag; do not install moving `main` in a repeatable test.
-3. Run a no-market-data/no-signal prompt through the existing Groq secret using the documented OpenAI-compatible endpoint configuration, with secrets masked and never echoed.
-4. Verify that the main agent and specialist agents actually run, that structured outputs are produced, and that failures/rate limits are visible.
-5. If that passes, add custom decision-committee agents and test with synthetic examples only. Expected outputs: ACCEPT, REJECT and WAIT. No real signals, orders, portfolio/account data or Telegram delivery.
-6. Only after a successful isolated test decide whether the older v0.x trading graph or current v1.x extensible research CLI is the better base.
+2. Pin upstream tag `v0.7.1`; do not install moving `main` in a repeatable test.
+3. Use the existing GitHub Actions secret `GROQ_API_KEY` without changing its value or name. The v0.7.1 README documents native `llm_provider=groq` support and the `GROQ_API_KEY` environment variable.
+4. First perform a tiny provider smoke test; then a bounded single-ticker historical analysis with minimal analyst/debate/risk rounds. This is a framework integration test, not a MOEX signal test.
+5. Verify that analyst, bull/bear researcher, trader, risk and portfolio-manager stages actually execute and produce a final decision. Capture sanitized logs and usage/error metadata; never print secrets.
+6. If the framework run succeeds, add a separate synthetic-signal decision-committee test with expected `ACCEPT`, `REJECT` and `WAIT` outcomes. No live signals, orders, account/portfolio data or Telegram delivery.
+7. Only then decide whether v0.7.1 is a suitable base for a dedicated MOEX signal adapter.
 
 ## Safety boundary
 
