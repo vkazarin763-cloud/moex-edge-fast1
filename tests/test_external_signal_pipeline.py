@@ -1,7 +1,8 @@
 import unittest
 from unittest.mock import patch
 
-from research_agent.external_signal_pipeline import ai_classify, configured_groq_model, parse_signal, parse_signal_details
+from research_agent.external_signal_pipeline import (ai_classify, configured_groq_model, parse_signal,
+                                                       parse_signal_details, run_agent_smoke_test)
 
 
 class ExternalSignalParserTests(unittest.TestCase):
@@ -30,6 +31,24 @@ class ExternalSignalParserTests(unittest.TestCase):
 
     def test_legacy_parser_interface_is_preserved(self):
         self.assertEqual(parse_signal("LONG SBER"), ("SBER", "LONG"))
+
+    @patch("research_agent.external_signal_pipeline.call_ai")
+    def test_smoke_test_runs_five_specialists_and_coordinator_without_trade(self, mocked):
+        def response(system, user, purpose="unspecified"):
+            if purpose == "coordinator":
+                return {"decision": "CONFIRM", "confidence": 0.9, "rationale": "Test fixture"}
+            if purpose == "specialist_risk":
+                return {"stance": "NEUTRAL", "confidence": 0.9, "risk_block": False, "rationale": "Test"}
+            return {"stance": "LONG", "confidence": 0.9, "risk_block": False, "rationale": "Test"}
+        mocked.side_effect = response
+        result = run_agent_smoke_test()
+        self.assertEqual(result["mode"], "TEST_ONLY")
+        self.assertEqual(result["status"], "success")
+        self.assertEqual(result["specialists_completed"], 5)
+        self.assertTrue(result["coordinator_completed"])
+        self.assertFalse(result["paper_trade_created"])
+        self.assertFalse(result["live_orders_enabled"])
+        self.assertEqual(mocked.call_count, 6)
 
     @patch("research_agent.external_signal_pipeline.call_ai")
     def test_ai_can_infer_direction_without_explicit_long_short(self, mocked):
