@@ -1,5 +1,5 @@
-name: TradingAgents Groq isolated smoke test
-# Evaluation-only workflow; safe provider check, no trading actions.
+name: TradingAgents Groq isolated evaluation
+# Evaluation-only. Public review never places orders or connects to a broker.
 
 on:
   push:
@@ -12,6 +12,12 @@ on:
       - "scripts/tradingagents_public_signal_review.py"
       - "data/research/public_moex_signal_samples_2026-11-29.json"
   workflow_dispatch:
+    inputs:
+      run_validation:
+        description: "Run the extra provider + four-scenario validation (uses additional Groq quota)"
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -21,7 +27,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  groq-provider-smoke:
+  groq-validation:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_validation
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -46,6 +53,26 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           TRADINGAGENTS_SMOKE_MODEL: openai/gpt-oss-20b
         run: python scripts/tradingagents_synthetic_team_test.py
+
+  public-signal-review:
+    needs: groq-validation
+    if: always() && (needs.groq-validation.result == 'success' || needs.groq-validation.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout evaluation branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install pinned upstream TradingAgents
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "git+https://github.com/TauricResearch/TradingAgents.git@v0.7.1"
+      - name: Create checkpoint directory
+        run: mkdir -p data/research/review_state
       - name: Restore public signal review checkpoint
         uses: actions/cache/restore@v4
         with:
