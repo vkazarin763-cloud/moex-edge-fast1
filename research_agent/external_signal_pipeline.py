@@ -14,6 +14,9 @@ DIRECTIONS = {
     "SHORT": re.compile(r"(?i)(?<!\w)(SHORT|ШОРТ|SELL|ПРОДАЖА|ПРОДАТЬ)(?!\w)")
 }
 STOP_PCT, TARGET_PCT, MAX_AGE_HOURS, MAX_PER_RUN = 3.0, 5.0, 8, 2
+AI_MIN_CONFIDENCE = 0.75
+TEMP_OUTAGE = re.compile(r"(?i)(сбо[йи]|не\\s+работает|не\\s+работал|недоступ|ошибк[аи]\\s+доступа|outage|downtime|service disruption)")
+MATERIAL_IMPACT = re.compile(r"(?i)(убытк|выручк|прибыл|финансов[а-яё]*\\s+потер|штраф|компенсац|регулятор|приостановк[аи]\\s+деятельност|производств[а-яё]*\\s+останов|крупн[а-яё]*\\s+контракт|material financial impact|revenue impact)")
 ROLES = {
  "trend": "Trend analyst: does current price context support the proposed direction?",
  "technical": "Technical analyst: assess the available price context and missing confirmation.",
@@ -67,6 +70,25 @@ def parse_signal_details(text):
 def parse_signal(text):
     symbol, direction, _ = parse_signal_details(text)
     return symbol, direction
+
+
+def ai_signal_is_valid(signal):
+    symbol = str(signal.get("symbol") or "").upper()
+    direction = str(signal.get("direction") or "").upper()
+    try:
+        confidence = float(signal.get("classification_confidence", signal.get("confidence", 0)) or 0)
+    except (TypeError, ValueError):
+        return False
+    text = str(signal.get("text") or "")
+    mentioned = [t for t in TICKERS
+                 if re.search(rf"(?<![A-Z0-9]){t}(?![A-Z0-9])", text.upper())]
+    if symbol not in TICKERS or direction not in ("LONG", "SHORT") or confidence < AI_MIN_CONFIDENCE:
+        return False
+    if len(mentioned) > 1 or (mentioned and mentioned[0] != symbol):
+        return False
+    if TEMP_OUTAGE.search(text) and not MATERIAL_IMPACT.search(text):
+        return False
+    return True
 
 def rss(url):
     r = requests.get(url, timeout=20, headers={"User-Agent":"MOEX-EDGE/1.0"})
@@ -157,18 +179,18 @@ def ai_classify(text):
         "do not infer a trade from generic market news, historical trades, forecasts without evidence, or ambiguous references. "
         "Do not infer SHORT from a temporary consumer-service outage or product issue unless the article documents material financial impact. "
         "If multiple tickers are materially discussed, or no single ticker is clear, return symbol null and NEUTRAL. "
+        "Only return confidence >= 0.75 for a clear, price-sensitive thesis. "
         "Allowed tickers: " + ", ".join(sorted(TICKERS)),
         json.dumps({"publication": text[:3500]}, ensure_ascii=False), purpose="classification")
     symbol = str(result.get("symbol") or "").upper()
     direction = str(result.get("direction") or "NEUTRAL").upper()
     try: confidence = float(result.get("confidence", 0))
     except (TypeError, ValueError): confidence = 0
-    mentioned = [t for t in TICKERS
-                 if re.search(rf"(?<![A-Z0-9]){t}(?![A-Z0-9])", (text or "").upper())]
-    # AI must not choose one ticker from a publication materially naming several.
-    if len(mentioned) > 1 or (mentioned and mentioned[0] != symbol):
-        return None
-    if symbol not in TICKERS or direction not in ("LONG", "SHORT") or confidence < 0.65:
+    candidate = {
+        "symbol": symbol, "direction": direction, "confidence": confidence,
+        "text": text
+    }
+    if not ai_signal_is_valid(candidate):
         return None
     return {"symbol": symbol, "direction": direction, "confidence": confidence,
             "classification_rationale": str(result.get("rationale", ""))[:1000], "direction_source": "AI"}
@@ -440,8 +462,7 @@ def main():
         # Revalidate persisted entries so old false positives cannot reach AI review.
         parsed_symbol, parsed_direction = parse_signal(signal.get("text", ""))
         ai_valid = (signal.get("direction_source") == "AI"
-                    and signal.get("symbol") in TICKERS
-                    and signal.get("direction") in ("LONG", "SHORT"))
+                    and ai_signal_is_valid(signal))
         explicit_valid = (parsed_symbol == signal.get("symbol") and parsed_direction == signal.get("direction"))
         if not (ai_valid or explicit_valid):
             rejected_pending += 1
