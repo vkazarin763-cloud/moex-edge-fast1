@@ -1,78 +1,90 @@
 {
-  "timestamp_utc": "2026-11-29T18:04:49+00:00",
+  "timestamp_utc": "2026-11-29T18:06:07+00:00",
   "intake": {
-    "rss_items": 437,
+    "rss_items": 559,
     "telegram_items": 0,
-    "total_items": 437,
-    "unparsed_or_ambiguous": 298,
-    "stale": 134,
-    "already_seen": 5,
+    "total_items": 559,
+    "unparsed_or_ambiguous": 2,
+    "stale": 557,
+    "already_seen": 0,
     "undated_items": 0,
     "rejection_reasons": {
-      "no_ticker": 278,
-      "multiple_tickers": 9,
-      "retrospective": 11
+      "no_ticker": 2
     },
     "stale_samples": [
       {
-        "source": "https://news.google.com/rss/search?q=(GMKN%20OR%20HEAD%20OR%20IRAO%20OR%20LKOH%20OR%20MAGN%20OR%20MDMG%20OR%20MOEX%20OR%20MTSS%20OR%20NLMK%20OR%20NVTK%20OR%20OZON)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20after%3A2026-11-28&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sun, 29 Nov 2026 08:46:33 GMT",
-        "age_hours": 9.3,
-        "text": "Продлили звание топ-автора на OZON в акции «100% за обзор» - Банки.ру Продлили звание топ-автора на OZON в акции «100% за обзор» Банки.ру"
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Sun, 29 Nov 2026 10:40:00 +0300",
+        "age_hours": 10.44,
+        "text": "В воскресенье на «СПБ Бирже» распродают «ЛУКОЙЛ» и «Русагро» Торговая сессия выходного дня на Мосбирже не проводится..."
       },
       {
-        "source": "https://news.google.com/rss/search?q=(GMKN%20OR%20HEAD%20OR%20IRAO%20OR%20LKOH%20OR%20MAGN%20OR%20MDMG%20OR%20MOEX%20OR%20MTSS%20OR%20NLMK%20OR%20NVTK%20OR%20OZON)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20after%3A2026-11-28&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sun, 29 Nov 2026 07:19:31 GMT",
-        "age_hours": 10.76,
-        "text": "У Wildberries и Ozon появился новый конкурент: известная российская сеть объединила пункты выдачи - Пруфы У Wildberries и Ozon появился новый конкурент: известная российская сеть объединила пункты выдачи Пруфы"
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Sat, 28 Nov 2026 20:43:09 +0300",
+        "age_hours": 24.38,
+        "text": "На субботних торгах спросом пользовались акции «Русагро» и ВТБ Продажами отметились бумаги «М.видео», «ЭсЭфАй», «Астры», ОВК, «Сбера»..."
       },
       {
-        "source": "https://news.google.com/rss/search?q=(GMKN%20OR%20HEAD%20OR%20IRAO%20OR%20LKOH%20OR%20MAGN%20OR%20MDMG%20OR%20MOEX%20OR%20MTSS%20OR%20NLMK%20OR%20NVTK%20OR%20OZON)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20after%3A2026-11-28&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sat, 28 Nov 2026 16:42:24 GMT",
-        "age_hours": 25.37,
-        "text": "С 1 января подорожает почти все. Что купить сейчас? — идея в Профите по BELU, ABRD, SVAV, MVID, LKOH - БКС Экспресс С 1 января подорожает почти все. Что купить сейчас? — идея в Профите по BELU, ABRD, SVAV, MVID, LKOH БКС"
+        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-11-28&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Sat, 28 Nov 2026 16:03:00 GMT",
+        "age_hours": 26.05,
+        "text": "ВТБ - бенефициар высокой ставки - Финам ВТБ - бенефициар высокой ставки Финам"
       },
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
         "published_at": "Sat, 28 Nov 2026 18:54:51 +0300",
-        "age_hours": 26.17,
+        "age_hours": 26.19,
         "text": "ВТБ - бенефициар высокой ставки Акции сильнее всех банков перепроданы с начала года, а по мультипликаторам недооценены..."
       },
       {
-        "source": "https://news.google.com/rss/search?q=(GMKN%20OR%20HEAD%20OR%20IRAO%20OR%20LKOH%20OR%20MAGN%20OR%20MDMG%20OR%20MOEX%20OR%20MTSS%20OR%20NLMK%20OR%20NVTK%20OR%20OZON)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20after%3A2026-11-28&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sat, 28 Nov 2026 15:53:59 GMT",
-        "age_hours": 26.18,
-        "text": "Морковск на Ozon: я провела эксперимент и вот что выяснила про «бесплатный» сыр - Банки.ру Морковск на Ozon: я провела эксперимент и вот что выяснила про «бесплатный» сыр Банки.ру"
+        "source": "https://news.google.com/rss/search?q=(%22%D0%90%D0%A4%D0%9A%20%D0%A1%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%22%20OR%20%D0%90%D1%8D%D1%80%D0%BE%D1%84%D0%BB%D0%BE%D1%82%20OR%20%D0%90%D0%9B%D0%A0%D0%9E%D0%A1%D0%90%20OR%20%22%D0%91%D0%B0%D0%BD%D0%BA%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%22%20OR%20%D0%9C%D0%9A%D0%91%20OR%20%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D1%81%D1%82%D0%B0%D0%BB%D1%8C%20OR%20%D0%A6%D0%98%D0%90%D0%9D%20OR%20%22%D0%94%D0%9E%D0%9C.%D0%A0%D0%A4%22%20OR%20%22%D0%AD%D0%9D%2B%20%D0%93%D1%80%D1%83%D0%BF%D0%BF%22%20OR%20%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D1%84%D0%BB%D0%BE%D1%82%20OR%20%D0%93%D0%B0%D0%B7%D0%BF%D1%80%D0%BE%D0%BC)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-11-28&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Sat, 28 Nov 2026 13:45:00 GMT",
+        "age_hours": 28.35,
+        "text": "Рубль испортил «Газпрому» прибыль - EADaily Рубль испортил «Газпрому» прибыль EADaily"
       },
       {
-        "source": "https://news.google.com/rss/search?q=(GMKN%20OR%20HEAD%20OR%20IRAO%20OR%20LKOH%20OR%20MAGN%20OR%20MDMG%20OR%20MOEX%20OR%20MTSS%20OR%20NLMK%20OR%20NVTK%20OR%20OZON)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20after%3A2026-11-28&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sat, 28 Nov 2026 14:35:21 GMT",
-        "age_hours": 27.49,
-        "text": "Акция \"Топ-Автор OZON\" 100% возврат баллами. Запутанные условия и лимиты. Нюансы - Банки.ру Акция \"Топ-Автор OZON\" 100% возврат баллами. Запутанные условия и лимиты. Нюансы Банки.ру"
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Sat, 28 Nov 2026 14:44:10 +0300",
+        "age_hours": 30.37,
+        "text": "Госдолг и акции нашли поддержку В ближайшие дни рынок акций будет оценивать возможность неожиданной выплаты дивидендов от \"Газпрома\"..."
       },
       {
-        "source": "https://news.google.com/rss/search?q=(GMKN%20OR%20HEAD%20OR%20IRAO%20OR%20LKOH%20OR%20MAGN%20OR%20MDMG%20OR%20MOEX%20OR%20MTSS%20OR%20NLMK%20OR%20NVTK%20OR%20OZON)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20after%3A2026-11-28&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sat, 28 Nov 2026 14:18:20 GMT",
-        "age_hours": 27.77,
-        "text": "Head of Mosoblgosexpertiza Vladimir Zekunov arrested in Moscow on charges of large-scale embezzlement - Портал РЕПОСТ Head of Mosoblgosexpertiza Vladimir Zekunov arrested in Moscow on charges of large-scale embezzlement "
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Sat, 28 Nov 2026 11:47:06 +0300",
+        "age_hours": 33.32,
+        "text": "С 1 марта россияне при покупке смартфона за рубежом должны будут зарегистрировать его в базе IMEI Новые устройства, поступающие в продажу на территории России, будут регистрироваться поставщиками..."
       },
       {
-        "source": "https://news.google.com/rss/search?q=(AFKS%20OR%20AFLT%20OR%20ALRS%20OR%20BSPB%20OR%20CBOM%20OR%20CHMF%20OR%20CNRU%20OR%20DOMRF%20OR%20ENPG%20OR%20FLOT%20OR%20GAZP)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20after%3A2026-11-28&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sat, 28 Nov 2026 14:15:03 GMT",
-        "age_hours": 27.83,
-        "text": "Еженедельный отчёт по детскому портфелю — идея в Профите по AFKS, PRMD, RU000A107RZ0 - БКС Экспресс Еженедельный отчёт по детскому портфелю — идея в Профите по AFKS, PRMD, RU000A107RZ0 БКС Экспресс"
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Sat, 28 Nov 2026 10:56:39 +0300",
+        "age_hours": 34.16,
+        "text": "В субботу на СПБ-Бирже покупают акции БСП, продают «Озон» Мосбиржа в эти выходные закрыта..."
       },
       {
-        "source": "https://news.google.com/rss/search?q=(GMKN%20OR%20HEAD%20OR%20IRAO%20OR%20LKOH%20OR%20MAGN%20OR%20MDMG%20OR%20MOEX%20OR%20MTSS%20OR%20NLMK%20OR%20NVTK%20OR%20OZON)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20after%3A2026-11-28&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sat, 28 Nov 2026 12:18:53 GMT",
-        "age_hours": 29.77,
-        "text": "Озон, звёзды и товары за 1 рубль: это реально работает или очередной развод? - Банки.ру Озон, звёзды и товары за 1 рубль: это реально работает или очередной развод? Банки.ру"
+        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-11-28&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Sat, 28 Nov 2026 07:29:43 GMT",
+        "age_hours": 34.61,
+        "text": "ВТБ увеличил чистую прибыль почти на 11% за десять месяцев - Ведомости Юг ВТБ увеличил чистую прибыль почти на 11% за десять месяцев Ведомости Юг"
       },
       {
-        "source": "https://news.google.com/rss/search?q=(GMKN%20OR%20HEAD%20OR%20IRAO%20OR%20LKOH%20OR%20MAGN%20OR%20MDMG%20OR%20MOEX%20OR%20MTSS%20OR%20NLMK%20OR%20NVTK%20OR%20OZON)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20after%3A2026-11-28&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sat, 28 Nov 2026 11:55:38 GMT",
-        "age_hours": 30.15,
-        "text": "$MTSS Если интересно, посмотрите на выходных свежий эфир с 📈 — идея в Профите по MTSS - БКС Экспресс $MTSS Если интересно, посмотрите на выходных свежий эфир с 📈 — идея в Профите по MTSS БКС Экспресс"
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Sat, 28 Nov 2026 09:50:51 +0300",
+        "age_hours": 35.25,
+        "text": "Инфляция растет - что ждать от ЦБ в декабре? Чтобы сдержать инфляционное давление придётся либо сокращать бюджетный импульс, либо повышать ставку..."
+      }
+    ],
+    "rejection_samples": [
+      {
+        "reason": "no_ticker",
+        "text": "Прогноз погоды на 30 ноября в Новосибирске сделали синоптики - Все новости Новосибирской области Прогноз погоды на 30 ноября в Новосибирске сделали синоптики Все новости Новосибирской области",
+        "published_at": "Sun, 29 Nov 2026 11:22:00 GMT",
+        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-11-28&hl=ru&gl=RU&ceid=RU:ru"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Россия планирует увеличить импорт топлива Новак сообщил, что справляться с атаками Киева на российские НПЗ позволяют дополнительные импортные поставки...",
+        "published_at": "Sun, 29 Nov 2026 13:09:16 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
       }
     ]
   },
