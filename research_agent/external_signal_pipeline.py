@@ -448,11 +448,6 @@ def main():
     items.sort(key=lambda item: parse_published(item.get("published_at")) or datetime.min.replace(tzinfo=timezone.utc),
                reverse=True)
     for item in items:
-        symbol,direction,reason=parse_signal_details(item["text"])
-        if reason in ("retrospective", "no_ticker", "multiple_tickers"):
-            rejected_unparsed+=1
-            rejection_reasons[reason]=rejection_reasons.get(reason,0)+1
-            continue
         ident=hashlib.sha256((item["source"]+"|"+item["source_id"]).encode()).hexdigest()
         if ident in seen:
             rejected_seen+=1
@@ -472,6 +467,15 @@ def main():
                 continue
         else:
             undated_items += 1
+        symbol,direction,reason=parse_signal_details(item["text"])
+        if reason in ("retrospective", "no_ticker", "multiple_tickers"):
+            rejected_unparsed+=1
+            rejection_reasons[reason]=rejection_reasons.get(reason,0)+1
+            if len(rejection_samples)<10:
+                rejection_samples.append({"reason":reason,"text":item["text"][:280],
+                                          "published_at":item.get("published_at",""),
+                                          "source":item.get("source","")})
+            continue
         classification = None
         classification_error = False
         if symbol and direction:
@@ -602,7 +606,8 @@ def main():
             "rss_items": rss_count, "telegram_items": len(tg), "total_items": len(items),
             "unparsed_or_ambiguous": rejected_unparsed, "stale": rejected_stale,
             "already_seen": rejected_seen, "undated_items": undated_items,
-            "rejection_reasons": rejection_reasons, "stale_samples": stale_samples
+            "rejection_reasons": rejection_reasons, "stale_samples": stale_samples,
+            "rejection_samples": rejection_samples
         },
         "classification": {
             "attempts": ai_classification_attempts, "inferred_long_short": ai_classification_successes,
