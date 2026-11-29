@@ -1,5 +1,8 @@
 # MOEX EDGE FAST
 
+> **Актуальное ограничение владельца (2026-11-29): только research/read-only.** Не запускать live-workflow, не включать реальную торговлю, не менять торговые флаги и не отправлять брокерские заявки. Эта директива имеет приоритет над историческими описаниями ниже. Старый репозиторий `moex-edge-fast` не трогать.
+
+
 ## Project handoff for another AI / maintainer
 
 This repository contains an hourly MOEX signal scanner and a Finam execution workflow. This section is the operational handoff: read it before changing code or enabling/changing execution.
