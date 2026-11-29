@@ -209,21 +209,37 @@ def main():
     state=read(DATA/"state.json",{"seen":[],"telegram_offset":None})
     seen=set(state.get("seen",[])); cfg=read(DATA/"sources.json",{"rss_feeds":[]})
     items=[]
+    rss_count=0
     for url in cfg.get("rss_feeds",[]):
-        try: items+=rss(url)
-        except Exception as e: print("RSS skipped",url,type(e).__name__)
+        try:
+            batch=rss(url)
+            rss_count+=len(batch)
+            print(f"RSS fetched {len(batch)} items from configured feed.")
+            items+=batch
+        except Exception as e:
+            print("RSS skipped",url,type(e).__name__)
     tg,next_offset=telegram(os.getenv("TELEGRAM_BOT_TOKEN",""),state.get("telegram_offset")); items+=tg
     candidates=[]
+    rejected_unparsed=0
+    rejected_stale=0
+    rejected_seen=0
     for item in items:
         symbol,direction=parse_signal(item["text"])
-        if not symbol: continue
+        if not symbol:
+            rejected_unparsed+=1
+            continue
         ident=hashlib.sha256((item["source"]+"|"+item["source_id"]+"|"+symbol+"|"+direction).encode()).hexdigest()
-        if ident in seen: continue
+        if ident in seen:
+            rejected_seen+=1
+            continue
         published = parse_published(item.get("published_at"))
         if published and now() - published > timedelta(hours=MAX_AGE_HOURS):
+            rejected_stale+=1
             continue
         item.update({"id":ident,"symbol":symbol,"direction":direction,"observed_at_utc":stamp()})
         candidates.append(item)
+    print(f"Intake diagnostics: RSS items {rss_count}; Telegram items {len(tg)}; "
+          f"unparsed/ambiguous {rejected_unparsed}; stale {rejected_stale}; already seen {rejected_seen}.")
     # Preserve unprocessed Telegram/RSS signals across scheduled runs.
     queue = state.get("pending_signals", []) + candidates
     unique_queue = []
