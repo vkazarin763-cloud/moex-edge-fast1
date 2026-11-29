@@ -144,6 +144,7 @@ def main() -> int:
     print("TEST_STATUS: PASS - six-role synthetic decision cycle completed; no real market data or broker actions.")
     return 0
 
+# CI trigger: run this isolated synthetic six-role evaluation on branch updates.
 if __name__ == "__main__":
     try:
         raise SystemExit(main())
