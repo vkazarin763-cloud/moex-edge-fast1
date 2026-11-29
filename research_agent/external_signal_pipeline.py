@@ -429,6 +429,8 @@ def main():
         "groq": {
             "endpoint": "https://api.groq.com/openai/v1/chat/completions",
             "model": os.getenv("GROQ_MODEL","").strip() or "openai/gpt-oss-20b (code default)",
+            "api_key_present": bool(os.getenv("GROQ_API_KEY","").strip()),
+            "api_key_prefix_looks_like_groq": os.getenv("GROQ_API_KEY","").strip().startswith("gsk_"),
             **AI_CALL_STATS
         },
         "processing": {
