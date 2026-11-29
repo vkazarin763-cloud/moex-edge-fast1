@@ -41,6 +41,15 @@ def clean(s):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(s or ""))).strip()[:8000]
 
 def parse_signal(text):
+    # Reject retrospective trade reports: LONG/SHORT mentions are not current signals.
+    retrospective = re.compile(
+        r"(?i)(закрыл[асьи]?|закрыт[аоы]?|закрыли\s+(позици|сделк)|"
+        r"закрыти[ея]\s+(позици|сделк)|прошл[а-яё]*\s+сделк|"
+        r"истори[яи]\s+сделк|closed\s+(out|position|trade)|"
+        r"close[ds]?\s+(the\s+)?(position|trade)|"
+        r"trade\s+recap|post.?mortem|loss\s+on\s+(the\s+)?short)", re.I)
+    if retrospective.search(text or ""):
+        return None, None
     symbols = [t for t in TICKERS if re.search(rf"(?<![A-Z0-9]){t}(?![A-Z0-9])", text.upper())]
     dirs = [d for d, p in DIRECTIONS.items() if p.search(text)]
     return (symbols[0], dirs[0]) if len(symbols) == 1 and len(dirs) == 1 else (None, None)
@@ -244,10 +253,18 @@ def main():
     queue = state.get("pending_signals", []) + candidates
     unique_queue = []
     queued_ids = set()
+    rejected_pending = 0
     for signal in queue:
+        # Revalidate persisted entries so old false positives cannot reach AI review.
+        parsed_symbol, parsed_direction = parse_signal(signal.get("text", ""))
+        if not parsed_symbol or parsed_symbol != signal.get("symbol") or parsed_direction != signal.get("direction"):
+            rejected_pending += 1
+            continue
         if signal.get("id") not in seen and signal.get("id") not in queued_ids:
             unique_queue.append(signal)
             queued_ids.add(signal.get("id"))
+    if rejected_pending:
+        print(f"Discarded {rejected_pending} non-actionable/invalid pending signals.")
     candidates = unique_queue
     trades=read(DATA/"paper_trades.json",[])
     manage_positions(trades)
@@ -255,9 +272,11 @@ def main():
     retry_signals=[]
     for signal in candidates[:MAX_PER_RUN]:
         result={"decision":"WAIT","reason":"not reviewed"}
+        stage = "MOEX ISS quote"
         try:
             q=quote(signal["symbol"])
             if q:
+                stage = "Groq AI review"
                 verdict=review(signal,q); result=verdict
                 append(DATA/"reviews.jsonl",{"signal":signal,"quote":q,"review":verdict,"reviewed_at_utc":stamp()})
                 reviews+=1
@@ -278,10 +297,18 @@ def main():
             else:
                 result={"decision":"WAIT","reason":"MOEX ISS quote unavailable"}
                 retry_signals.append(signal)
-        except Exception as e:
-            result={"decision":"WAIT","reason":type(e).__name__}
+        except requests.exceptions.SSLError as e:
+            result={"decision":"WAIT","reason":f"{stage} SSL error"}
             retry_signals.append(signal)
-            print("AI review deferred:",type(e).__name__)
+            print(f"{stage} SSL error for {signal['symbol']}: {str(e)[:500]}")
+        except requests.exceptions.RequestException as e:
+            result={"decision":"WAIT","reason":f"{stage} network error: {type(e).__name__}"}
+            retry_signals.append(signal)
+            print(f"{stage} network error for {signal['symbol']}: {str(e)[:500]}")
+        except Exception as e:
+            result={"decision":"WAIT","reason":f"{stage}: {type(e).__name__}"}
+            retry_signals.append(signal)
+            print(f"{stage} failed for {signal['symbol']}: {type(e).__name__}: {str(e)[:500]}")
         append(DATA/"inbox.jsonl",{"signal":signal,"result":result,"processed_at_utc":stamp()})
         if signal not in retry_signals:
             seen.add(signal["id"])
