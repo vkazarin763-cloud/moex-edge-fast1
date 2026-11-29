@@ -224,3 +224,14 @@
 ## 2026-11-21 — Finam mode observation
 - Finam Executor Safety Tests run 44864354084 reported derived `FINAM_DRY_RUN=live` (repository variable resolves to false at that time). No order was sent by this check or by the research session.
 - Scheduled `moex-edge-fast.yml` and `finam-executor.yml` currently hardcode DRY_RUN=true and live flag=false. Manual workflows `finam-one-shot-test.yml` and `finam-direct-t-sltp-test.yml` can submit a live order only with explicit confirmation inputs. Do not dispatch them during research; do not change variables/secrets.
+
+
+## External signal intake and paper-trading extension (2026-11-29)
+- Added `research_agent/external_signal_pipeline.py`, isolated from Finam executor and the original `ai_agent.py` virtual scanner.
+- Added `.github/workflows/external-signal-paper-trader.yml`, scheduled hourly on weekdays during the MOEX daytime window (UTC 07:00–16:00), plus manual dispatch.
+- Initial public RSS input is a Google News RSS query for MOEX/Mosbirzha LONG/SHORT wording. Telegram input uses the existing bot's getUpdates for direct forwards and channel_post updates where the bot is a channel member/admin. Existing webhook is detected and left untouched; polling is skipped if configured.
+- Explicit LONG/SHORT and exactly one MOEX share ticker are required; signals older than 8 hours are rejected; duplicate source/message identities are suppressed.
+- Five Groq specialist roles (trend, technical, bull, bear, risk) plus a coordinator review each candidate. Deterministic gate requires trend and technical agreement, no risk block, and confidence >= 0.65. If quote/AI service is unavailable, the signal stays queued for retry.
+- Confirmed virtual entries use MOEX ISS LAST. Virtual exits use completed H1 candles, 3% stop / 5% target, stop-first on intrabar ambiguity, 0.26 percentage-point round-trip cost. At most one open virtual position per ticker.
+- Persistent data: `data/external_signals/{sources.json,state.json,inbox.jsonl,reviews.jsonl,paper_trades.json}`. Workflow requires `GROQ_API_KEY` and reuses `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID`.
+- No Finam account, order endpoint or real execution is called. The new workflow has not been manually dispatched; no runtime result is claimed.
