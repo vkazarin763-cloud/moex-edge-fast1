@@ -21,7 +21,7 @@ concurrency:
 jobs:
   groq-provider-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - name: Checkout evaluation branch
         uses: actions/checkout@v4
@@ -39,7 +39,7 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           TRADINGAGENTS_SMOKE_MODEL: openai/gpt-oss-20b
         run: python scripts/tradingagents_groq_smoke.py
-      - name: Run six-role synthetic decision cycle
+      - name: Run four-case six-role synthetic decision suite
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           TRADINGAGENTS_SMOKE_MODEL: openai/gpt-oss-20b
