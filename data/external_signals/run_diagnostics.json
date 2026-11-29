@@ -1,86 +1,86 @@
 {
-  "timestamp_utc": "2026-11-29T17:40:37+00:00",
+  "timestamp_utc": "2026-11-29T17:41:53+00:00",
   "intake": {
-    "rss_items": 39,
+    "rss_items": 68,
     "telegram_items": 0,
-    "total_items": 39,
-    "unparsed_or_ambiguous": 23,
-    "stale": 16,
-    "already_seen": 0,
+    "total_items": 68,
+    "unparsed_or_ambiguous": 22,
+    "stale": 28,
+    "already_seen": 18,
     "undated_items": 0,
     "rejection_reasons": {
       "multiple_tickers": 1,
-      "no_ticker": 13,
-      "no_direction": 9
+      "no_direction": 3,
+      "no_ticker": 18
     },
     "stale_samples": [
       {
         "source": "https://news.google.com/rss/search?q=(GMKN%20OR%20HEAD%20OR%20IRAO%20OR%20LKOH%20OR%20MAGN%20OR%20MDMG%20OR%20MOEX%20OR%20MTSS%20OR%20NLMK%20OR%20NVTK%20OR%20OZON)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Sun, 29 Nov 2026 08:46:33 GMT",
+        "age_hours": 8.92,
+        "text": "Продлили звание топ-автора на OZON в акции «100% за обзор» - Банки.ру Продлили звание топ-автора на OZON в акции «100% за обзор» Банки.ру"
+      },
+      {
+        "source": "https://news.google.com/rss/search?q=(GMKN%20OR%20HEAD%20OR%20IRAO%20OR%20LKOH%20OR%20MAGN%20OR%20MDMG%20OR%20MOEX%20OR%20MTSS%20OR%20NLMK%20OR%20NVTK%20OR%20OZON)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
         "published_at": "Sun, 29 Nov 2026 03:23:37 GMT",
-        "age_hours": 14.28,
+        "age_hours": 14.3,
         "text": "В горы, Подмосковье или просто в гости с тортом: как россияне планируют провести День матери - Москвич Mag В горы, Подмосковье или просто в гости с тортом: как россияне планируют провести День матери Москвич Mag"
       },
       {
         "source": "https://news.google.com/rss/search?q=(GMKN%20OR%20HEAD%20OR%20IRAO%20OR%20LKOH%20OR%20MAGN%20OR%20MDMG%20OR%20MOEX%20OR%20MTSS%20OR%20NLMK%20OR%20NVTK%20OR%20OZON)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
         "published_at": "Sun, 29 Nov 2026 07:19:31 GMT",
-        "age_hours": 10.35,
+        "age_hours": 10.37,
         "text": "У Wildberries и Ozon появился новый конкурент: известная российская сеть объединила пункты выдачи - Пруфы У Wildberries и Ozon появился новый конкурент: известная российская сеть объединила пункты выдачи Пруфы"
       },
       {
         "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20X5%20OR%20YDEX%20OR%20T)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
         "published_at": "Sun, 29 Nov 2026 03:30:38 GMT",
-        "age_hours": 14.17,
+        "age_hours": 14.19,
         "text": "BMW X5 Long 30Li IV (G05/G18) Рестайлинг, 2025 - Авто.ру BMW X5 Long 30Li IV (G05/G18) Рестайлинг, 2025 Авто.ру"
       },
       {
         "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20X5%20OR%20YDEX%20OR%20T)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
         "published_at": "Sun, 29 Nov 2026 02:20:01 GMT",
-        "age_hours": 15.34,
+        "age_hours": 15.36,
         "text": "Москва стала лидером по продажам российских лекарств от диабета и ожирения - https://mos.news/ Москва стала лидером по продажам российских лекарств от диабета и ожирения https://mos.news/"
       },
       {
         "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20X5%20OR%20YDEX%20OR%20T)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
         "published_at": "Sun, 29 Nov 2026 09:24:42 GMT",
-        "age_hours": 8.27,
+        "age_hours": 8.29,
         "text": "BMW X5 3.0i I (E53) Рестайлинг, 2004 - Авто.ру BMW X5 3.0i I (E53) Рестайлинг, 2004 Авто.ру"
       },
       {
         "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20X5%20OR%20YDEX%20OR%20T)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
         "published_at": "Sun, 29 Nov 2026 09:31:42 GMT",
-        "age_hours": 8.15,
+        "age_hours": 8.17,
         "text": "BMW X5 30d III (F15), 2016 - Авто.ру BMW X5 30d III (F15), 2016 Авто.ру"
       },
       {
         "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20X5%20OR%20YDEX%20OR%20T)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
         "published_at": "Sun, 29 Nov 2026 09:02:09 GMT",
-        "age_hours": 8.64,
+        "age_hours": 8.66,
         "text": "BMW X5 48i II (E70), 2007 - Авто.ру BMW X5 48i II (E70), 2007 Авто.ру"
       },
       {
         "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20X5%20OR%20YDEX%20OR%20T)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Sun, 29 Nov 2026 08:26:28 GMT",
+        "age_hours": 9.26,
+        "text": "Дилер 40 лет тайно собирал маслкары и теперь продает их все - Авто Mail Дилер 40 лет тайно собирал маслкары и теперь продает их все Авто Mail"
+      },
+      {
+        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20X5%20OR%20YDEX%20OR%20T)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
         "published_at": "Sun, 29 Nov 2026 08:41:40 GMT",
-        "age_hours": 8.98,
+        "age_hours": 9.0,
         "text": "BMW X5 30d II (E70), 2009 - Авто.ру BMW X5 30d II (E70), 2009 Авто.ру"
-      },
-      {
-        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20X5%20OR%20YDEX%20OR%20T)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sat, 28 Nov 2026 21:23:41 GMT",
-        "age_hours": 20.28,
-        "text": "BMW X5 3.0d I (E53) Рестайлинг, 2005 - Авто.ру BMW X5 3.0d I (E53) Рестайлинг, 2005 Авто.ру"
-      },
-      {
-        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20X5%20OR%20YDEX%20OR%20T)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sat, 28 Nov 2026 22:25:01 GMT",
-        "age_hours": 19.26,
-        "text": "Volkswagen T-Roc I (China Market), 2018 - Авто.ру Volkswagen T-Roc I (China Market), 2018 Авто.ру"
       }
     ]
   },
   "classification": {
     "attempts": 12,
-    "inferred_long_short": 2,
-    "abstentions": 7,
-    "errors": 3,
+    "inferred_long_short": 0,
+    "abstentions": 2,
+    "errors": 10,
     "max_attempts_per_run": 12
   },
   "groq": {
@@ -89,7 +89,7 @@
     "api_key_present": true,
     "api_key_prefix_looks_like_groq": true,
     "attempts": 12,
-    "successes": 9,
+    "successes": 2,
     "errors": [
       {
         "purpose": "classification",
@@ -101,20 +101,51 @@
       },
       {
         "purpose": "classification",
-        "error": "RuntimeError: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m826npbveekvva7vf3h7bpqj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7538, Requested 866. Please try again in 3.03s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}"
+        "error": "RuntimeError: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m826npbveekvva7vf3h7bpqj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7766, Requested 611. Please try again in 2.8275s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}"
+      },
+      {
+        "purpose": "classification",
+        "error": "RuntimeError: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m826npbveekvva7vf3h7bpqj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7759, Requested 689. Please try again in 3.36s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}"
+      },
+      {
+        "purpose": "classification",
+        "error": "RuntimeError: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m826npbveekvva7vf3h7bpqj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7752, Requested 611. Please try again in 2.7225s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}"
+      },
+      {
+        "purpose": "classification",
+        "error": "RuntimeError: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m826npbveekvva7vf3h7bpqj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7745, Requested 617. Please try again in 2.715s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}"
+      },
+      {
+        "purpose": "classification",
+        "error": "RuntimeError: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m826npbveekvva7vf3h7bpqj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7739, Requested 599. Please try again in 2.535s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}"
+      },
+      {
+        "purpose": "classification",
+        "error": "RuntimeError: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m826npbveekvva7vf3h7bpqj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7732, Requested 635. Please try again in 2.7525s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}"
+      },
+      {
+        "purpose": "classification",
+        "error": "RuntimeError: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m826npbveekvva7vf3h7bpqj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7725, Requested 676. Please try again in 3.0075s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}"
+      },
+      {
+        "purpose": "classification",
+        "error": "RuntimeError: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m826npbveekvva7vf3h7bpqj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7719, Requested 613. Please try again in 2.49s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}"
       }
     ],
     "by_purpose": {
       "classification": {
         "attempts": 12,
-        "successes": 9,
-        "errors": 3
+        "successes": 2,
+        "errors": 10
       }
     }
   },
   "processing": {
     "candidates": 2,
     "specialist_reviews_completed": 0,
+    "rejected_pending": 0,
+    "stale_pending": 0,
+    "undated_pending": 0,
     "open_paper_positions": 0,
     "live_orders_enabled": false
   }
