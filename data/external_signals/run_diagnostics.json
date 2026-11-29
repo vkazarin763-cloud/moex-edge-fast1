@@ -1,23 +1,86 @@
 {
-  "timestamp_utc": "2026-11-29T17:00:53+00:00",
+  "timestamp_utc": "2026-11-29T17:40:37+00:00",
   "intake": {
-    "rss_items": 191,
+    "rss_items": 39,
     "telegram_items": 0,
-    "total_items": 191,
-    "unparsed_or_ambiguous": 6,
-    "stale": 185,
+    "total_items": 39,
+    "unparsed_or_ambiguous": 23,
+    "stale": 16,
     "already_seen": 0,
+    "undated_items": 0,
     "rejection_reasons": {
-      "retrospective": 1,
-      "no_direction": 4,
-      "no_ticker": 1
-    }
+      "multiple_tickers": 1,
+      "no_ticker": 13,
+      "no_direction": 9
+    },
+    "stale_samples": [
+      {
+        "source": "https://news.google.com/rss/search?q=(GMKN%20OR%20HEAD%20OR%20IRAO%20OR%20LKOH%20OR%20MAGN%20OR%20MDMG%20OR%20MOEX%20OR%20MTSS%20OR%20NLMK%20OR%20NVTK%20OR%20OZON)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Sun, 29 Nov 2026 03:23:37 GMT",
+        "age_hours": 14.28,
+        "text": "В горы, Подмосковье или просто в гости с тортом: как россияне планируют провести День матери - Москвич Mag В горы, Подмосковье или просто в гости с тортом: как россияне планируют провести День матери Москвич Mag"
+      },
+      {
+        "source": "https://news.google.com/rss/search?q=(GMKN%20OR%20HEAD%20OR%20IRAO%20OR%20LKOH%20OR%20MAGN%20OR%20MDMG%20OR%20MOEX%20OR%20MTSS%20OR%20NLMK%20OR%20NVTK%20OR%20OZON)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Sun, 29 Nov 2026 07:19:31 GMT",
+        "age_hours": 10.35,
+        "text": "У Wildberries и Ozon появился новый конкурент: известная российская сеть объединила пункты выдачи - Пруфы У Wildberries и Ozon появился новый конкурент: известная российская сеть объединила пункты выдачи Пруфы"
+      },
+      {
+        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20X5%20OR%20YDEX%20OR%20T)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Sun, 29 Nov 2026 03:30:38 GMT",
+        "age_hours": 14.17,
+        "text": "BMW X5 Long 30Li IV (G05/G18) Рестайлинг, 2025 - Авто.ру BMW X5 Long 30Li IV (G05/G18) Рестайлинг, 2025 Авто.ру"
+      },
+      {
+        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20X5%20OR%20YDEX%20OR%20T)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Sun, 29 Nov 2026 02:20:01 GMT",
+        "age_hours": 15.34,
+        "text": "Москва стала лидером по продажам российских лекарств от диабета и ожирения - https://mos.news/ Москва стала лидером по продажам российских лекарств от диабета и ожирения https://mos.news/"
+      },
+      {
+        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20X5%20OR%20YDEX%20OR%20T)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Sun, 29 Nov 2026 09:24:42 GMT",
+        "age_hours": 8.27,
+        "text": "BMW X5 3.0i I (E53) Рестайлинг, 2004 - Авто.ру BMW X5 3.0i I (E53) Рестайлинг, 2004 Авто.ру"
+      },
+      {
+        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20X5%20OR%20YDEX%20OR%20T)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Sun, 29 Nov 2026 09:31:42 GMT",
+        "age_hours": 8.15,
+        "text": "BMW X5 30d III (F15), 2016 - Авто.ру BMW X5 30d III (F15), 2016 Авто.ру"
+      },
+      {
+        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20X5%20OR%20YDEX%20OR%20T)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Sun, 29 Nov 2026 09:02:09 GMT",
+        "age_hours": 8.64,
+        "text": "BMW X5 48i II (E70), 2007 - Авто.ру BMW X5 48i II (E70), 2007 Авто.ру"
+      },
+      {
+        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20X5%20OR%20YDEX%20OR%20T)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Sun, 29 Nov 2026 08:41:40 GMT",
+        "age_hours": 8.98,
+        "text": "BMW X5 30d II (E70), 2009 - Авто.ру BMW X5 30d II (E70), 2009 Авто.ру"
+      },
+      {
+        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20X5%20OR%20YDEX%20OR%20T)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Sat, 28 Nov 2026 21:23:41 GMT",
+        "age_hours": 20.28,
+        "text": "BMW X5 3.0d I (E53) Рестайлинг, 2005 - Авто.ру BMW X5 3.0d I (E53) Рестайлинг, 2005 Авто.ру"
+      },
+      {
+        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20X5%20OR%20YDEX%20OR%20T)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Sat, 28 Nov 2026 22:25:01 GMT",
+        "age_hours": 19.26,
+        "text": "Volkswagen T-Roc I (China Market), 2018 - Авто.ру Volkswagen T-Roc I (China Market), 2018 Авто.ру"
+      }
+    ]
   },
   "classification": {
-    "attempts": 5,
-    "inferred_long_short": 0,
-    "abstentions": 5,
-    "errors": 0,
+    "attempts": 12,
+    "inferred_long_short": 2,
+    "abstentions": 7,
+    "errors": 3,
     "max_attempts_per_run": 12
   },
   "groq": {
@@ -25,19 +88,32 @@
     "model": "openai/gpt-oss-20b",
     "api_key_present": true,
     "api_key_prefix_looks_like_groq": true,
-    "attempts": 5,
-    "successes": 5,
-    "errors": [],
+    "attempts": 12,
+    "successes": 9,
+    "errors": [
+      {
+        "purpose": "classification",
+        "error": "RuntimeError: Groq HTTP 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
+      },
+      {
+        "purpose": "classification",
+        "error": "RuntimeError: Groq HTTP 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
+      },
+      {
+        "purpose": "classification",
+        "error": "RuntimeError: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m826npbveekvva7vf3h7bpqj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7538, Requested 866. Please try again in 3.03s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}"
+      }
+    ],
     "by_purpose": {
       "classification": {
-        "attempts": 5,
-        "successes": 5,
-        "errors": 0
+        "attempts": 12,
+        "successes": 9,
+        "errors": 3
       }
     }
   },
   "processing": {
-    "candidates": 0,
+    "candidates": 2,
     "specialist_reviews_completed": 0,
     "open_paper_positions": 0,
     "live_orders_enabled": false

@@ -1,11 +1,58 @@
 {
   "seen": [
+    "c9018a2133299432e32476e14809000e9fafbfb155e235a6a10058c2161fe4e9",
+    "6b65889f0c0cfb710e7b78eea8d79f1714786e48165b4b5fb40a5825641f4553",
+    "1a9a742465912aa5c2502ebd2229d15b6d0f1fda5181c15ad7a5f2288aeba1eb",
+    "6c0ca35fe74a212659590210a5bfcdcc9ed71a4455b7d43048eaf418b220d195",
     "f2e35e91fe60109bcccf50192f2f12aa02b02bc196d7bb7b6924373486ada368",
-    "79a02f111891b7cf85d8ddb3807fd1a4860b12416c7a4af4f30b87a105ba5954",
+    "9306beb7dca8aadcbdb560c90820abca129aea464ced9587d43ee8896eb7f8ec",
+    "026cb8e9a6da0de0ebd8235806cda79c3257f677c1169863ace985528191db5d",
+    "633d2a2ffee523b498f25f0d77cd3346960f7d8d14ed699a60c79e18e6da0f60",
+    "84a2ad5e2a9526265c5db02ce2b3454988a330df77e06608252f4d2ab8c59ad1",
+    "d530907967aa4c8c638d640e5026f95fdcb3933f69a0b2c64f04a5e070fdcd67",
+    "a9e758078ccd19e43c91c743b5b59fd169d6b6b9c61910035ba952d344ad3cf5",
+    "04ad8826d35d8d9b5812e9f55e5c65fe284369c7ce0109c9d682be3e5b5002a9",
+    "e4886089157bf1f62656a2a1169b7ae1be264d70759287e160223375164183c5",
+    "bb2cc547b55e09de0573e9a3f918a0b63fa88c8f3cc835980dff236c05f7f9ea",
     "74bb8f7badb9e11fb1469023ec66fb00091e0463ccbcc951ab18693551c7158b",
     "f303c364ce7be57089a82234ee874f37fa3b357ab47edab285c90f9df128b920",
-    "84a2ad5e2a9526265c5db02ce2b3454988a330df77e06608252f4d2ab8c59ad1"
+    "69fa2c4655502a2a18099455fc0338c570d17eaa72b96b0e93492f84e70f702a",
+    "646aadb44b1321f1388714653f04d6f41c543f29134d6caafbe55feb274e52b7",
+    "7bf9bd408f59271872e7c1f208682274bf39edd1d156bd8600ef57108fe75888",
+    "4d0cfb508ad24e2e540c2b83304e92c64c786a41b8682f7954f54138f6cfd6f8",
+    "e4c89007b49e5a33be77e721f4c343b81b8ff5e62ec113b1bdc4929734db4800",
+    "7a7c330877023417cbb2f4b36cc9943b6ad84a2a12d7af6005aebf70c9a70f6e",
+    "79a02f111891b7cf85d8ddb3807fd1a4860b12416c7a4af4f30b87a105ba5954"
   ],
   "telegram_offset": null,
-  "pending_signals": []
+  "pending_signals": [
+    {
+      "source": "https://news.google.com/rss/search?q=(AFKS%20OR%20AFLT%20OR%20ALRS%20OR%20BSPB%20OR%20CBOM%20OR%20CHMF%20OR%20CNRU%20OR%20DOMRF%20OR%20ENPG%20OR%20FLOT%20OR%20GAZP)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
+      "source_id": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1XUlZrSjVvTXc0Y3ZKQzk0MTYwNGlFM3ZEOWFnaXZ5UmZkU2tiYUppOXl1dXlKTlg2UlM2MFMtMTd0UEpkRmhIQ0EtZW9lSWZjd0xCbUl3YzdNM2ZJb0dPS2RqRnY0Z2ZCVThMc3FDZnRSM0E1RTZ2UkliTQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1XUlZrSjVvTXc0Y3ZKQzk0MTYwNGlFM3ZEOWFnaXZ5UmZkU2tiYUppOXl1dXlKTlg2UlM2MFMtMTd0UEpkRmhIQ0EtZW9lSWZjd0xCbUl3YzdNM2ZJb0dPS2RqRnY0Z2ZCVThMc3FDZnRSM0E1RTZ2UkliTQ?oc=5",
+      "text": "Итоги 27 ноября · IMOEX2 +1,42% — идея в Профите по GAZP, SIBN, VTBR - БКС Экспресс Итоги 27 ноября · IMOEX2 +1,42% — идея в Профите по GAZP, SIBN, VTBR БКС Экспресс",
+      "published_at": "Sun, 29 Nov 2026 14:11:58 GMT",
+      "id": "48967becd36b0c6d669c7e060d5f1d3e7589455c962eb91ce938e0c4b15c2daa",
+      "symbol": "GAZP",
+      "direction": "LONG",
+      "direction_source": "AI",
+      "classification_confidence": 0.7,
+      "classification_rationale": "The publication explicitly mentions \"идея в Профите по GAZP\", indicating a recommendation for the GAZP stock. No contrary signals are present, so a long position is inferred with moderate confidence.",
+      "observed_at_utc": "2026-11-29T17:40:29+00:00"
+    },
+    {
+      "source": "https://news.google.com/rss/search?q=(GMKN%20OR%20HEAD%20OR%20IRAO%20OR%20LKOH%20OR%20MAGN%20OR%20MDMG%20OR%20MOEX%20OR%20MTSS%20OR%20NLMK%20OR%20NVTK%20OR%20OZON)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
+      "source_id": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOU0hhT09nLVZ0enRDSXFpbjM5UVZjeDRiYTZVSThGcGxBWUswSDNGZ3hNTUFhYWhPRjA5bHN5dHJiS05TU2RRWGlDalI0OHlxekF4aWZvdzNaM0t2LUFnbmNzc2RzT3R4eGl3aHdzVENNYnlYTTRvaDUtWTB6dEswczZicUppbWVZTEVjajZR?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOU0hhT09nLVZ0enRDSXFpbjM5UVZjeDRiYTZVSThGcGxBWUswSDNGZ3hNTUFhYWhPRjA5bHN5dHJiS05TU2RRWGlDalI0OHlxekF4aWZvdzNaM0t2LUFnbmNzc2RzT3R4eGl3aHdzVENNYnlYTTRvaDUtWTB6dEswczZicUppbWVZTEVjajZR?oc=5",
+      "text": "Что происходит с Ozon в России 29 ноября: почему не работает, причины сбоев - CyberMeta Что происходит с Ozon в России 29 ноября: почему не работает, причины сбоев CyberMeta",
+      "published_at": "Sun, 29 Nov 2026 12:12:16 GMT",
+      "id": "a946f1decc70852a60ddad96c6562b64c42029d7e4079937ea623cf9e111f6b4",
+      "symbol": "OZON",
+      "direction": "SHORT",
+      "direction_source": "AI",
+      "classification_confidence": 0.7,
+      "classification_rationale": "The article reports operational failures and service outages for Ozon, indicating negative news that could pressure the share price.",
+      "observed_at_utc": "2026-11-29T17:40:36+00:00"
+    }
+  ]
 }
