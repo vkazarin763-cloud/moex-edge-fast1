@@ -44,6 +44,7 @@ jobs:
         env:
           INPUT_FROM: ${{ inputs.date_from }}
           INPUT_TILL: ${{ inputs.date_till }}
+          INPUT_TICKERS: ${{ inputs.tickers }}
         run: |
           python - <<'PY'
           import os
@@ -67,8 +68,6 @@ jobs:
           with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
               output.write("tickers=" + ",".join(tickers) + "\\n")
           print("Pilot universe: " + ",".join(tickers))
-        env:
-          INPUT_TICKERS: ${{ inputs.tickers }}
 
       - name: Run one deterministic MOEX ISS historical research pass
         env:
