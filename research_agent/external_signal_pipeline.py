@@ -45,45 +45,45 @@ def clean(s):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(s or ""))).strip()[:8000]
 
 TICKER_ALIASES = {
-    "AFKS": [r"АФК\\s*СИСТЕМА", r"AFK\\s+SYSTEMA"],
+    "AFKS": [r"АФК\s*СИСТЕМА", r"AFK\s+SYSTEMA"],
     "AFLT": [r"АЭРОФЛОТ"],
     "ALRS": [r"АЛРОСА"],
-    "BSPB": [r"БАНК\\s+САНКТ-ПЕТЕРБУРГ"],
-    "CBOM": [r"МОСКОВСКИЙ\\s+КРЕДИТНЫЙ\\s+БАНК", r"МКБ"],
+    "BSPB": [r"БАНК\s+САНКТ-ПЕТЕРБУРГ"],
+    "CBOM": [r"МОСКОВСКИЙ\s+КРЕДИТНЫЙ\s+БАНК", r"МКБ"],
     "CHMF": [r"СЕВЕРСТАЛЬ"],
     "CNRU": [r"ЦИАН"],
-    "DOMRF": [r"ДОМ\\.?РФ"],
-    "ENPG": [r"ЭН\\+?\\s+ГРУП", r"EN\\+\\s+GROUP"],
+    "DOMRF": [r"ДОМ\.?РФ"],
+    "ENPG": [r"ЭН\+?\s+ГРУП", r"EN\+\s+GROUP"],
     "FLOT": [r"СОВКОМФЛОТ"],
     "GAZP": [r"ГАЗПРОМ"],
-    "GMKN": [r"НОРИЛЬСКИЙ\\s+НИКЕЛЬ", r"НОРНИКЕЛЬ"],
+    "GMKN": [r"НОРИЛЬСКИЙ\s+НИКЕЛЬ", r"НОРНИКЕЛЬ"],
     "HEAD": [r"HEADHUNTER", r"ХЕДХАНТЕР"],
-    "IRAO": [r"ИНТЕР\\s+РАО"],
+    "IRAO": [r"ИНТЕР\s+РАО"],
     "LKOH": [r"ЛУКОЙЛ"],
-    "MAGN": [r"ММК", r"МАГНИТОГОРСКИЙ\\s+МЕТАЛЛУРГИЧЕСКИЙ"],
-    "MDMG": [r"МАТЬ\\s+И\\s+ДИТЯ", r"MD\\s+MEDICAL"],
-    "MOEX": [r"МОСКОВСКАЯ\\s+БИРЖА", r"MOEX\\s+GROUP"],
+    "MAGN": [r"ММК", r"МАГНИТОГОРСКИЙ\s+МЕТАЛЛУРГИЧЕСКИЙ"],
+    "MDMG": [r"МАТЬ\s+И\s+ДИТЯ", r"MD\s+MEDICAL"],
+    "MOEX": [r"МОСКОВСКАЯ\s+БИРЖА", r"MOEX\s+GROUP"],
     "MTSS": [r"МТС"],
-    "NLMK": [r"НЛМК", r"НОВОЛИПЕЦКИЙ\\s+МЕТАЛЛУРГИЧЕСКИЙ"],
+    "NLMK": [r"НЛМК", r"НОВОЛИПЕЦКИЙ\s+МЕТАЛЛУРГИЧЕСКИЙ"],
     "NVTK": [r"НОВАТЭК"],
     "OZON": [r"ОЗОН"],
     "PHOR": [r"ФОСАГРО"],
     "PLZL": [r"ПОЛЮС"],
-    "POSI": [r"POSITIVE\\s+TECHNOLOGIES", r"ПОЗИТИВНЫЕ\\s+ТЕХНОЛОГИИ"],
+    "POSI": [r"POSITIVE\s+TECHNOLOGIES", r"ПОЗИТИВНЫЕ\s+ТЕХНОЛОГИИ"],
     "RAGR": [r"РУСАГРО"],
-    "RENI": [r"РЕНЕССАНС\\s+СТРАХОВАНИЕ"],
+    "RENI": [r"РЕНЕССАНС\s+СТРАХОВАНИЕ"],
     "ROSN": [r"РОСНЕФТЬ"],
     "RTKM": [r"РОСТЕЛЕКОМ"],
     "RUAL": [r"РУСАЛ"],
     "SBER": [r"СБЕРБАНК", r"СБЕР"],
     "SNGS": [r"СУРГУТНЕФТЕГАЗ"],
     "SVCB": [r"СОВКОМБАНК"],
-    "T": [r"Т-БАНК", r"Т\\s+ТЕХНОЛОГИИ", r"T-TECHNOLOGIES"],
+    "T": [r"Т-БАНК", r"Т\s+ТЕХНОЛОГИИ", r"T-TECHNOLOGIES"],
     "TATN": [r"ТАТНЕФТЬ"],
     "TRNFP": [r"ТРАНСНЕФТЬ"],
-    "VKCO": [r"ВК\\s+КОМПАНИЯ", r"VK\\s+COMPANY"],
+    "VKCO": [r"ВК\s+КОМПАНИЯ", r"VK\s+COMPANY"],
     "VTBR": [r"ВТБ"],
-    "X5": [r"X5\\s+GROUP", r"ИКС\\s+ПЯТЬ", r"ПЯТЁРОЧК", r"ПЯТЕРОЧК", r"ПЕРЕКРЁСТОК", r"ПЕРЕКРЕСТОК"],
+    "X5": [r"X5\s+GROUP", r"ИКС\s+ПЯТЬ", r"ПЯТЁРОЧК", r"ПЯТЕРОЧК", r"ПЕРЕКРЁСТОК", r"ПЕРЕКРЕСТОК"],
     "YDEX": [r"ЯНДЕКС"],
 }
 
@@ -93,7 +93,7 @@ def mentioned_tickers(text):
     found = set()
     for ticker in TICKERS:
         if ticker == "T":
-            if re.search(r"(?<![A-Z0-9])(?:\\$T|T@MOEX)(?![A-Z0-9])", upper):
+            if re.search(r"(?<![A-Z0-9])(?:\$T|T@MOEX)(?![A-Z0-9])", upper):
                 found.add(ticker)
         elif re.search(rf"(?<![A-Z0-9]){ticker}(?![A-Z0-9])", upper):
             found.add(ticker)
