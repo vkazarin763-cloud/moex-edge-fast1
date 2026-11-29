@@ -15,8 +15,8 @@ DIRECTIONS = {
 }
 STOP_PCT, TARGET_PCT, MAX_AGE_HOURS, MAX_PER_RUN = 3.0, 5.0, 8, 2
 AI_MIN_CONFIDENCE = 0.75
-TEMP_OUTAGE = re.compile(r"(?i)(сбо[йи]|не\\s+работает|не\\s+работал|недоступ|ошибк[аи]\\s+доступа|outage|downtime|service disruption)")
-MATERIAL_IMPACT = re.compile(r"(?i)(убытк|выручк|прибыл|финансов[а-яё]*\\s+потер|штраф|компенсац|регулятор|приостановк[аи]\\s+деятельност|производств[а-яё]*\\s+останов|крупн[а-яё]*\\s+контракт|material financial impact|revenue impact)")
+TEMP_OUTAGE = re.compile(r"(?i)(сбо[йи]|не\s+работает|не\s+работал|недоступ|ошибк[аи]\s+доступа|outage|downtime|service disruption)")
+MATERIAL_IMPACT = re.compile(r"(?i)(убытк|выручк|прибыл|финансов[а-яё]*\s+потер|штраф|компенсац|регулятор|приостановк[аи]\s+деятельност|производств[а-яё]*\s+останов|крупн[а-яё]*\s+контракт|material financial impact|revenue impact)")
 ROLES = {
  "trend": "Trend analyst: does current price context support the proposed direction?",
  "technical": "Technical analyst: assess the available price context and missing confirmation.",
