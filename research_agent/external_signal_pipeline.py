@@ -190,6 +190,34 @@ def review(signal, q):
     if not gate: decision="REJECT" if panel["risk"].get("risk_block") else "WAIT"
     return {"decision":decision,"confidence":confidence,"coordinator":coordinator,"specialists":panel,"deterministic_gate":gate}
 
+def run_agent_smoke_test():
+    """Exercise all five specialists and the coordinator without creating a trade."""
+    signal = {
+        "id": "TEST_ONLY_NO_TRADE",
+        "symbol": "SBER",
+        "direction": "LONG",
+        "direction_source": "TEST_ONLY",
+        "text": "Synthetic test fixture. This is not a market signal and must never create a position."
+    }
+    quote_context = {
+        "price": None,
+        "updated_at": None,
+        "board": None,
+        "data_origin": "TEST_ONLY_NO_MARKET_DATA"
+    }
+    verdict = review(signal, quote_context)
+    return {
+        "mode": "TEST_ONLY",
+        "status": "success",
+        "specialist_roles_completed": list(verdict["specialists"].keys()),
+        "specialists_completed": len(verdict["specialists"]),
+        "coordinator_completed": bool(verdict.get("coordinator")),
+        "decision": verdict["decision"],
+        "paper_trade_created": False,
+        "live_orders_enabled": False
+    }
+
+
 def send(text):
     token,chat=os.getenv("TELEGRAM_BOT_TOKEN",""),os.getenv("TELEGRAM_CHAT_ID","")
     if token and chat:
@@ -289,6 +317,8 @@ def main():
     rejected_seen=0
     rejection_reasons={}
     rejection_samples=[]
+    stale_samples=[]
+    undated_items=0
     ai_classification_attempts=0
     ai_classification_successes=0
     ai_classification_abstentions=0
@@ -304,9 +334,20 @@ def main():
             rejected_seen+=1
             continue
         published = parse_published(item.get("published_at"))
-        if published and now() - published > timedelta(hours=MAX_AGE_HOURS):
-            rejected_stale+=1
-            continue
+        if published:
+            age_hours = round((now() - published).total_seconds() / 3600, 2)
+            if age_hours > MAX_AGE_HOURS:
+                rejected_stale += 1
+                if len(stale_samples) < 10:
+                    stale_samples.append({
+                        "source": item.get("source", ""),
+                        "published_at": item.get("published_at", ""),
+                        "age_hours": age_hours,
+                        "text": item.get("text", "")[:220]
+                    })
+                continue
+        else:
+            undated_items += 1
         classification = None
         classification_error = False
         if symbol and direction:
@@ -424,7 +465,8 @@ def main():
         "intake": {
             "rss_items": rss_count, "telegram_items": len(tg), "total_items": len(items),
             "unparsed_or_ambiguous": rejected_unparsed, "stale": rejected_stale,
-            "already_seen": rejected_seen, "rejection_reasons": rejection_reasons
+            "already_seen": rejected_seen, "undated_items": undated_items,
+            "rejection_reasons": rejection_reasons, "stale_samples": stale_samples
         },
         "classification": {
             "attempts": ai_classification_attempts, "inferred_long_short": ai_classification_successes,
