@@ -1,86 +1,86 @@
 {
-  "timestamp_utc": "2026-11-29T17:41:53+00:00",
+  "timestamp_utc": "2026-11-29T17:43:23+00:00",
   "intake": {
-    "rss_items": 68,
+    "rss_items": 42,
     "telegram_items": 0,
-    "total_items": 68,
-    "unparsed_or_ambiguous": 22,
-    "stale": 28,
-    "already_seen": 18,
+    "total_items": 42,
+    "unparsed_or_ambiguous": 3,
+    "stale": 29,
+    "already_seen": 10,
     "undated_items": 0,
     "rejection_reasons": {
       "multiple_tickers": 1,
-      "no_direction": 3,
-      "no_ticker": 18
+      "no_direction": 1,
+      "no_ticker": 1
     },
     "stale_samples": [
       {
         "source": "https://news.google.com/rss/search?q=(GMKN%20OR%20HEAD%20OR%20IRAO%20OR%20LKOH%20OR%20MAGN%20OR%20MDMG%20OR%20MOEX%20OR%20MTSS%20OR%20NLMK%20OR%20NVTK%20OR%20OZON)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sun, 29 Nov 2026 08:46:33 GMT",
-        "age_hours": 8.92,
-        "text": "Продлили звание топ-автора на OZON в акции «100% за обзор» - Банки.ру Продлили звание топ-автора на OZON в акции «100% за обзор» Банки.ру"
-      },
-      {
-        "source": "https://news.google.com/rss/search?q=(GMKN%20OR%20HEAD%20OR%20IRAO%20OR%20LKOH%20OR%20MAGN%20OR%20MDMG%20OR%20MOEX%20OR%20MTSS%20OR%20NLMK%20OR%20NVTK%20OR%20OZON)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
         "published_at": "Sun, 29 Nov 2026 03:23:37 GMT",
-        "age_hours": 14.3,
+        "age_hours": 14.33,
         "text": "В горы, Подмосковье или просто в гости с тортом: как россияне планируют провести День матери - Москвич Mag В горы, Подмосковье или просто в гости с тортом: как россияне планируют провести День матери Москвич Mag"
       },
       {
         "source": "https://news.google.com/rss/search?q=(GMKN%20OR%20HEAD%20OR%20IRAO%20OR%20LKOH%20OR%20MAGN%20OR%20MDMG%20OR%20MOEX%20OR%20MTSS%20OR%20NLMK%20OR%20NVTK%20OR%20OZON)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
         "published_at": "Sun, 29 Nov 2026 07:19:31 GMT",
-        "age_hours": 10.37,
+        "age_hours": 10.4,
         "text": "У Wildberries и Ozon появился новый конкурент: известная российская сеть объединила пункты выдачи - Пруфы У Wildberries и Ozon появился новый конкурент: известная российская сеть объединила пункты выдачи Пруфы"
       },
       {
-        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20X5%20OR%20YDEX%20OR%20T)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sun, 29 Nov 2026 03:30:38 GMT",
-        "age_hours": 14.19,
-        "text": "BMW X5 Long 30Li IV (G05/G18) Рестайлинг, 2025 - Авто.ру BMW X5 Long 30Li IV (G05/G18) Рестайлинг, 2025 Авто.ру"
+        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20%22X5%20Group%22%20OR%20YDEX%20OR%20%22%D0%A2-%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8%22)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Fri, 27 Nov 2026 04:38:31 GMT",
+        "age_hours": 61.08,
+        "text": "Ключевые акционеры «Циана» продали 52% акций на фоне оферты «Т-технологий» - Frank Media Ключевые акционеры «Циана» продали 52% акций на фоне оферты «Т-технологий» Frank Media"
       },
       {
-        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20X5%20OR%20YDEX%20OR%20T)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sun, 29 Nov 2026 02:20:01 GMT",
-        "age_hours": 15.36,
-        "text": "Москва стала лидером по продажам российских лекарств от диабета и ожирения - https://mos.news/ Москва стала лидером по продажам российских лекарств от диабета и ожирения https://mos.news/"
+        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20%22X5%20Group%22%20OR%20YDEX%20OR%20%22%D0%A2-%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8%22)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Tue, 24 Nov 2026 14:36:00 GMT",
+        "age_hours": 123.12,
+        "text": "«Циан» получил предложение «Т-Технологий» о покупке до 100% акций - Эксперт «Циан» получил предложение «Т-Технологий» о покупке до 100% акций Эксперт"
       },
       {
-        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20X5%20OR%20YDEX%20OR%20T)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sun, 29 Nov 2026 09:24:42 GMT",
-        "age_hours": 8.29,
-        "text": "BMW X5 3.0i I (E53) Рестайлинг, 2004 - Авто.ру BMW X5 3.0i I (E53) Рестайлинг, 2004 Авто.ру"
+        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20%22X5%20Group%22%20OR%20YDEX%20OR%20%22%D0%A2-%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8%22)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Tue, 24 Nov 2026 15:01:27 GMT",
+        "age_hours": 122.7,
+        "text": "«Т-технологии» направили «Циану» оферту на выкуп до 100% акций - Ведомости «Т-технологии» направили «Циану» оферту на выкуп до 100% акций Ведомости"
       },
       {
-        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20X5%20OR%20YDEX%20OR%20T)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sun, 29 Nov 2026 09:31:42 GMT",
-        "age_hours": 8.17,
-        "text": "BMW X5 30d III (F15), 2016 - Авто.ру BMW X5 30d III (F15), 2016 Авто.ру"
+        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20%22X5%20Group%22%20OR%20YDEX%20OR%20%22%D0%A2-%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8%22)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Tue, 24 Nov 2026 12:21:00 GMT",
+        "age_hours": 125.37,
+        "text": "\"Т-Технологии\" направили в \"Циан\" оферту на выкуп акций компании по цене 993,05 руб. за бумагу - Интерфакс \"Т-Технологии\" направили в \"Циан\" оферту на выкуп акций компании по цене 993,05 руб. за бумагу Интерфакс"
       },
       {
-        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20X5%20OR%20YDEX%20OR%20T)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sun, 29 Nov 2026 09:02:09 GMT",
-        "age_hours": 8.66,
-        "text": "BMW X5 48i II (E70), 2007 - Авто.ру BMW X5 48i II (E70), 2007 Авто.ру"
+        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20%22X5%20Group%22%20OR%20YDEX%20OR%20%22%D0%A2-%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8%22)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Tue, 24 Nov 2026 12:09:00 GMT",
+        "age_hours": 125.57,
+        "text": "\"Циан\" получил предложение \"Т-Технологий\" о приобретении акций компании по цене 993,05 руб. за акцию - Финам \"Циан\" получил предложение \"Т-Технологий\" о приобретении акций компании по цене 993,05 руб. за акцию Финам"
       },
       {
-        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20X5%20OR%20YDEX%20OR%20T)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sun, 29 Nov 2026 08:26:28 GMT",
-        "age_hours": 9.26,
-        "text": "Дилер 40 лет тайно собирал маслкары и теперь продает их все - Авто Mail Дилер 40 лет тайно собирал маслкары и теперь продает их все Авто Mail"
+        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20%22X5%20Group%22%20OR%20YDEX%20OR%20%22%D0%A2-%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8%22)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Tue, 24 Nov 2026 12:46:32 GMT",
+        "age_hours": 124.95,
+        "text": "\"Т-Технологии\" направили в \"Циан\" предложение о приобретении до 100% акций - dp.ru \"Т-Технологии\" направили в \"Циан\" предложение о приобретении до 100% акций dp.ru"
       },
       {
-        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20X5%20OR%20YDEX%20OR%20T)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sun, 29 Nov 2026 08:41:40 GMT",
-        "age_hours": 9.0,
-        "text": "BMW X5 30d II (E70), 2009 - Авто.ру BMW X5 30d II (E70), 2009 Авто.ру"
+        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20%22X5%20Group%22%20OR%20YDEX%20OR%20%22%D0%A2-%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8%22)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Tue, 24 Nov 2026 12:12:25 GMT",
+        "age_hours": 125.52,
+        "text": "«Т-Технологии» предложили выкупить до 100% акций Циана - Московская перспектива «Т-Технологии» предложили выкупить до 100% акций Циана Московская перспектива"
+      },
+      {
+        "source": "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20%22X5%20Group%22%20OR%20YDEX%20OR%20%22%D0%A2-%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8%22)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Tue, 24 Nov 2026 12:41:49 GMT",
+        "age_hours": 125.03,
+        "text": "«Т-Технологии» направили оферту на выкуп «Циана» по 993,05 рубля за акцию - Abireg.ru «Т-Технологии» направили оферту на выкуп «Циана» по 993,05 рубля за акцию Abireg.ru"
       }
     ]
   },
   "classification": {
-    "attempts": 12,
+    "attempts": 3,
     "inferred_long_short": 0,
-    "abstentions": 2,
-    "errors": 10,
+    "abstentions": 1,
+    "errors": 2,
     "max_attempts_per_run": 12
   },
   "groq": {
@@ -88,8 +88,8 @@
     "model": "openai/gpt-oss-20b",
     "api_key_present": true,
     "api_key_prefix_looks_like_groq": true,
-    "attempts": 12,
-    "successes": 2,
+    "attempts": 3,
+    "successes": 1,
     "errors": [
       {
         "purpose": "classification",
@@ -98,52 +98,20 @@
       {
         "purpose": "classification",
         "error": "RuntimeError: Groq HTTP 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
-      },
-      {
-        "purpose": "classification",
-        "error": "RuntimeError: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m826npbveekvva7vf3h7bpqj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7766, Requested 611. Please try again in 2.8275s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}"
-      },
-      {
-        "purpose": "classification",
-        "error": "RuntimeError: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m826npbveekvva7vf3h7bpqj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7759, Requested 689. Please try again in 3.36s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}"
-      },
-      {
-        "purpose": "classification",
-        "error": "RuntimeError: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m826npbveekvva7vf3h7bpqj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7752, Requested 611. Please try again in 2.7225s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}"
-      },
-      {
-        "purpose": "classification",
-        "error": "RuntimeError: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m826npbveekvva7vf3h7bpqj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7745, Requested 617. Please try again in 2.715s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}"
-      },
-      {
-        "purpose": "classification",
-        "error": "RuntimeError: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m826npbveekvva7vf3h7bpqj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7739, Requested 599. Please try again in 2.535s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}"
-      },
-      {
-        "purpose": "classification",
-        "error": "RuntimeError: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m826npbveekvva7vf3h7bpqj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7732, Requested 635. Please try again in 2.7525s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}"
-      },
-      {
-        "purpose": "classification",
-        "error": "RuntimeError: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m826npbveekvva7vf3h7bpqj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7725, Requested 676. Please try again in 3.0075s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}"
-      },
-      {
-        "purpose": "classification",
-        "error": "RuntimeError: Groq HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m826npbveekvva7vf3h7bpqj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7719, Requested 613. Please try again in 2.49s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}"
       }
     ],
     "by_purpose": {
       "classification": {
-        "attempts": 12,
-        "successes": 2,
-        "errors": 10
+        "attempts": 3,
+        "successes": 1,
+        "errors": 2
       }
     }
   },
   "processing": {
-    "candidates": 2,
+    "candidates": 0,
     "specialist_reviews_completed": 0,
-    "rejected_pending": 0,
+    "rejected_pending": 2,
     "stale_pending": 0,
     "undated_pending": 0,
     "open_paper_positions": 0,
