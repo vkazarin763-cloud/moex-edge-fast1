@@ -299,6 +299,8 @@ def main():
                     if classification:
                         print("AI classified publication:", classification["symbol"], classification["direction"],
                               "confidence", classification["confidence"])
+                    else:
+                        print("AI abstained: no sufficiently clear ticker/direction or confidence below 0.65.")
                 except Exception as exc:
                     classification_error = True
                     print("AI classification deferred:", type(exc).__name__, str(exc)[:300])
