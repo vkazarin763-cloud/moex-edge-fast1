@@ -60,6 +60,29 @@ class CorporateActionFetchTests(unittest.TestCase):
         self.assertEqual(len(result["events"]), 1)
         self.assertEqual(result["events"][0]["date"]["year"], 2024)
 
+    def test_exact_duplicate_events_are_flagged_and_raw_rows_preserved(self):
+        duplicate = {"exec_date": {"year": 2024, "month": 2, "day": 19},
+                     "old_ratio": {"value": "1.0"},
+                     "new_ratio": {"value": "100.0"},
+                     "convertation_type": "CONVTYPE_UNKNOWN"}
+        distinct = {"exec_date": {"year": 2025, "month": 3, "day": 25},
+                    "old_ratio": {"value": "1.0"},
+                    "new_ratio": {"value": "10.0"},
+                    "convertation_type": "CONVTYPE_UNKNOWN"}
+        def requester(url, token):
+            return {"splits": [duplicate, dict(duplicate), distinct],
+                    "pagination": {"has_next": False}}
+        result = fetch_event_pages(
+            "TRNFP@MISX", "/v1/splits/past", "splits", "token",
+            date(2021, 1, 1), date(2026, 1, 1), requester=requester,
+        )
+        self.assertEqual(result["status"], "OK")
+        self.assertEqual(result["raw_event_count"], 3)
+        self.assertEqual(len(result["raw_events"]), 3)
+        self.assertEqual(len(result["events"]), 2)
+        self.assertEqual(result["duplicate_events_removed"], 1)
+        self.assertEqual(result["undated_event_count"], 0)
+
     def test_fund_does_not_request_split_endpoint(self):
         calls = []
         def requester(url, token):
