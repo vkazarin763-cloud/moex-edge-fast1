@@ -284,6 +284,7 @@ def main():
             rejected_stale+=1
             continue
         classification = None
+        classification_error = False
         if symbol and direction:
             classification = {"symbol":symbol,"direction":direction,"direction_source":"EXPLICIT"}
         else:
@@ -299,9 +300,11 @@ def main():
                         print("AI classified publication:", classification["symbol"], classification["direction"],
                               "confidence", classification["confidence"])
                 except Exception as exc:
+                    classification_error = True
                     print("AI classification deferred:", type(exc).__name__, str(exc)[:300])
         if not classification:
-            seen.add(ident)
+            if not classification_error:
+                seen.add(ident)
             continue
         item.update({"id":ident,"symbol":classification["symbol"],"direction":classification["direction"],
                      "direction_source":classification["direction_source"],
