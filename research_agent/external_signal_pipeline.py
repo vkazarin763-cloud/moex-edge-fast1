@@ -236,6 +236,7 @@ def main():
     trades=read(DATA/"paper_trades.json",[])
     manage_positions(trades)
     reviews=0
+    retry_signals=[]
     for signal in candidates[:MAX_PER_RUN]:
         result={"decision":"WAIT","reason":"not reviewed"}
         try:
@@ -258,13 +259,18 @@ def main():
                           "stop_pct":STOP_PCT,"target_pct":TARGET_PCT,"status":"OPEN","data_origin":"MOEX ISS LAST"})
                         send(f"MOEX EDGE PAPER {signal['symbol']} {d} CONFIRM | entry {entry} | SL {stop:.4f} | TP {target:.4f}")
                 else: send(f"MOEX EDGE {signal['symbol']} {signal['direction']} {verdict['decision']}")
-            else: result={"decision":"WAIT","reason":"MOEX ISS quote unavailable"}
+            else:
+                result={"decision":"WAIT","reason":"MOEX ISS quote unavailable"}
+                retry_signals.append(signal)
         except Exception as e:
-            result={"decision":"WAIT","reason":type(e).__name__}; print("AI review deferred:",type(e).__name__)
+            result={"decision":"WAIT","reason":type(e).__name__}
+            retry_signals.append(signal)
+            print("AI review deferred:",type(e).__name__)
         append(DATA/"inbox.jsonl",{"signal":signal,"result":result,"processed_at_utc":stamp()})
-        seen.add(signal["id"])
+        if signal not in retry_signals:
+            seen.add(signal["id"])
     state["seen"]=list(seen)[-10000:]; state["telegram_offset"]=next_offset
-    state["pending_signals"]=candidates[MAX_PER_RUN:]
+    state["pending_signals"]=retry_signals+candidates[MAX_PER_RUN:]
     (DATA/"state.json").write_text(json.dumps(state,ensure_ascii=False,indent=2),encoding="utf-8")
     (DATA/"paper_trades.json").write_text(json.dumps(trades,ensure_ascii=False,indent=2),encoding="utf-8")
     print(f"Collected {len(candidates)} candidates; AI reviews {reviews}; open paper positions {sum(t['status']=='OPEN' for t in trades)}.")
