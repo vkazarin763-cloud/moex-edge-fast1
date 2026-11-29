@@ -91,7 +91,14 @@ def ai_signal_is_valid(signal):
         return False
     return True
 
+def rss_query_url(url, reference_time=None):
+    """Replace the feed's rolling-window marker with a real Google date operator."""
+    cutoff = (reference_time or (now() - timedelta(days=1))).strftime("%Y-%m-%d")
+    return url.replace("%20when%3A1d", "%20after%3A" + cutoff)
+
+
 def rss(url):
+    url = rss_query_url(url)
     r = requests.get(url, timeout=20, headers={"User-Agent":"MOEX-EDGE/1.0"})
     r.raise_for_status()
     root = ET.fromstring(r.content)
