@@ -233,7 +233,7 @@ jobs:
 
   public-signal-review:
     needs: groq-validation
-    if: github.event_name == 'workflow_dispatch' && always() && !inputs.gigachat_smoke && !inputs.gigachat_agent_smoke && !inputs.gigachat_multi_role_smoke && (needs.groq-validation.result == 'success' || needs.groq-validation.result == 'skipped')
+    if: github.event_name == 'workflow_dispatch' && always() && !inputs.gigachat_smoke && !inputs.gigachat_agent_smoke && !inputs.gigachat_multi_role_smoke && !inputs.yandex_smoke && (needs.groq-validation.result == 'success' || needs.groq-validation.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
