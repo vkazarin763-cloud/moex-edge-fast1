@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from research_agent.external_signal_pipeline import (ai_classify, configured_groq_model, parse_signal,
-                                                       parse_signal_details, run_agent_smoke_test)
+                                                       parse_signal_details, run_agent_smoke_test, ai_signal_is_valid)
 
 
 class ExternalSignalParserTests(unittest.TestCase):
@@ -64,6 +64,22 @@ class ExternalSignalParserTests(unittest.TestCase):
         mocked.return_value = {"symbol": "GAZP", "direction": "LONG", "confidence": 0.9,
                                "rationale": "Test"}
         self.assertIsNone(ai_classify("GAZP and VTBR are both discussed in this publication"))
+
+    @patch("research_agent.external_signal_pipeline.call_ai")
+    def test_ai_does_not_infer_short_from_temporary_service_outage(self, mocked):
+        mocked.return_value = {"symbol": "OZON", "direction": "SHORT", "confidence": 0.95,
+                               "rationale": "Temporary outage"}
+        self.assertIsNone(ai_classify("Что происходит с Ozon: почему не работает, причины сбоев"))
+
+    def test_pending_ai_signal_must_meet_quality_checks(self):
+        self.assertFalse(ai_signal_is_valid({
+            "symbol": "GAZP", "direction": "LONG", "classification_confidence": 0.7,
+            "text": "GAZP market outlook"
+        }))
+        self.assertFalse(ai_signal_is_valid({
+            "symbol": "OZON", "direction": "SHORT", "classification_confidence": 0.95,
+            "text": "Что происходит с Ozon: почему не работает, причины сбоев"
+        }))
 
     @patch("research_agent.external_signal_pipeline.call_ai")
     def test_ai_neutral_or_low_confidence_is_not_a_signal(self, mocked):
