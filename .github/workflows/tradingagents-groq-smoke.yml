@@ -83,7 +83,11 @@ jobs:
       - name: Review next public MOEX signal batch with six-role team
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           TRADINGAGENTS_SMOKE_MODEL: openai/gpt-oss-20b
+          OPENROUTER_MODEL: openrouter/free
+          NVIDIA_MODEL: meta/llama-3.3-70b-instruct
           PUBLIC_REVIEW_BATCH_SIZE: "2"
         run: python scripts/tradingagents_public_signal_review.py
       - name: Save public signal review checkpoint
