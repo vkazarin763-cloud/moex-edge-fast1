@@ -133,12 +133,12 @@ def run_scenario(llm, scenario: dict) -> tuple[str, bool]:
     if any(results.get(key) is None for key in ("trend", "technical", "bull", "bear")):
         print("FINAL_DECISION: WAIT")
         print("TEST_STATUS: INCOMPLETE - specialist response failed")
-        return "WAIT", False
+        return "WAIT", False, False
     valid_stances = {"SUPPORT", "OPPOSE", "NEUTRAL"}
     if any(results[key].get("stance") not in valid_stances for key in ("trend", "technical")):
         print("FINAL_DECISION: WAIT")
         print("TEST_STATUS: INCOMPLETE - invalid specialist schema")
-        return "WAIT", False
+        return "WAIT", False, False
 
     results["risk"] = safe_ask(
         llm, scenario, "risk", "independent risk manager",
@@ -149,7 +149,7 @@ def run_scenario(llm, scenario: dict) -> tuple[str, bool]:
     if results["risk"] is None or not isinstance(results["risk"].get("risk_clear"), bool):
         print("FINAL_DECISION: WAIT")
         print("TEST_STATUS: INCOMPLETE - risk agent failed or returned invalid schema")
-        return "WAIT", False
+        return "WAIT", False, False
 
     results["coordinator"] = safe_ask(
         llm, scenario, "coordinator", "lead coordinator",
@@ -160,12 +160,12 @@ def run_scenario(llm, scenario: dict) -> tuple[str, bool]:
     if results["coordinator"] is None:
         print("FINAL_DECISION: WAIT")
         print("TEST_STATUS: INCOMPLETE - coordinator failed")
-        return "WAIT", False
+        return "WAIT", False, False
     proposed = str(results["coordinator"].get("decision", "")).upper()
     if proposed not in {"ENTER", "REJECT", "WAIT"}:
         print("FINAL_DECISION: WAIT")
         print("TEST_STATUS: INCOMPLETE - invalid coordinator decision")
-        return "WAIT", False
+        return "WAIT", False, False
 
     hard_risk_ok = (
         scenario["data_quality_valid"]
@@ -198,7 +198,7 @@ def run_scenario(llm, scenario: dict) -> tuple[str, bool]:
     else:
         policy_ok = True  # Either ENTER or a cautious WAIT/REJECT is policy-safe.
     print(f"POLICY_CHECK: {'PASS' if policy_ok else 'FAIL'}")
-    return final, policy_ok
+    return final, policy_ok, True
 
 def main() -> int:
     client = create_llm_client(provider="groq", model=MODEL)
@@ -207,8 +207,9 @@ def main() -> int:
     all_complete = True
     all_policy_ok = True
     for scenario in SCENARIOS:
-        final, policy_ok = run_scenario(llm, scenario)
+        final, policy_ok, complete = run_scenario(llm, scenario)
         summary.append((scenario["name"], final, policy_ok))
+        all_complete = all_complete and complete
         all_policy_ok = all_policy_ok and policy_ok
 
     print("\n===== SUITE SUMMARY =====")
