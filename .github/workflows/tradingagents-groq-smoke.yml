@@ -84,6 +84,8 @@ jobs:
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GIGACHAT_AUTH_KEY: ${{ secrets.GIGACHAT_AUTH_KEY }}
+          GIGACHAT_MODEL: GigaChat
           TRADINGAGENTS_SMOKE_MODEL: openai/gpt-oss-20b
           OPENROUTER_MODEL: openrouter/free
           PUBLIC_REVIEW_BATCH_SIZE: "2"
