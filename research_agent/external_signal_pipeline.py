@@ -93,7 +93,8 @@ def ai_signal_is_valid(signal):
 
 def rss_query_url(url, reference_time=None):
     """Replace the feed's rolling-window marker with a real Google date operator."""
-    cutoff = (reference_time or (now() - timedelta(days=1))).strftime("%Y-%m-%d")
+    base_time = reference_time or now()
+    cutoff = (base_time - timedelta(days=1)).strftime("%Y-%m-%d")
     return url.replace("%20when%3A1d", "%20after%3A" + cutoff)
 
 
