@@ -151,8 +151,13 @@ Other role findings: {json.dumps(context or {}, ensure_ascii=False)}
                 message = str(exc).lower()
                 is_rate_limit = "429" in message or "rate limit" in message or "ratelimit" in message
                 is_daily_limit = is_rate_limit and ("per day" in message or "daily" in message or "tokens per day" in message)
-                status = getattr(getattr(exc, "response", None), "status_code", None)
+                status = getattr(getattr(exc, "response", None), "status_code", None) or getattr(exc, "code", None)
                 body = getattr(exc, "body", None)
+                if body is None and hasattr(exc, "read"):
+                    try:
+                        body = exc.read().decode("utf-8", errors="replace")
+                    except Exception:
+                        body = None
                 detail = str(body if body is not None else exc).replace(os.getenv("GIGACHAT_AUTH_KEY", "__NO_SECRET__"), "[REDACTED]")
                 detail = detail.replace("\\n", " ")[:700]
                 errors.append(f"{provider}: {type(exc).__name__}: {detail[:240]}")
