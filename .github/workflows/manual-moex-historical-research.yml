@@ -58,15 +58,15 @@ jobs:
           if start > end:
               raise SystemExit("date_from must not be after date_till")
           with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
-              output.write(f"date_from={start.isoformat()}\\n")
-              output.write(f"date_till={end.isoformat()}\\n")
+              output.write(f"date_from={start.isoformat()}\n")
+              output.write(f"date_till={end.isoformat()}\n")
           print(f"Research range: {start} through {end} (Europe/Moscow)")
 
           tickers = [item.strip().upper() for item in os.environ["INPUT_TICKERS"].split(",") if item.strip()]
           if not tickers or len(tickers) > 44 or len(tickers) != len(set(tickers)):
               raise SystemExit("Tickers must be a non-empty unique list of at most 44 symbols.")
           with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
-              output.write("tickers=" + ",".join(tickers) + "\\n")
+              output.write("tickers=" + ",".join(tickers) + "\n")
           print("Pilot universe: " + ",".join(tickers))
 
       - name: Run one deterministic MOEX ISS historical research pass
