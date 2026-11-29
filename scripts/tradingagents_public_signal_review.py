@@ -9,6 +9,7 @@ import sys
 import time
 import ssl
 import uuid
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -21,6 +22,36 @@ PROVIDER_SPECS = [
     ("gigachat", os.getenv("GIGACHAT_MODEL", "GigaChat"), "GIGACHAT_AUTH_KEY"),
 ]
 DATA = Path("data/research/public_moex_signal_samples_2026-11-29.json")
+SPECIALIST_TIMEOUT_SECONDS = 210
+MAX_PARALLEL_SPECIALISTS = 4
+SKILL_PATH = Path("research_agent/skills/MOEX_SESSION_REVIEW.md")
+
+
+def load_review_skill():
+    """Load the versioned, editable research skill; fail closed if absent."""
+    if not SKILL_PATH.is_file():
+        raise RuntimeError(f"Required research skill is missing: {SKILL_PATH}")
+    content = SKILL_PATH.read_text(encoding="utf-8").strip()
+    if len(content) < 500:
+        raise RuntimeError("Research skill is unexpectedly short; refusing an unconfigured run.")
+    return content
+
+
+def build_review_plan(signal):
+    """Create a deterministic, zero-LLM-call plan before specialist work."""
+    return {
+        "mode": "read_only_historical_signal_review",
+        "instrument": signal.get("instrument"),
+        "direction": signal.get("direction"),
+        "stages": ["validate_source_fields", "parallel_trend_technical_bull_bear", "independent_risk_gate", "coordinator_synthesis", "deterministic_safety_gate"],
+        "parallel_specialists": ["trend", "technical", "bull", "bear"],
+        "required_evidence": ["source", "entry_price", "target_price", "stop_price", "h1_confirmation", "volume", "spread", "event_risk"],
+        "historical_outcome_withheld": True,
+        "max_parallel_specialists": MAX_PARALLEL_SPECIALISTS,
+        "specialist_timeout_seconds": SPECIALIST_TIMEOUT_SECONDS,
+        "broker_access": False,
+        "live_orders": False,
+    }
 
 
 def calculate_reward_risk(signal):
@@ -118,6 +149,7 @@ class GigaChatInvoker:
             temperature=0,
             timeout=60,
             max_retries=0,
+            max_tokens=700,
             http_client=self._http_client,
         )
         return self._client
@@ -144,10 +176,11 @@ def build_llm_chain():
     return clients
 
 
-def ask(llm_chain, role, signal, instruction, schema, context=None):
+def ask(llm_chain, role, signal, instruction, schema, context=None, skill=None):
     prompt = f"""You are {role} in a cautious six-role review team.
 Review ONLY this public historical signal. Never fetch or invent prices, indicators,
-events, entry prices, or missing values. Explicitly treat null/unknown as unknown.
+events, entry prices, or missing values. Follow the versioned MOEX review skill exactly:
+{skill or 'No external skill loaded; use conservative evidence-only rules.'} Explicitly treat null/unknown as unknown.
 CRITICAL: Do NOT calculate, estimate, or guess reward/risk, percentages, or prices.
 If entry_price is null, say reward/risk cannot be calculated. Never assume an entry.
 Return exactly one JSON object matching: {schema}
@@ -235,12 +268,15 @@ def main():
 
     print(f"PUBLIC_REVIEW_BATCH: {len(batch)} signals; pending_before_batch={len(pending)}; batch_size={batch_size}")
     llm_chain = build_llm_chain()
+    review_skill = load_review_skill()
     completed_this_run = failed = 0
     for original in batch:
         outcome = original.get("historical_result")
         signal = {k: v for k, v in original.items() if k != "historical_result"}
         print(f"\\n===== PUBLIC SIGNAL: {signal['id']} | {signal['instrument']} {signal['direction']} =====")
         findings = {}
+        plan = build_review_plan(signal)
+        print("RESEARCH_PLAN: " + json.dumps(plan, ensure_ascii=False))
         roles = [
             ("trend", "trend analyst", "Assess only stated trend evidence. Use SUPPORT/OPPOSE/NEUTRAL/UNKNOWN.", '{"stance":"SUPPORT|OPPOSE|NEUTRAL|UNKNOWN","reason":"..."}'),
             ("technical", "technical analyst", "Assess setup quality using only stated values. Use SUPPORT/OPPOSE/NEUTRAL/UNKNOWN.", '{"stance":"SUPPORT|OPPOSE|NEUTRAL|UNKNOWN","reason":"..."}'),
@@ -248,9 +284,18 @@ def main():
             ("bear", "bear researcher", "Challenge the idea and identify failure modes and missing evidence; no invented numeric claims.", '{"case":"...","risks":["..."],"rr_calculation":null}'),
         ]
         try:
-            for key, role, task, schema in roles:
-                findings[key] = ask(llm_chain, role, signal, task, schema)
-                print(f"AGENT_{key.upper()}: {json.dumps(findings[key], ensure_ascii=False)}")
+            # Four independent specialists run concurrently; risk and coordinator remain sequential.
+            with ThreadPoolExecutor(max_workers=MAX_PARALLEL_SPECIALISTS) as executor:
+                futures = {
+                    executor.submit(ask, llm_chain, role, signal, task, schema, None, review_skill): key
+                    for key, role, task, schema in roles
+                }
+                for future in as_completed(futures, timeout=SPECIALIST_TIMEOUT_SECONDS):
+                    key = futures[future]
+                    findings[key] = future.result(timeout=1)
+                    print(f"AGENT_{key.upper()}: {json.dumps(findings[key], ensure_ascii=False)}")
+            if len(findings) != len(roles):
+                raise RuntimeError("Parallel specialist phase did not return all four findings.")
             findings["risk"] = ask(
                 llm_chain, "independent risk manager", signal,
                 "Return risk_clear=true only if entry, stop, target, current price, H1/H4 confirmation, spread, volume and event risk are all adequately known. Veto R/R below 2.0 when it is explicitly stated or deterministically calculable. If entry is missing, R/R is unknown.",
@@ -292,6 +337,10 @@ def main():
                 "decision": final,
                 "gate": gate,
                 "reviewed_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                "research_plan": plan,
+                "agent_roles": ["trend", "technical", "bull", "bear", "risk", "coordinator"],
+                "specialists_parallel": True,
+                "research_skill": str(SKILL_PATH),
             }
             state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
             completed_this_run += 1
