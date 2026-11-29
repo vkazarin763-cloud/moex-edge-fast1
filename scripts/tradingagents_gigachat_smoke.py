@@ -1,0 +1,83 @@
+"""Single-provider GigaChat smoke test. Never falls back to Groq/OpenRouter."""
+import json
+import os
+import ssl
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import uuid
+
+
+def safe_body(raw):
+    try:
+        data = json.loads(raw)
+        if isinstance(data, dict):
+            err = data.get("error", data)
+            if isinstance(err, dict):
+                return json.dumps({k: err.get(k) for k in ("code", "message", "description") if err.get(k) is not None}, ensure_ascii=False)
+        return json.dumps(data, ensure_ascii=False)[:700]
+    except Exception:
+        return raw[:700].replace("\n", " ")
+
+
+def main():
+    auth_key = os.environ.get("GIGACHAT_AUTH_KEY", "")
+    if not auth_key:
+        raise SystemExit("GIGACHAT_SMOKE_FAIL: GIGACHAT_AUTH_KEY is missing")
+    model = os.getenv("GIGACHAT_MODEL", "GigaChat")
+    payload = urllib.parse.urlencode({"scope": "GIGACHAT_API_PERS"}).encode()
+    request = urllib.request.Request(
+        "https://ngw.devices.sberbank.ru:9443/api/v2/oauth",
+        data=payload,
+        headers={
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Accept": "application/json",
+            "RqUID": str(uuid.uuid4()),
+            "Authorization": "Basic " + auth_key,
+        },
+        method="POST",
+    )
+    context = ssl.create_default_context()
+    ca_bundle = os.getenv("GIGACHAT_CA_BUNDLE")
+    if ca_bundle:
+        context = ssl.create_default_context(cafile=ca_bundle)
+    try:
+        with urllib.request.urlopen(request, context=context, timeout=25) as response:
+            token_data = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        body = safe_body(exc.read().decode("utf-8", errors="replace"))
+        print(f"GIGACHAT_OAUTH_FAIL: HTTP {exc.code}; response={body}")
+        raise SystemExit(1)
+    except Exception as exc:
+        print(f"GIGACHAT_OAUTH_FAIL: {type(exc).__name__}: {str(exc)[:500]}")
+        raise SystemExit(1)
+
+    token = token_data.get("access_token")
+    if not token:
+        print("GIGACHAT_OAUTH_FAIL: response did not contain access_token")
+        raise SystemExit(1)
+    print("GIGACHAT_OAUTH_OK: access token received; token value hidden")
+
+    from langchain_openai import ChatOpenAI
+    client = ChatOpenAI(
+        model=model,
+        api_key=token,
+        base_url="https://api.giga.chat/v1",
+        temperature=0,
+        timeout=30,
+        max_retries=0,
+    )
+    try:
+        response = client.invoke("Reply with exactly this text: GIGACHAT_OK")
+        answer = getattr(response, "content", response)
+        print(f"GIGACHAT_CHAT_OK: model={model}; response={str(answer)[:300]}")
+    except Exception as exc:
+        status = getattr(getattr(exc, "response", None), "status_code", None)
+        body = getattr(exc, "body", None)
+        print(f"GIGACHAT_CHAT_FAIL: HTTP {status or 'unknown'}; {type(exc).__name__}: {safe_body(json.dumps(body, ensure_ascii=False) if isinstance(body, dict) else str(body if body is not None else exc))}")
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
