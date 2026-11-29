@@ -8,7 +8,7 @@ class ExternalSignalParserTests(unittest.TestCase):
         self.assertEqual(parse_signal_details("Trading idea: LONG SBER"), ("SBER", "LONG", "accepted"))
 
     def test_retrospective_trade_report_is_rejected(self):
-        self.assertEqual(parse_signal_details("Why the SHORT ALRS trade closed at a loss"), (None, None, "retrospective"))
+        self.assertEqual(parse_signal_details("Почему SHORT ALRS закрылся с убытком"), (None, None, "retrospective"))
 
     def test_multiple_tickers_are_rejected(self):
         self.assertEqual(parse_signal_details("SBER LONG versus GAZP"), (None, None, "multiple_tickers"))
