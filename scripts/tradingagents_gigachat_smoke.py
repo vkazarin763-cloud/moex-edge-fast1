@@ -23,6 +23,48 @@ def safe_body(raw):
         return raw[:700].replace("\n", " ")
 
 
+def fetch_available_models(token, context):
+    request = urllib.request.Request(
+        "https://api.giga.chat/v1/models",
+        headers={"Authorization": "Bearer " + token, "Accept": "application/json"},
+        method="GET",
+    )
+    try:
+        with urllib.request.urlopen(request, context=context, timeout=25) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        body = safe_body(exc.read().decode("utf-8", errors="replace"))
+        print(f"GIGACHAT_MODELS_FAIL: HTTP {exc.code}; response={body}")
+        raise SystemExit(1)
+    except Exception as exc:
+        print(f"GIGACHAT_MODELS_FAIL: {type(exc).__name__}: {str(exc)[:500]}")
+        raise SystemExit(1)
+
+    entries = payload.get("data", []) if isinstance(payload, dict) else []
+    model_ids = [
+        item.get("id") for item in entries
+        if isinstance(item, dict) and isinstance(item.get("id"), str) and item.get("id")
+    ]
+    if not model_ids:
+        print("GIGACHAT_MODELS_FAIL: API returned no model IDs")
+        raise SystemExit(1)
+    return model_ids
+
+
+def choose_model(model_ids, configured_model):
+    if configured_model in model_ids:
+        return configured_model
+    preference = [
+        "GigaChat-2", "GigaChat", "GigaChat-2-Pro",
+        "GigaChat-Pro", "GigaChat-2-Max", "GigaChat-Max",
+        "GigaChat-3-Ultra",
+    ]
+    for candidate in preference:
+        if candidate in model_ids:
+            return candidate
+    return model_ids[0]
+
+
 def main():
     auth_key = os.environ.get("GIGACHAT_AUTH_KEY", "")
     if not auth_key:
@@ -63,10 +105,18 @@ def main():
         raise SystemExit(1)
     print("GIGACHAT_OAUTH_OK: access token received; token value hidden")
 
+    available_models = fetch_available_models(token, context)
+    print("GIGACHAT_MODELS_OK: " + ", ".join(available_models[:20]))
+    selected_model = choose_model(available_models, model)
+    if selected_model != model:
+        print(f"GIGACHAT_MODEL_AUTO_SELECTED: configured={model}; selected={selected_model}")
+    else:
+        print(f"GIGACHAT_MODEL_SELECTED: {selected_model}")
+
     from langchain_openai import ChatOpenAI
     with httpx.Client(verify=ca_bundle, timeout=30) as http_client:
         client = ChatOpenAI(
-            model=model,
+            model=selected_model,
             api_key=token,
             base_url="https://api.giga.chat/v1",
             temperature=0,
@@ -77,12 +127,12 @@ def main():
         try:
             response = client.invoke("Reply with exactly this text: GIGACHAT_OK")
             answer = getattr(response, "content", response)
-            print(f"GIGACHAT_CHAT_OK: model={model}; response={str(answer)[:300]}")
+            print(f"GIGACHAT_CHAT_OK: model={selected_model}; response={str(answer)[:300]}")
         except Exception as exc:
             status = getattr(getattr(exc, "response", None), "status_code", None)
             body = getattr(exc, "body", None)
             detail = safe_body(json.dumps(body, ensure_ascii=False) if isinstance(body, dict) else str(body if body is not None else exc))
-            print(f"GIGACHAT_CHAT_FAIL: HTTP {status or 'unknown'}; {type(exc).__name__}: {detail}")
+            print(f"GIGACHAT_CHAT_FAIL: model={selected_model}; HTTP {status or 'unknown'}; {type(exc).__name__}: {detail}")
             raise SystemExit(1)
 
 
