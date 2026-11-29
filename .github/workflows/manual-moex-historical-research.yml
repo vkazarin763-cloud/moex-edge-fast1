@@ -1,0 +1,121 @@
+name: MOEX EDGE One-Pass Historical Research (Read Only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      date_from:
+        description: "Start date YYYY-MM-DD (blank = rolling 3 years)"
+        required: false
+        type: string
+      date_till:
+        description: "End date YYYY-MM-DD (blank = latest completed Moscow session)"
+        required: false
+        type: string
+      tickers:
+        description: "Initial data pilot; expand to the full 44-symbol universe after this report"
+        required: true
+        type: string
+        default: "SBER,GAZP,LKOH,NVTK,MOEX"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: moex-edge-one-pass-historical-research
+  cancel-in-progress: false
+
+jobs:
+  historical-research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out selected experimental branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Resolve dates in Moscow timezone
+        id: dates
+        env:
+          INPUT_FROM: ${{ inputs.date_from }}
+          INPUT_TILL: ${{ inputs.date_till }}
+        run: |
+          python - <<'PY'
+          import os
+          from datetime import date, datetime, timedelta
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          today = datetime.now(ZoneInfo("Europe/Moscow")).date()
+          start = date.fromisoformat(os.environ["INPUT_FROM"]) if os.environ["INPUT_FROM"].strip() else today - timedelta(days=3 * 365)
+          end = date.fromisoformat(os.environ["INPUT_TILL"]) if os.environ["INPUT_TILL"].strip() else today - timedelta(days=1)
+          if start > end:
+              raise SystemExit("date_from must not be after date_till")
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
+              output.write(f"date_from={start.isoformat()}\\n")
+              output.write(f"date_till={end.isoformat()}\\n")
+          print(f"Research range: {start} through {end} (Europe/Moscow)")
+
+          tickers = [item.strip().upper() for item in os.environ["INPUT_TICKERS"].split(",") if item.strip()]
+          if not tickers or len(tickers) > 44 or len(tickers) != len(set(tickers)):
+              raise SystemExit("Tickers must be a non-empty unique list of at most 44 symbols.")
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
+              output.write("tickers=" + ",".join(tickers) + "\\n")
+          print("Pilot universe: " + ",".join(tickers))
+        env:
+          INPUT_TICKERS: ${{ inputs.tickers }}
+
+      - name: Run one deterministic MOEX ISS historical research pass
+        env:
+          DATE_FROM: ${{ steps.dates.outputs.date_from }}
+          DATE_TILL: ${{ steps.dates.outputs.date_till }}
+          TICKERS: ${{ steps.dates.outputs.tickers }}
+        run: |
+          set +e
+          python -m research_agent.cli --from "$DATE_FROM" --till "$DATE_TILL" --tickers "$TICKERS" --output research_report.json
+          research_exit=$?
+          set -e
+          if [ "$research_exit" -eq 3 ] && [ -s research_report.json ] && [ -s strategy_registry.json ]; then
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("research_report.json").read_text(encoding="utf-8"))
+          audit = report.get("independent_validation", {})
+          if audit.get("status") != "INDEPENDENT_VALIDATION_INCOMPLETE" or audit.get("errors"):
+              raise SystemExit("Incomplete report has structural errors; refusing to publish.")
+          print("Report saved: structural audit incomplete with warnings only.")
+          PY
+            echo "::warning::Research completed with an INCOMPLETE audit; interpret all warnings in the report."
+          elif [ "$research_exit" -ne 0 ]; then
+            exit "$research_exit"
+          fi
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("research_report.json").read_text(encoding="utf-8"))
+          results = report.get("results")
+          if not isinstance(results, dict) or not results:
+              raise SystemExit("No instrument results were produced.")
+          analyzed = sum(isinstance(row, dict) and row.get("status") == "ANALYZED" for row in results.values())
+          print(f"FINAL: {analyzed}/{len(results)} instruments analyzed.")
+          print(f"Independent validation: {report.get('independent_validation', {}).get('status', 'MISSING')}")
+          for ticker, row in results.items():
+              quality = row.get("data_quality", {}) if isinstance(row, dict) else {}
+              print(f"{ticker}: status={row.get('status') if isinstance(row, dict) else 'MALFORMED'}; bars={row.get('research_input_bars', 0) if isinstance(row, dict) else 0}; quality={quality.get('status', 'UNKNOWN')}")
+          PY
+
+      - name: Upload the single final research report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: moex-edge-historical-research-${{ github.run_id }}
+          path: |
+            research_report.json
+            strategy_registry.json
+          if-no-files-found: warn
+          retention-days: 30
