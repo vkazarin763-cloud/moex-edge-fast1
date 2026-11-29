@@ -1,0 +1,7 @@
+{
+  "rss_feeds": [
+    "https://news.google.com/rss/search?q=(MOEX+OR+Мосбиржа)+(%22лонг%22+OR+%22шорт%22+OR+%22покупка%22+OR+%22продажа%22)&hl=ru&gl=RU&ceid=RU:ru"
+  ],
+  "telegram_note": "Forward messages to the existing bot, or add it to source channels as an administrator to receive channel posts.",
+  "policy": "Only explicit LONG/SHORT mentions for the configured MOEX share universe are accepted."
+}
