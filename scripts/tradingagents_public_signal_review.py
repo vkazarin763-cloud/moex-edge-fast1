@@ -151,17 +151,26 @@ Other role findings: {json.dumps(context or {}, ensure_ascii=False)}
                 message = str(exc).lower()
                 is_rate_limit = "429" in message or "rate limit" in message or "ratelimit" in message
                 is_daily_limit = is_rate_limit and ("per day" in message or "daily" in message or "tokens per day" in message)
-                errors.append(f"{provider}: {type(exc).__name__}: {str(exc)[:120]}")
+                status = getattr(getattr(exc, "response", None), "status_code", None)
+                body = getattr(exc, "body", None)
+                detail = str(body if body is not None else exc).replace(os.getenv("GIGACHAT_AUTH_KEY", "__NO_SECRET__"), "[REDACTED]")
+                detail = detail.replace("\\n", " ")[:700]
+                errors.append(f"{provider}: {type(exc).__name__}: {detail[:240]}")
+                print(f"MODEL_PROVIDER_ERROR: provider={provider}; role={role}; attempt={attempt + 1}/3; http_status={status or 'unknown'}; type={type(exc).__name__}; detail={detail}")
+                is_auth_error = status in (401, 403) or "unauthorized" in message or "forbidden" in message
                 if is_daily_limit:
                     print(f"MODEL_PROVIDER_DAILY_LIMIT: {provider}; switching to next provider")
                     break
+                if is_auth_error:
+                    print(f"MODEL_PROVIDER_AUTH_ERROR: {provider}; not retrying invalid credentials")
+                    break
                 if attempt == 2:
-                    print(f"MODEL_PROVIDER_FAILED: {provider}; switching to next provider")
+                    print(f"MODEL_PROVIDER_FAILED: {provider}; switching to next provider; reason={type(exc).__name__}: {detail[:240]}")
                     break
                 delay = (60, 120)[attempt] if is_rate_limit else (2, 5)[attempt]
                 print(f"RETRY: provider={provider}; role={role}; attempt={attempt + 2}/3; wait={delay}s")
                 time.sleep(delay)
-    raise RuntimeError("All configured model providers failed: " + " | ".join(errors[-6:]))
+    raise RuntimeError("All configured model providers failed: " + " | ".join(errors[-12:]))
 
 def self_test():
     cases = [
