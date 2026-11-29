@@ -25,6 +25,11 @@ on:
         required: true
         type: boolean
         default: false
+      yandex_smoke:
+        description: "Run one isolated YandexGPT API request only (no signals or orders)"
+        required: true
+        type: boolean
+        default: false
       gigachat_agent_smoke:
         description: "Run one synthetic agent fallback test: simulated primary failure -> GigaChat only"
         required: true
@@ -206,6 +211,25 @@ jobs:
           GIGACHAT_AUTH_KEY: ${{ secrets.GIGACHAT_AUTH_KEY }}
           GIGACHAT_MODEL: GigaChat
         run: python scripts/tradingagents_gigachat_agent_smoke.py
+
+  yandexgpt-smoke:
+    if: github.event_name == 'workflow_dispatch' && inputs.yandex_smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout evaluation branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Compile isolated YandexGPT test
+        run: python -m py_compile scripts/yandexgpt_api_smoke.py
+      - name: Send exactly one YandexGPT API request
+        env:
+          YANDEX_API_KEY: ${{ secrets.YANDEX_API_KEY }}
+          YANDEX_FOLDER_ID: b1gu9nqmqji3ac5n7kk3
+        run: python scripts/yandexgpt_api_smoke.py
 
   public-signal-review:
     needs: groq-validation
