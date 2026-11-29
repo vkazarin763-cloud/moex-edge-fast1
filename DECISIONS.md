@@ -167,3 +167,13 @@
 - Live-trial guardrails remain: manual workflow choice must be explicitly `LIVE_ONE_MIN_LOT`; read-only audit must pass; at most one new order per workflow run; minimum full exchange lot; maximum 10 open positions; scheduled scanner workflow remains hard-pinned to DRY_RUN. A single manual workflow dispatch is not a continuous all-day service; further executions require separate manual dispatches unless a separately reviewed schedule is configured.
 - No live dispatch was performed by the assistant. The current repository variable `FINAM_DRY_RUN` was not re-read in this checkpoint; the successful run above explicitly used true.
 - Before each live dispatch, independently verify Finam has no unexpected open positions/orders and confirm the instrument's actual minimum lot and available funds. If any order outcome is ambiguous or protection (SL/TP) is not confirmed, stop further runs and reconcile in Finam manually. Never blindly retry an ambiguous order.
+
+
+## 2026-11-29 — внешние сигналы и виртуальная торговля
+- Решено собирать внешние торговые сигналы из RSS/интернета и Telegram, передавать на независимый ИИ-разбор, а подтверждённые идеи открывать только виртуально.
+- Реализован отдельный контур в `research_agent/external_signal_pipeline.py` и почасовой workflow `.github/workflows/external-signal-paper-trader.yml`; существующий Finam executor и исходный AI Agent не менялись.
+- Подтверждение требует совпадения Trend и Technical с направлением сигнала, отсутствия блокировки Risk и confidence >= 0.65; роли Bull/Bear дают независимую аргументацию.
+- Виртуальный вход по MOEX ISS LAST; выходы по завершённым H1 свечам: SL 3%, TP 5%, стоп имеет приоритет при неоднозначной свече; издержки 0.26 п.п. за круг.
+- История сигналов, мнений агентов и виртуальных сделок сохраняется в `data/external_signals/`. При отсутствии котировки или сбое ИИ сигнал остаётся в очереди.
+- Telegram polling не меняет и не удаляет существующий webhook; если webhook настроен, получение входящих сообщений пропускается. Для чтения постов канала бот должен быть добавлен в канал; прямые пересланные сообщения также поддерживаются.
+- Реальные заявки не отправляются. Ручной запуск workflow и тестирование по просьбе владельца не выполнялись.
