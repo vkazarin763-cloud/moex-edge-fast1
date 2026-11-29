@@ -1,17 +1,5 @@
 {
   "seen": [],
   "telegram_offset": null,
-  "pending_signals": [
-    {
-      "source": "https://news.google.com/rss/search?q=(AFKS%20OR%20AFLT%20OR%20ALRS%20OR%20BSPB%20OR%20CBOM%20OR%20CHMF%20OR%20CNRU%20OR%20DOMRF%20OR%20ENPG%20OR%20FLOT%20OR%20GAZP)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)&hl=ru&gl=RU&ceid=RU:ru",
-      "source_id": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5oWFZMZ3UzbHJTWGR2aU1KNEZPWU5TNWlfOGQyWjVzTnZvekZTRG1qdDBGWnBLa0R2Mnp5aWpLSmdGSmh4R1pkc2xfaC1wUQ?oc=5",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5oWFZMZ3UzbHJTWGR2aU1KNEZPWU5TNWlfOGQyWjVzTnZvekZTRG1qdDBGWnBLa0R2Mnp5aWpLSmdGSmh4R1pkc2xfaC1wUQ?oc=5",
-      "text": "Фундаментал за, рынок против: почему шорт БКС по АЛРОСА ($ALRS) закрылся в –40% - Smart-lab Фундаментал за, рынок против: почему шорт БКС по АЛРОСА ($ALRS) закрылся в –40% Smart-lab",
-      "published_at": "Sun, 29 Nov 2026 09:48:25 GMT",
-      "id": "9f6a52099ab1adf506b20fed25ca76456b9761714b5750914d052ce5af7c57fb",
-      "symbol": "ALRS",
-      "direction": "SHORT",
-      "observed_at_utc": "2026-11-29T15:30:34+00:00"
-    }
-  ]
+  "pending_signals": []
 }
