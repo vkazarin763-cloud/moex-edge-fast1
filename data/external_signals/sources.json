@@ -1,10 +1,16 @@
 {
   "rss_feeds": [
+    "https://www.finam.ru/analysis/conews/rsspoint/",
+    "https://www.finam.ru/analysis/nslent/rsspoint/",
+    "https://www.finam.ru/analysis/forecasts/rsspoint/",
+    "https://www.finam.ru/analytics/rsspoint/",
+    "https://moex.com/export/news.aspx?cat=100",
+    "https://moex.com/export/news.aspx?cat=101",
     "https://news.google.com/rss/search?q=(AFKS%20OR%20AFLT%20OR%20ALRS%20OR%20BSPB%20OR%20CBOM%20OR%20CHMF%20OR%20CNRU%20OR%20DOMRF%20OR%20ENPG%20OR%20FLOT%20OR%20GAZP)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
     "https://news.google.com/rss/search?q=(GMKN%20OR%20HEAD%20OR%20IRAO%20OR%20LKOH%20OR%20MAGN%20OR%20MDMG%20OR%20MOEX%20OR%20MTSS%20OR%20NLMK%20OR%20NVTK%20OR%20OZON)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
     "https://news.google.com/rss/search?q=(PHOR%20OR%20PLZL%20OR%20POSI%20OR%20RAGR%20OR%20RENI%20OR%20ROSN%20OR%20RTKM%20OR%20RUAL%20OR%20SBER%20OR%20SBERP%20OR%20SNGS)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru",
     "https://news.google.com/rss/search?q=(SNGSP%20OR%20SVCB%20OR%20TATN%20OR%20TATNP%20OR%20TRNFP%20OR%20UGLD%20OR%20VKCO%20OR%20VTBR%20OR%20%22X5%20Group%22%20OR%20YDEX%20OR%20%22%D0%A2-%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8%22)%20(LONG%20OR%20SHORT%20OR%20BUY%20OR%20SELL%20OR%20%D0%9B%D0%9E%D0%9D%D0%93%20OR%20%D0%A8%D0%9E%D0%A0%D0%A2%20OR%20%D0%9F%D0%9E%D0%9A%D0%A3%D0%9F%D0%9A%D0%90%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%96%D0%90%20OR%20%D0%9A%D0%A3%D0%9F%D0%98%D0%A2%D0%AC%20OR%20%D0%9F%D0%A0%D0%9E%D0%94%D0%90%D0%A2%D0%AC)%20when%3A1d&hl=ru&gl=RU&ceid=RU:ru"
   ],
   "telegram_note": "Forward source posts to the configured bot, or add it to source channels with permission to receive channel posts.",
-  "policy": "Only unambiguous LONG/SHORT mentions paired with exactly one configured MOEX ticker are accepted. Four ticker-group RSS searches reduce dependence on broad market keywords. X5 and T are searched by company names to avoid generic vehicle-model and single-letter matches."
+  "policy": "Official Finam company-news, market-commentary, forecasts and ideas feeds plus official MOEX news are checked first. Google News ticker groups remain secondary discovery sources. Publications are processed newest-first, and AI classification is attempted only when exactly one MOEX issuer is identified by ticker or a maintained Russian/English issuer alias. Explicit direction words are not required; direction must be inferred from a clear current, price-sensitive thesis. Freshness limit remains 8 hours; five specialist reviews and coordinator must confirm before a virtual position is opened. Live orders are disabled."
 }
