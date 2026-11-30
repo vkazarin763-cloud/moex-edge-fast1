@@ -48,3 +48,16 @@ GitHub Actions run [46236184524](https://github.com/vkazarin763-cloud/moex-edge-
 - All 2,184 deposit comparisons remain `NOT_COMPARABLE`. No event was applied to OHLCV.
 
 The artifact confirms endpoint access and exact duplicate handling, not a complete total-return dataset. The 206 dividend dates remain register dates, not ex-dates. The 6 unique split rows still require review of ratios and event type before any adjustment. Keep price adjustment disabled.
+
+
+## Updated read-only batch — 2026-11-30
+
+GitHub Actions run [46365860599](https://github.com/vkazarin763-cloud/moex-edge-fast1/actions/runs/46365860599), commit `45f1b5734e8e81061a4eb2bf606607d0015a20d8`, completed successfully. The downloaded artifact was inspected directly:
+
+- 56/56 dividend requests and 41/41 equity split requests returned `OK`.
+- 207 dividend rows were returned for 41 qualified equities; 0 exact duplicates and 0 undated rows. One additional CNRU record dated 2026-11-30 (RUB 33.00) appeared versus the 2026-11-29 artifact; it remains a register-date record, not an ex-date.
+- 7 raw split rows reduced to 6 unique events after removing one exact duplicate TRNFP row; 0 undated rows.
+- 15 qualified funds again returned zero Finam dividend rows. The regulator snapshot dated 2026-09-30 shows distribution rights were not provided for the 19 mapped funds at that snapshot date, but this is not a five-year history of rule changes or payments.
+- The weekly batch excluded 61 incomplete bars. It produced 2,184 metrics and 6,357 walk-forward rows. All 2,184 deposit comparisons remain `NOT_COMPARABLE`; no event was applied to OHLCV.
+
+This confirms the collector's current read-only behavior and data-quality counters only. It does not resolve equity ex-date reconciliation or historical fund distribution completeness. Price adjustment remains disabled.
