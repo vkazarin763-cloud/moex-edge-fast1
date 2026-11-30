@@ -158,6 +158,21 @@ class CorporateActionFetchTests(unittest.TestCase):
         )
         self.assertEqual(limited["status"], "PAGE_LIMIT_REACHED")
 
+        calls = {"n": 0}
+        def empty_terminal_requester(url, token):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                return {"dividends": [{"date": {"year": 2025, "month": 1, "day": 1}}],
+                        "pagination": {"has_next": True}}
+            return {"dividends": [], "pagination": {"has_next": False}}
+        terminal_empty = fetch_event_pages(
+            "SBER@MISX", "/v1/past-dividends", "dividends", "token",
+            date(2021, 1, 1), date(2026, 1, 1), requester=empty_terminal_requester,
+            page_size=1, max_pages=2,
+        )
+        self.assertEqual(terminal_empty["status"], "OK")
+        self.assertEqual(terminal_empty["pages"], 2)
+
     def test_unknown_asset_class_is_rejected(self):
         with self.assertRaises(ValueError):
             fetch_instrument_corporate_actions(
