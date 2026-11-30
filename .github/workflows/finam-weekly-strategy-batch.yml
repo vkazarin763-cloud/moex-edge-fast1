@@ -14,6 +14,7 @@ on:
       - research_agent/weekly_data_quality.py
       - tests/test_finam_corporate_actions.py
       - tests/test_weekly_data_quality.py
+      - tests/test_weekly_batch_readonly_scope.py
       - .github/workflows/finam-weekly-strategy-batch.yml
   pull_request:
     paths:
@@ -24,6 +25,7 @@ on:
       - scripts/run_finam_weekly_strategy_batch.py
       - research_agent/finam_corporate_actions.py
       - tests/test_finam_corporate_actions.py
+      - tests/test_weekly_batch_readonly_scope.py
       - scripts/probe_finam_corporate_actions.py
       - .github/workflows/finam-weekly-strategy-batch.yml
   workflow_dispatch:
@@ -42,6 +44,7 @@ jobs:
         run: |
           python -m unittest tests.test_finam_corporate_actions -v
           python -m unittest tests.test_weekly_data_quality -v
+          python -m unittest tests.test_weekly_batch_readonly_scope -v
           python -m unittest tests.test_weekly_strategy_lab -v
           python -m unittest tests.test_deposit_benchmark -v
       - name: Diagnose Finam corporate-actions requests on one symbol (read only)
@@ -52,7 +55,6 @@ jobs:
       - name: Fetch validated bars and run expanded research
         env:
           FINAM_API_SECRET: ${{ secrets.FINAM_API_SECRET }}
-          FINAM_ACCOUNT_ID: ${{ secrets.FINAM_ACCOUNT_ID }}
         run: python scripts/run_finam_weekly_strategy_batch.py
       - name: Upload research artifact
         if: always()
