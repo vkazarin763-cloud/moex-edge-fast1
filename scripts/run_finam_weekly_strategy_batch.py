@@ -4,35 +4,31 @@ import json,os,time,csv,sys
 from pathlib import Path
 from collections import Counter
 from datetime import datetime,timedelta,timezone
-from urllib.request import Request,urlopen
-from urllib.error import HTTPError,URLError
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from experimental_portfolio.weekly_strategy_lab import validate_bars,compare,walk_forward_compare
 from experimental_portfolio.deposit_benchmark import compare_to_deposit
-from research_agent.finam_market_data import FinamMarketDataClient,create_access_token
+from research_agent.finam_market_data import FinamMarketDataClient,create_access_token,FinamAPIError,_request_json,request_with_backoff
 from research_agent.finam_corporate_actions import fetch_instrument_corporate_actions, FinamRequestError
 from research_agent.weekly_data_quality import filter_completed_weekly_bars
 MIC="MISX"
 UNIVERSE={"equity":["AFKS","AFLT","ALRS","BSPB","CBOM","CHMF","CNRU","DOMRF","ENPG","FLOT","GAZP","GMKN","HEAD","IRAO","LKOH","MAGN","MDMG","MOEX","MTSS","NLMK","NVTK","OZON","PHOR","PLZL","POSI","RAGR","RENI","ROSN","RTKM","RUAL","SBER","SBERP","SNGS","SNGSP","SVCB","T","TATN","TATNP","TRNFP","UGLD","VKCO","VTBR","X5","YDEX"],"fund":["AKME","AKMM","AMNR","AMNY","AMRE","AMRH","BCSD","DIVD","EQMX","GOLD","LQDT","SBCB","SBGB","SBMM","SBMX","SBRB","TBRU","TGLD","TMOS"]}
+def market_request(url, **kwargs):
+ return request_with_backoff(_request_json,url,**kwargs)
 def req(url,token):
- # Finam documents a 200 requests/minute limit; throttle every call, not each symbol.
- time.sleep(.35)
  try:
-  with urlopen(Request(url,headers={"Authorization":"Bearer "+token,"Accept":"application/json"}),timeout=25) as x:return json.loads(x.read().decode())
- except HTTPError as e:
-  try:
-   body=e.read(2048).decode("utf-8","replace")
-   parsed=json.loads(body)
-   detail=parsed.get("message") or parsed.get("detail") or "NO_ERROR_DETAIL"
-  except Exception:
-   detail="NO_ERROR_DETAIL"
-  raise FinamRequestError("HTTP_"+str(e.code),detail) from None
- except (URLError,TimeoutError):raise RuntimeError("NETWORK") from None
+  return market_request(url,headers={"Authorization":"Bearer "+token},timeout=25)
+ except FinamAPIError as exc:
+  message=str(exc)
+  prefix="Finam API returned HTTP "
+  if message.startswith(prefix):
+   code=message[len(prefix):].split()[0]
+   raise FinamRequestError("HTTP_"+code,message) from None
+  raise RuntimeError("NETWORK") from None
 def main():
  secret=os.getenv("FINAM_API_SECRET","").strip()
  if not secret: print("BATCH=FAIL_CLOSED_API_SECRET_MISSING");return 2
- token=create_access_token(secret);client=FinamMarketDataClient(token);end=datetime.now(timezone.utc);start=end-timedelta(days=365*5)
+ token=create_access_token(secret,requester=market_request);client=FinamMarketDataClient(token,requester=market_request);end=datetime.now(timezone.utc);start=end-timedelta(days=365*5)
  screen_start=(end-timedelta(days=365)).date().isoformat()
  folder=Path("research_output");folder.mkdir(exist_ok=True);data={};report=[];counts=Counter()
  for kind,tickers in UNIVERSE.items():

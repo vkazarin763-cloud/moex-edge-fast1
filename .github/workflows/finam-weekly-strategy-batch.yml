@@ -15,6 +15,7 @@ on:
       - tests/test_finam_corporate_actions.py
       - tests/test_weekly_data_quality.py
       - tests/test_weekly_batch_readonly_scope.py
+      - tests/test_finam_market_data.py
       - .github/workflows/finam-weekly-strategy-batch.yml
   pull_request:
     paths:
@@ -31,6 +32,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: finam-weekly-research-global
+  cancel-in-progress: false
 jobs:
   research-batch:
     runs-on: ubuntu-latest
@@ -45,6 +49,7 @@ jobs:
           python -m unittest tests.test_finam_corporate_actions -v
           python -m unittest tests.test_weekly_data_quality -v
           python -m unittest tests.test_weekly_batch_readonly_scope -v
+          python -m unittest tests.test_finam_market_data -v
           python -m unittest tests.test_weekly_strategy_lab -v
           python -m unittest tests.test_deposit_benchmark -v
       - name: Diagnose Finam corporate-actions requests on one symbol (read only)

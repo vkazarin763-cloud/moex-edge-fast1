@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import math
+import time
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from typing import Callable
@@ -82,6 +83,43 @@ def _request_json(
     if not isinstance(payload, dict):
         raise FinamAPIError("Finam API response must be a JSON object")
     return payload
+
+
+TRANSIENT_HTTP_STATUS = (429, 500, 502, 503, 504)
+
+
+def request_with_backoff(
+    requester: Callable,
+    url: str,
+    *,
+    sleep: Callable = time.sleep,
+    min_interval_seconds: float = 0.35,
+    max_attempts: int = 3,
+    **kwargs,
+) -> dict:
+    """Pace each Finam request and retry only transient HTTP failures.
+
+    The default 350 ms interval stays below the documented 200 requests/minute
+    ceiling for a single workflow. Workflow-level concurrency must serialize
+    research batches because this limiter is process-local.
+    """
+    if max_attempts < 1:
+        raise ValueError("max_attempts must be at least one")
+    if min_interval_seconds < 0:
+        raise ValueError("min_interval_seconds must be non-negative")
+    for attempt in range(max_attempts):
+        if min_interval_seconds:
+            sleep(min_interval_seconds)
+        try:
+            return requester(url, **kwargs)
+        except FinamAPIError as exc:
+            transient = any(
+                f"HTTP {status}" in str(exc) for status in TRANSIENT_HTTP_STATUS
+            )
+            if not transient or attempt + 1 >= max_attempts:
+                raise
+            sleep(2 ** (attempt + 1))
+    raise AssertionError("unreachable retry state")
 
 
 def _parse_decimal(value: object, field: str) -> float:

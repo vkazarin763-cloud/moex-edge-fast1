@@ -7,6 +7,7 @@ from research_agent.finam_market_data import (
     FinamAPIError,
     FinamMarketDataClient,
     create_access_token,
+    request_with_backoff,
 )
 
 
@@ -192,6 +193,55 @@ class FinamMarketDataTests(unittest.TestCase):
         with self.assertRaises(FinamAPIError):
             client.fetch_bars("SBER@MISX", "TIME_FRAME_D", self.start, self.end)
 
+    def test_request_with_backoff_retries_503_and_paces_each_attempt(self):
+        calls = []
+        sleeps = []
+
+        def requester(url, **kwargs):
+            calls.append((url, kwargs))
+            if len(calls) < 3:
+                raise FinamAPIError("Finam API returned HTTP 503")
+            return {"ok": True}
+
+        result = request_with_backoff(
+            requester, "https://example.invalid/data",
+            sleep=sleeps.append, min_interval_seconds=0.35, max_attempts=3,
+        )
+        self.assertEqual(result, {"ok": True})
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(sleeps, [0.35, 2, 0.35, 4, 0.35])
+
+    def test_request_with_backoff_does_not_retry_non_transient_http_errors(self):
+        calls = []
+        sleeps = []
+
+        def requester(url, **kwargs):
+            calls.append(url)
+            raise FinamAPIError("Finam API returned HTTP 403")
+
+        with self.assertRaisesRegex(FinamAPIError, "HTTP 403"):
+            request_with_backoff(
+                requester, "https://example.invalid/data",
+                sleep=sleeps.append, min_interval_seconds=0.35, max_attempts=3,
+            )
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(sleeps, [0.35])
+
+    def test_request_with_backoff_stops_after_bounded_attempts(self):
+        calls = []
+        sleeps = []
+
+        def requester(url, **kwargs):
+            calls.append(url)
+            raise FinamAPIError("Finam API returned HTTP 503")
+
+        with self.assertRaisesRegex(FinamAPIError, "HTTP 503"):
+            request_with_backoff(
+                requester, "https://example.invalid/data",
+                sleep=sleeps.append, min_interval_seconds=0.35, max_attempts=2,
+            )
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(sleeps, [0.35, 2, 0.35])
 
 if __name__ == "__main__":
     unittest.main()
