@@ -13,6 +13,7 @@ from experimental_portfolio.weekly_strategy_lab import validate_bars,compare,wal
 from experimental_portfolio.deposit_benchmark import compare_to_deposit
 from research_agent.finam_market_data import FinamMarketDataClient,create_access_token
 from research_agent.finam_corporate_actions import fetch_instrument_corporate_actions, FinamRequestError
+from research_agent.weekly_data_quality import filter_completed_weekly_bars
 BASE="https://api.finam.ru"; MIC="MISX"
 UNIVERSE={"equity":["AFKS","AFLT","ALRS","BSPB","CBOM","CHMF","CNRU","DOMRF","ENPG","FLOT","GAZP","GMKN","HEAD","IRAO","LKOH","MAGN","MDMG","MOEX","MTSS","NLMK","NVTK","OZON","PHOR","PLZL","POSI","RAGR","RENI","ROSN","RTKM","RUAL","SBER","SBERP","SNGS","SNGSP","SVCB","T","TATN","TATNP","TRNFP","UGLD","VKCO","VTBR","X5","YDEX"],"fund":["AKME","AKMM","AMNR","AMNY","AMRE","AMRH","BCSD","DIVD","EQMX","GOLD","LQDT","SBCB","SBGB","SBMM","SBMX","SBRB","TBRU","TGLD","TMOS"]}
 def req(url,token):
@@ -49,7 +50,11 @@ def main():
     if not allowed:item["status"]="BLOCKED_PERMISSION";counts[item["status"]]+=1
     else:
      fetched=client.fetch_bars(symbol,"TIME_FRAME_W",start,end,allow_preceding_weekly_bar=True)
-     in_window=[b for b in fetched if start <= b.timestamp < end]
+     raw_in_window=[b for b in fetched if start <= b.timestamp < end]
+     in_window,excluded_weekly,completed_week_start=filter_completed_weekly_bars(raw_in_window,end)
+     item["incomplete_weekly_bars_excluded"]=excluded_weekly
+     item["latest_completed_week_start"]=completed_week_start.isoformat()
+     counts["INCOMPLETE_WEEKLY_BARS_EXCLUDED"]+=excluded_weekly
      bars=validate_bars([{"date":b.timestamp.date().isoformat(),"open":b.open,"high":b.high,"low":b.low,"close":b.close} for b in in_window])
      item.update({"valid_bars":len(bars),"from":bars[0]["date"] if bars else None,"to":bars[-1]["date"] if bars else None})
      if len(bars)>=200:
@@ -83,7 +88,7 @@ def main():
      else:item["status"]="INSUFFICIENT_HISTORY";counts[item["status"]]+=1
    except Exception as e:item["status"]="ERROR";item["error_code"]=str(e)[:160];counts["ERROR"]+=1
    report.append(item);time.sleep(.12)
- payload={"run_utc":datetime.now(timezone.utc).isoformat(),"policy":"permission check, 5y weekly history, >=200 validated bars; 13 strategies x 3 costs; sequential fixed-rule holdouts; price adjustment unverified; no trading",
+ payload={"run_utc":datetime.now(timezone.utc).isoformat(),"policy":"permission check, 5y weekly history, >=200 validated bars; 13 strategies x 3 costs; sequential fixed-rule holdouts; completed weekly bars only; price adjustment unverified; no trading",
   "return_basis":"corporate_action_and_distribution_adjustment_unverified",
   "deposit_benchmark":{"term":"181_days_to_1_year","comparison_window":"trailing_approx_52_weeks","status":"NOT_COMPARABLE_UNTIL_TOTAL_RETURN_ADJUSTMENT_VERIFIED","source":"Bank of Russia 2026-11-27 snapshot"},
   "walk_forward":{"warmup_bars":104,"fold_bars":52,"min_fold_bars":26,"method":"sequential fixed-rule holdouts; no parameter fitting"},
