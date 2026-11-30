@@ -20,3 +20,10 @@ The earlier comparison used a trailing strategy return against a current deposit
 
 ## Safety and scope
 Read-only account permission and market-data endpoints only. No order endpoints, leverage, position sizing, live execution or paid data services. Equities/funds remain a research-only phase; bonds, futures and options require dedicated cash-flow, expiry, margin and payoff models.
+
+
+## Verified research batch — 2026-11-29 (Actions run 46236184524)
+
+The batch completed successfully on commit `4d6592e99a3e4b5e7c5bc74b63b8105a7de6d5a9`. It qualified 41 equities and 15 funds; 3 equities and 4 funds had fewer than 200 valid weekly bars. Corporate-action retrieval returned 56/56 dividend queries and 41/41 split queries successfully. There were 206 dividend rows (all from 38 equities) and 7 raw split rows; exact deduplication retained 6 split events and removed one TRNFP duplicate. No event was applied to prices.
+
+At 0.25% one-way illustrative cost, equity Breakout 26w median fold CAGR was 0.00%, 0.00%, and -0.63% across the three holdouts. Fund SMA Trend 10w medians were +1.61%, +17.23%, and +4.37%; 8/15, 13/15, and 9/11 funds were positive in the respective folds. These are raw-price diagnostics with uneven fold coverage, not proof of profitability. All 2,184 deposit comparisons remain `NOT_COMPARABLE` until total-return adjustments and synchronized historical deposit rates are verified.
