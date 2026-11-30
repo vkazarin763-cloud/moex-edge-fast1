@@ -3,10 +3,10 @@
 ## Reproducibility
 
 - Repository: `vkazarin763-cloud/moex-edge-fast1`
-- Branch / PR: `research/corporate-actions-clean-main-20261130`, [PR #255](https://github.com/vkazarin763-cloud/moex-edge-fast1/pull/255)
-- Actions: [run 46369840487, run #61](https://github.com/vkazarin763-cloud/moex-edge-fast1/actions/runs/46369840487), completed `success` on 2026-11-30.
-- Head SHA: `cf6202aa476c21817a22f5cddc8de514d86b4437`
-- Artifact: `weekly-strategy-research`, ID `15353224978`; ZIP SHA-256 `25c23114c1a2080eeaec87d4cb67fe0b7d278ecaa5ab5c00b9e54e86ae27229b`.
+- Branch / PR: `research/corporate-actions-clean-main-20261130`, [PR #255](https://github.com/vkazarin763-cloud/moex-edge-fast1/pull/255), squash-merged to main as `9f95474abd117efdecd1bf9866c338c380e062d1`
+- Actions: [run 46371744518, run #61](https://github.com/vkazarin763-cloud/moex-edge-fast1/actions/runs/46371744518), completed `success` on 2026-11-30.
+- Head SHA: `6e3871948d13019b0272f0860640a360f90a3708`
+- Artifact: `weekly-strategy-research`, ID `15355510037`; ZIP SHA-256 `8828d15257c9e08f2551d33bb8afc5f97dd0bf236f25abba298b92618044d954`.
 - All seven check runs on the PR head completed successfully: research batch, experimental portfolio tests, Finam executor safety tests, research-agent tests, Finam AI Screener probe, Groq fallback routing, and PR watch.
 - Scope of this batch: read-only market-data and corporate-action GET endpoints. No account/order/SLTP endpoint, broker order, price adjustment or live workflow was part of this batch.
 
@@ -79,3 +79,10 @@ All 2,184 deposit comparisons are `NOT_COMPARABLE`. The current 12.85% Bank of R
 5. calendar-aligned out-of-sample validation is added where cross-sectional conclusions are required.
 
 Bonds, futures and options remain separate stages in [ASSET_CLASS_ROADMAP.md](ASSET_CLASS_ROADMAP.md): bonds need explicit cash-flow accounting; futures need dated contracts and roll rules; options need timestamped quotes/order books and a validated payoff engine. No executor or order endpoint is permitted in those stages.
+
+
+## Ex-date methodology discovered after the batch
+
+MOEX moved the equity and bond markets to T+1 on 2023-07-31; before that, the main share-trading mode was T+2. The exchange's total-return-index methodology from 2023-08-16 accounts for dividends on the record date or the preceding trading day if the record date is not a trading day. Sberbank's official 2024 example confirms record date 2024-07-11 and last-buy date 2024-07-10; Finam's LUKOIL example confirms a Sunday 2023-12-17 record date and 2023-12-14 last-buy date.
+
+A candidate-only resolver was added in the follow-up PR #256. It requires an explicitly verified complete trading-session calendar, returns candidate ex-date and last-buy date from the settlement regime, and does not change vendor events or prices. It has not been run against the 207-event dataset; all deposit comparisons remain `NOT_COMPARABLE`.

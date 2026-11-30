@@ -10,6 +10,28 @@ MOEX's published rule for its equity total-return indices is to account for divi
 
 Source: https://www.moex.com/n63176
 
+## Candidate ex-date mapping from the historical settlement cycle — not yet approved for adjustment
+
+MOEX states that the equity and bond markets moved to a unified T+1 settlement cycle on **2023-07-31**. Its published shareholder FAQ describes the earlier main share-trading mode as T+2. Separately, MOEX's equity total-return index methodology (effective 2023-08-16) says dividends are accounted for on the record date, or on the preceding trading day when the record date is not a trading day. These are inputs to a candidate mapping, not a complete issuer-level corporate-action feed.
+
+- T+2 regime: record date's settlement session is the last exchange trading session on or before the record date; candidate ex-date is the preceding trading session; candidate last-buy date is the session before that.
+- T+1 regime: candidate ex-date is the record date's settlement session; candidate last-buy date is the preceding trading session.
+- For a non-trading record date, the settlement session is the preceding trading session. This agrees with MOEX's published T+1 total-return-index convention for non-trading record dates.
+- The helper `research_agent/dividend_ex_date.py` implements this as `CANDIDATE_ONLY` and refuses to run unless the caller explicitly supplies a complete, verified trading calendar. It does not fetch a calendar, alter vendor events, or adjust prices.
+
+Public examples used as sanity checks:
+- Sberbank's issuer page confirms a 2024-07-11 record date and says shares had to be bought by 2024-07-10 under T+1.
+- Finam's 2023-12-05 report gives LUKOIL's 2023-12-17 Sunday record date and 2023-12-14 last-buy date; the candidate T+1 ex-date is the preceding trading session, 2023-12-15.
+
+Sources:
+- MOEX T+1 transition, 2023-07-31: https://www.moex.com/a8482
+- MOEX shareholder FAQ describing the earlier T+2 main mode: https://www.moex.com/a821
+- MOEX total-return-index dividend convention, 2023-08-15 / effective 2023-08-16: https://www.moex.com/n63176
+- Sberbank issuer example: https://www.sberbank.com/investor-relations/corporate-governance/annual-meeting-2024
+- LUKOIL record/last-buy example: https://www.finam.ru/publications/item/aktsionery-lukoyla-utverdili-dividendy-za-9-mesyatsev-20231205-1723/
+
+**Limitations:** the 207 Finam events have not been mapped yet. A complete official MOEX trading-session calendar and per-event issuer verification are still required, especially for holidays, non-trading record dates, exceptional settlement modes and historical corporate actions. Keep all events unadjusted and all deposit comparisons `NOT_COMPARABLE`.
+
 ## Fund distributions
 
 Do not use Finam `/v1/past-dividends` as a completeness test for a fund's distributions. The endpoint's successful empty response only means that this endpoint returned no events for that fund instrument; it does not prove that the fund made no distributions. It may also describe dividends paid by securities held inside a fund, which is a different event layer from cash paid by the fund to unitholders.
@@ -61,3 +83,10 @@ GitHub Actions run [46365860599](https://github.com/vkazarin763-cloud/moex-edge-
 - The weekly batch excluded 61 incomplete bars. It produced 2,184 metrics and 6,357 walk-forward rows. All 2,184 deposit comparisons remain `NOT_COMPARABLE`; no event was applied to OHLCV.
 
 This confirms the collector's current read-only behavior and data-quality counters only. It does not resolve equity ex-date reconciliation or historical fund distribution completeness. Price adjustment remains disabled.
+
+
+## Latest verified batch — 2026-11-30, run #62
+
+GitHub Actions [run 46371744518](https://github.com/vkazarin763-cloud/moex-edge-fast1/actions/runs/46371744518) completed successfully on PR #255 head `6e3871948d13019b0272f0860640a360f90a3708`. Artifact ID `15355510037`, SHA-256 `8828d15257c9e08f2551d33bb8afc5f97dd0bf236f25abba298b92618044d954`. It reproduced the same data-quality counts: 207 dividend rows, 7 raw / 6 unique split rows, one exact TRNFP duplicate, 63 incomplete weekly bars excluded, 2,184 metrics, 6,357 walk-forward rows and 2,184 `NOT_COMPARABLE` deposit comparisons. All seven PR checks passed. The PR was then squash-merged as `9f95474abd117efdecd1bf9866c338c380e062d1`.
+
+The candidate settlement-cycle helper is intentionally not wired into the batch. No ex-date was assigned to the 207 events and no price was adjusted.

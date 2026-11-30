@@ -201,3 +201,10 @@
 - Corporate actions: 56/56 dividend queries и 41/41 split queries OK; 207 dividend rows, 7 raw splits, 6 unique splits после удаления одного точного дубля TRNFP; все 6 split records имеют CONVTYPE_UNKNOWN.
 - 2,184 trailing-metric rows, 6,357 walk-forward rows; все 2,184 deposit comparisons остаются NOT_COMPARABLE. При 0.25% one-way cost SMA Trend 10w по фондам: trailing median CAGR +10.05%; fold medians +1.61%, +17.23%, +4.37% (в третьем fold 11 фондов). Только raw-price diagnostics.
 - Подробный разбор, coverage и ограничения: `research_agent/WEEKLY_RESEARCH_2026-11-30.md`. Никакие цены не корректировались, торговые и executor workflow не запускались этим исследованием.
+
+
+## 2026-11-30 — candidate ex-date resolver (research-only)
+- Зафиксирован переход MOEX на T+1 с 2023-07-31 и исторический режим T+2 до перехода; отдельно учтена методика индекса полной доходности с 2023-08-16.
+- Добавлен `research_agent/dividend_ex_date.py`: кандидатные ex-date и last-buy date вычисляются только при явной передаче полного проверенного календаря торговых сессий.
+- Добавлены unit-тесты для T+2, T+1, выходного record date и границы перехода. Resolver не подключён к weekly batch и не корректирует OHLCV.
+- PR #255 объединён в main; свежий run #62 и артефакт проверены. Все 2,184 deposit comparisons остаются NOT_COMPARABLE.
