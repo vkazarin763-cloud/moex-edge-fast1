@@ -129,6 +129,7 @@ def fetch_event_pages(
             if not isinstance(payload, dict) or not isinstance(payload.get(list_key), list):
                 return {"status": "INVALID_RESPONSE", "events": [], "raw_events": [], "raw_event_count": 0, "duplicate_events_removed": 0, "undated_event_count": 0, "pages": pages, "date_filter_mode": date_filter_mode}
             page = payload[list_key]
+            has_more = False
             events.extend(page)
             pages += 1
             pagination = payload.get("pagination") or {}
