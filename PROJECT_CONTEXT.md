@@ -1,14 +1,27 @@
 # MOEX EDGE — контекст проекта
 
-Обновлено: 2026-11-16
+## Актуальные ограничения и состояние исследования — 2026-11-30 (после Actions run 46369840487)
+
+- **Только read-only research.** Не запускать live-workflow или executor, не менять DRY_RUN/LIVE, не отправлять брокерские заявки и не вызывать account/order/SLTP endpoints. Допустимы только разрешённые read-only market-data и research endpoints. Этот запрет имеет приоритет над всеми историческими разделами ниже.
+- Работать только в `vkazarin763-cloud/moex-edge-fast1`; старый `moex-edge-fast` не изменять. Не создавать новые секреты и не подключать платные сервисы.
+- Последний проверенный пакет: [Actions run 46369840487](https://github.com/vkazarin763-cloud/moex-edge-fast1/actions/runs/46369840487), run #61, завершился `success` 2026-11-30. Head SHA: `cf6202aa476c21817a22f5cddc8de514d86b4437`. Артефакт `weekly-strategy-research`, ID `15353224978`; SHA-256 ZIP: `25c23114c1a2080eeaec87d4cb67fe0b7d278ecaa5ab5c00b9e54e86ae27229b`. Все 7 check runs PR #255 завершились `success`.
+- Universe: 44 акции и 19 фондов. Квалифицированы 41 акция и 15 фондов (не менее 200 проверенных недельных баров); недостаточная история: DOMRF (54), SVCB (155), UGLD (157), AMNR (150), AMNY (127), BCSD (123), SBCB (167). Последняя завершённая неделя — 2026-11-23. Исключено 63 неполные недельные свечи — по одной для каждого из 63 инструментов.
+- Корпоративные действия: 56/56 dividend queries и 41/41 equity split queries вернули `OK`; 207 dividend rows, 0 дублей и 0 недатированных; 7 raw split rows, 6 уникальных событий, 1 точный дубль TRNFP удалён, 0 недатированных. У всех 6 уникальных split events поле `convertation_type=CONVTYPE_UNKNOWN`; коэффициенты требуют независимой сверки, ценовая корректировка запрещена.
+- Finam dividend `date` — дата закрытия реестра, а не ex-date/последний день покупки. Не использовать её напрямую для корректировки цен. У 15 квалифицированных фондов Finam feed вернул 0 dividend events; снимок Банка России на 2026-09-30 указывает отсутствие права на денежные выплаты пайщикам у 19/19 сопоставленных фондов, но это не доказывает неизменность правил на всём историческом периоде.
+- Исследовательский артефакт содержит 2 184 trailing-metric rows и 6 357 walk-forward rows. Проверены 13 фиксированных стратегий при условных one-way costs 0.10%, 0.25%, 0.50%. При 0.25% cost медианный trailing raw-price CAGR фондов: SMA Trend 10w +10.05%, SMA Trend +6.93%, Momentum 13w +6.02%, Buy & Hold -1.94%. Для SMA Trend 10w медианы по трём walk-forward folds: +1.61% (15 фондов), +17.23% (15), +4.37% (11). Это только сырой ценовой screen, не total return и не доказательство торгового преимущества.
+- Walk-forward coverage: акции 41/41/40 по folds, фонды 15/15/11. Четыре фонда (AKMM, EQMX, GOLD, LQDT) и X5 имеют только два folds. Окна последовательны внутри каждого инструмента, но календарные даты отличаются между инструментами; агрегированные fold medians не являются синхронизированным портфельным тестом.
+- Все 2 184 сравнения с депозитом имеют статус `NOT_COMPARABLE`. Ставка 12.85% из снимка Банка России 2026-11-27 — только текущий ориентир, не историческая matched-rate series. Не сравнивать её напрямую с пятилетними/годовыми raw-price CAGR.
+- PR #255 [переносит проверенный audit на актуальную основу](https://github.com/vkazarin763-cloud/moex-edge-fast1/pull/255). Все 7 check runs и batch artifact проверены. Сравнение ветки с main: 29 commits ahead, 1 behind; GitHub сообщает mergeable=true. PR #253 остаётся устаревшим и mergeable=false; не использовать его как основу.
+- Отдельный workflow `MOEX EDGE FAST (Hourly Trading)` не является частью research batch. При проверке 2026-11-30 run `46370565663` уже выполнялся по `workflow_dispatch`; YAML жёстко задаёт `FINAM_DRY_RUN=true` и `FINAM_LIVE_TRADING_ENABLED=false`, поэтому рыночная заявка не отправляется. Однако workflow вызывает `finam_executor.py`, который читает account и active-orders endpoints; не запускать этот workflow в исследовательской работе и не считать его результат исследовательскими данными.
+- Очередность: завершить корректный return basis акций/фондов; затем отдельные этапы облигаций, фьючерсов и опционов по `research_agent/ASSET_CLASS_ROADMAP.md`. До независимой сверки ex-date, split ratios, fund rules и исторических ставок не корректировать OHLCV и не менять `NOT_COMPARABLE`.
+
+Исторический снимок: 2026-11-16. Все записи ниже о live-исполнении, настройке реальных заявок и запуске executor являются архивом и не действуют при текущей research-only директиве.
 
 ## 1. Что это
-- **Боевой контур (акции):** `moex_edge_fast_33.py` (MOEX EDGE FAST 4.0 Sniper Mode) 
-  → `finam_executor.py` → **реальные заявки** через Finam. Это задумано, не отключать.
+- **Исторический контур акций (не запускать в рамках исследования):** `moex_edge_fast_33.py` → `finam_executor.py` ранее поддерживал отправку реальных заявок через Finam. Текущая директива запрещает запуск этого контура и любые брокерские заявки.
 - **Виртуальный контур:** `ai_agent.py` (виртуальные сделки) + `ai_trainer.py` (веса стратегий). 
   Состояние: `ai_portfolio.json`, `ai_weights.json`. Реальных заявок не шлют.
-- **Фьючерсы:** `futures_scanner.py` → `futures_executor.py` → реальные BUY по LONG-сигналам. 
-  SHORT-сигналы пропускаются исполнителем.
+- **Исторический контур фьючерсов (не запускать):** `futures_scanner.py` → `futures_executor.py` ранее мог отправлять BUY. В текущем проекте разрешено только отдельное read-only исследование контрактов.
 - **Бэктесты:** ручные workflow (`backtest-*.yml`).
 
 ## 2. Текущее состояние (на 2026-11-16)
@@ -42,7 +55,7 @@
 - ~~**AI Agent: баг с дублями**~~ (ИСПРАВЛЕНО 16.11.2026).
 
 ## 6. Правила безопасности
-- Реальное исполнение в `moex-edge-fast.yml` и `futures-trade.yml` — задумано. Не отключать без прямого согласия.
+- **Устаревшее решение от 2026-11-16, отменённое текущей директивой:** прежний план реального исполнения в `moex-edge-fast.yml` и `futures-trade.yml` больше не действует. Не запускать эти workflow и не отправлять заявки.
 - Секреты (`FINAM_API_SECRET`, `FINAM_ACCOUNT_ID`, `TELEGRAM_*`) не присылать в чат и не коммитить.
 - Репозиторий публичный — проверять, что секреты не попали в код/логи.
 - **GitHub Personal Access Token (PAT) для cron-job.org истекает в феврале 2027.** 
@@ -65,7 +78,7 @@
 - В отдельной ветке `fix/finam-executor-hardening-20261117` подготовлена защита отправки и сверки исполнения: `client_order_id`, запрет слепого повтора после неоднозначного POST, ожидание конечного статуса, отмена/сверка остатка, расчёт фактического VWAP по сделкам и SL/TP только на подтверждённое исполненное количество.
 - В оба workflow добавлена передача `FINAM_DRY_RUN` из Actions Variable `vars.FINAM_DRY_RUN` с безопасным значением по умолчанию `true`. Некорректное значение теперь останавливает программу, а не включает реальную торговлю.
 - Добавлены изолированные mock unit-тесты и workflow проверки. Проверки не используют Finam API и не отправляют брокерские заявки.
-- Для намеренного боевого режима владелец репозитория должен самостоятельно задать Actions Variable `FINAM_DRY_RUN=false`; пока переменная отсутствует, режим остаётся DRY_RUN. Значения API-секретов не читаются и не меняются.
+- **Архивная инструкция, отменена:** не устанавливать `FINAM_DRY_RUN=false`, не менять `FINAM_LIVE_TRADING_ENABLED` и не выбирать режим `LIVE_ONE_MIN_LOT`. Текущая research-only директива запрещает live независимо от прежних gate-проверок.
 - PR Draft; main не изменён. Не запускать реальные заявки до проверки CI, ручной сверки Finam API схем и проверки наличия/корректности секретов.
 
 ## 10. Передача проекта другой ИИ (2026-11-17)
@@ -152,7 +165,7 @@
 - PR #6 restored the read-only futures scanner workflow and was merged to main (merge commit `2337fda89ec7ab875444feaa240c67b2747121e`); validation run `44161381744` passed YAML structure and scanner compilation.
 - PR #1 older executor draft is closed as superseded. PR #7 is validation-only and must not be merged. PR #2 and #3 remain Draft/open; preserve the AI Trainer experiment and avoid enabling a second scheduled Telegram notifier without checking duplication.
 - Main workflows keep `FINAM_DRY_RUN` safe by default. Last verified effective value in CI: `true`. No real broker order was sent in this work.
-- Live trading remains blocked: no demo-account end-to-end test is available; actual broker partial-fill/cancel/SLTP lifecycle is unverified; safe automatic recovery from unprotected exposure is not implemented. Do not set `FINAM_DRY_RUN=false` or dispatch live execution until these are independently resolved.
+- Historical note: live trading was previously blocked by missing demo-account lifecycle evidence. This blocker list is superseded by the stricter 2026-11-30 owner directive: do not set `FINAM_DRY_RUN=false` and do not dispatch any execution workflow, even if technical blockers are later resolved.
 
 ## 2026-11-18 — controlled live-test guardrails (PR pending)
 - User confirmed no demo account is available and requested validation on the real Finam account. This is implemented as a controlled, manually dispatched mode rather than enabling the hourly schedule.
@@ -169,7 +182,7 @@
 - Existing `TEST_MODE_MIN_VOLUME=True` means one full minimum trading lot (not one share); notional may be material and depends on instrument price and lot size.
 - Latest CI confirmed `FINAM_DRY_RUN=safe` (true). No live order has been submitted. The manual live workflow has not been dispatched.
 - Remaining live risk: if broker confirms a fill but SL/TP creation/read-back fails, executor alerts and halts; it does not automatically close exposure. Live runs must not be unattended; operator must be able to inspect account and manually intervene. This is not yet a fully self-recovering autonomous live system.
-- Before first real run: owner deliberately changes repository variable `FINAM_DRY_RUN` to exact string `false`, then dispatches workflow `Finam Executor — controlled manual run` with mode `LIVE_ONE_MIN_LOT`. Do not change scheduled workflow; it remains pinned to dry-run.
+- **Историческая инструкция, полностью отменена:** не менять `FINAM_DRY_RUN` на `false` и не запускать `Finam Executor — controlled manual run` в режиме `LIVE_ONE_MIN_LOT`. Текущий режим — только read-only research.
 
 
 ## 2026-11-18 — zero-quantity Finam positions fix and validation
@@ -197,7 +210,7 @@
 - Artifact `manual-moex-signals` uploaded for 7 days: run artifact ID `14404369409`.
 - Live-trial guardrails remain: manual workflow choice must be explicitly `LIVE_ONE_MIN_LOT`; read-only audit must pass; at most one new order per workflow run; minimum full exchange lot; maximum 10 open positions; scheduled scanner workflow remains hard-pinned to DRY_RUN. A single manual workflow dispatch is not a continuous all-day service; further executions require separate manual dispatches unless a separately reviewed schedule is configured.
 - No live dispatch was performed by the assistant. The current repository variable `FINAM_DRY_RUN` was not re-read in this checkpoint; the successful run above explicitly used true.
-- Before each live dispatch, independently verify Finam has no unexpected open positions/orders and confirm the instrument's actual minimum lot and available funds. If any order outcome is ambiguous or protection (SL/TP) is not confirmed, stop further runs and reconcile in Finam manually. Never blindly retry an ambiguous order.
+- Исторические указания по подготовке live dispatch не применяются: в рамках текущего исследования не проверять счёт и заявки через account endpoints, не dispatch-ить executor и не отправлять брокерские заявки.
 
 
 ## 2026-11-21 — актуальный handoff и MTF data validation
