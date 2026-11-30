@@ -193,3 +193,11 @@
 - Corporate actions: 56/56 dividend requests OK, 41/41 split requests OK; 207 dividend rows, 7 raw split rows, 6 unique splits, 1 exact TRNFP duplicate removed, 0 undated rows. Добавлена одна запись CNRU от 2026-11-30 (RUB 33.00); она не трактуется как ex-date.
 - 2,184 deposit comparisons остаются `NOT_COMPARABLE`; ни одна цена не корректировалась. Фондовые SMA Trend 10w fold medians на 0.25% one-way cost: +1.61%, +17.23%, +4.37% (третий fold — 11 фондов); это raw-price diagnostics only.
 - Уточнены ограничения исследования и архивные live-инструкции в handoff-документации. Реальная торговля, account/order endpoints и брокерские заявки запрещены.
+
+
+## 2026-11-30 — проверка свежего корпоративного и стратегического пакета PR #255
+- Actions run 46369840487 (run #61) завершился success; все 7 check runs PR #255 завершились success. Артефакт ID 15353224978 проверен локально, SHA-256 `25c23114c1a2080eeaec87d4cb67fe0b7d278ecaa5ab5c00b9e54e86ae27229b`.
+- Universe: 41/44 equities и 15/19 funds квалифицированы; 7 инструментов не набрали 200 недельных баров; исключено 63 неполные недельные свечи.
+- Corporate actions: 56/56 dividend queries и 41/41 split queries OK; 207 dividend rows, 7 raw splits, 6 unique splits после удаления одного точного дубля TRNFP; все 6 split records имеют CONVTYPE_UNKNOWN.
+- 2,184 trailing-metric rows, 6,357 walk-forward rows; все 2,184 deposit comparisons остаются NOT_COMPARABLE. При 0.25% one-way cost SMA Trend 10w по фондам: trailing median CAGR +10.05%; fold medians +1.61%, +17.23%, +4.37% (в третьем fold 11 фондов). Только raw-price diagnostics.
+- Подробный разбор, coverage и ограничения: `research_agent/WEEKLY_RESEARCH_2026-11-30.md`. Никакие цены не корректировались, торговые и executor workflow не запускались этим исследованием.
