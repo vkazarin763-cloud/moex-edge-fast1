@@ -177,3 +177,11 @@
 
 ## 2026-11-21 — Finam mode safety observation
 - Safety CI run 44864354084 reported derived `FINAM_DRY_RUN=live`. No order was sent. Scheduled and standard manual executor workflows hardcode DRY_RUN; two separate manual workflows remain live-capable behind explicit confirmations. Recorded in handoff; no configuration was changed.
+
+
+## 2026-11-30 — подтверждение корпоративных событий и план по классам активов
+- Actions run `46236184524` завершился успешно: 56/56 dividend requests и 41/41 split requests OK; 206 дивидендных строк, 7 сырых split rows, 6 уникальных сплитов после удаления одного точного дубля TRNFP; 0 событий без даты.
+- Квалифицированы 41 акция и 15 фондов; недостаточная недельная история у 3 акций и 4 фондов. В 15 qualified funds Finam dividend endpoint вернул 0 событий; это не доказывает полную историческую полноту выплат.
+- Все 2 184 сравнения с депозитом сохранены как `NOT_COMPARABLE`; ценовая корректировка не выполняется.
+- PR #253 оказался не объединяемым без синхронизации с актуальным main (54 commits ahead / 76 behind). Создана чистая ветка от main; в сборщик добавлены проверки дедупликации и безопасной фильтрации событий.
+- Добавлена дорожная карта отдельных исследовательских этапов для облигаций, фьючерсов и опционов. Реальная торговля и брокерские заявки запрещены.
