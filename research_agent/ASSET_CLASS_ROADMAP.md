@@ -13,7 +13,7 @@ Status: research-only planning document, updated 2026-11-30. Every stage uses re
 - Only after a complete return series is built, compare against synchronized historical RUB deposit rates, matched rollover, tax, fee, spread and slippage assumptions.
 - Keep sequential walk-forward folds, predeclared strategies and multiple cost scenarios. Report per-instrument results, fold consistency, drawdown and sample size; medians alone are not proof of an edge.
 
-**Current evidence:** run 46236184524 completed successfully: 56 qualified instruments, 7 insufficient-history instruments; 206 dividend records, 6 unique split records after removing one exact duplicate; 2,184 deposit comparisons remain `NOT_COMPARABLE`. Fund trend strategies merit further investigation, but raw-price results are not investment evidence.
+**Current evidence:** read-only Actions run [46365860599](https://github.com/vkazarin763-cloud/moex-edge-fast1/actions/runs/46365860599) completed successfully on 2026-11-30. The artifact qualified 41 equities and 15 funds; 3 equities and 4 funds had insufficient history. It excluded 61 incomplete weekly bars. Corporate-action retrieval returned 56/56 dividend queries and 41/41 split queries as `OK`; 207 dividend rows, 7 raw split rows, 6 unique split events after removing one exact duplicate, and 0 undated rows. All 2,184 deposit comparisons remain `NOT_COMPARABLE`. At 0.25% one-way illustrative cost, fund SMA Trend 10w fold medians were +1.61%, +17.23%, and +4.37%; the third fold covered only 11 funds. These remain raw-price diagnostics, not total-return evidence or proof of a tradable edge.
 
 ## Stage 2 — bonds (separate dataset and accounting)
 
