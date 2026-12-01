@@ -42,11 +42,11 @@ class CandidateDividendDateTests(unittest.TestCase):
     def test_pre_transition_record_date_uses_t_plus_2(self):
         result = self.map_dates(
             date(2023, 5, 11),
-            [date(2023, 5, 4), date(2023, 5, 5), date(2023, 5, 10), date(2023, 5, 11), date(2023, 5, 12)],
+            [date(2023, 5, 4), date(2023, 5, 5), date(2023, 5, 8), date(2023, 5, 9), date(2023, 5, 10), date(2023, 5, 11), date(2023, 5, 12)],
         )
         self.assertEqual(result.settlement_lag, 2)
         self.assertEqual(result.candidate_ex_date, date(2023, 5, 10))
-        self.assertEqual(result.candidate_last_buy_date, date(2023, 5, 5))
+        self.assertEqual(result.candidate_last_buy_date, date(2023, 5, 9))
 
     def test_transition_boundary(self):
         self.assertEqual(settlement_lag_for_record_date(date(2023, 7, 28)), 2)
