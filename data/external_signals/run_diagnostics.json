@@ -1,148 +1,144 @@
 {
-  "timestamp_utc": "2026-11-30T16:04:03+00:00",
+  "timestamp_utc": "2026-12-01T09:31:27+00:00",
   "intake": {
-    "rss_items": 581,
+    "rss_items": 589,
     "telegram_items": 0,
-    "total_items": 581,
-    "unparsed_or_ambiguous": 42,
-    "stale": 493,
-    "already_seen": 46,
+    "total_items": 589,
+    "unparsed_or_ambiguous": 46,
+    "stale": 524,
+    "already_seen": 19,
     "undated_items": 0,
     "rejection_reasons": {
-      "no_ticker": 35,
-      "multiple_tickers": 4,
-      "retrospective": 1,
-      "no_direction": 2
+      "no_ticker": 27,
+      "no_direction": 16,
+      "multiple_tickers": 2,
+      "retrospective": 1
     },
     "stale_samples": [
       {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Mon, 30 Nov 2026 10:58:30 +0300",
-        "age_hours": 8.09,
-        "text": "Текущая дивдоходность акций \"Транснефти\" составляет около 13% Всего за 9 месяцев 2026 года выходит 134 руб. на акцию. Годовые выплаты могут быть на уровне 179 рублей..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Mon, 30 Nov 2026 10:50:44 +0300",
-        "age_hours": 8.22,
-        "text": "При текущей цене акции \"Акрона\" не выглядят дешевыми Рыночная стоимость компании примерно в 12,5 раза превышает прибыль за последние 12 месяцев..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Mon, 30 Nov 2026 10:50:21 +0300",
-        "age_hours": 8.23,
-        "text": "«Астра»: девять месяцев обнадеживают, но главное — 4 квартал В прошлогоднем 4 квартале «Астра» заработала почти половину годовой выручки..."
-      },
-      {
-        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-11-29&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Mon, 30 Nov 2026 07:25:04 GMT",
-        "age_hours": 8.65,
-        "text": "Сбережения россиян вырастут на 3,4 трлн в декабре: прогноз ВТБ, ставки по вкладам, накопительные счета - Финансы Mail Сбережения россиян вырастут на 3,4 трлн в декабре: прогноз ВТБ, ставки по вкладам, накопительные счета"
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Mon, 30 Nov 2026 10:06:49 +0300",
-        "age_hours": 8.95,
-        "text": "Убытки у \"Самолета\" вероятны вплоть до 2028 года Основной для компании рынок новостроек в этом году будет слабым..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Mon, 30 Nov 2026 09:47:32 +0300",
-        "age_hours": 9.28,
-        "text": "Возможные сценарии в \"Софтлайне\" Снижения долговой нагрузки будет главным сигналом для дальнейшей оценки эмитента..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Mon, 30 Nov 2026 09:36:04 +0300",
-        "age_hours": 9.47,
-        "text": "В рубле есть риски ослабления на текущей неделе Снижение предложения валюты может привести к попыткам выхода юаня к верхней границе диапазона 12 - 12,5 рублей..."
+        "source": "https://news.google.com/rss/search?q=(%22%D0%9D%D0%BE%D1%80%D0%B8%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BD%D0%B8%D0%BA%D0%B5%D0%BB%D1%8C%22%20OR%20HeadHunter%20OR%20%22%D0%98%D0%BD%D1%82%D0%B5%D1%80%20%D0%A0%D0%90%D0%9E%22%20OR%20%D0%9B%D1%83%D0%BA%D0%BE%D0%B9%D0%BB%20OR%20%D0%9C%D0%9C%D0%9A%20OR%20%22%D0%9C%D0%B0%D1%82%D1%8C%20%D0%B8%20%D0%B4%D0%B8%D1%82%D1%8F%22%20OR%20%22%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%B1%D0%B8%D1%80%D0%B6%D0%B0%22%20OR%20%D0%9C%D0%A2%D0%A1%20OR%20%D0%9D%D0%9B%D0%9C%D0%9A%20OR%20%D0%9D%D0%BE%D0%B2%D0%B0%D1%82%D1%8D%D0%BA%20OR%20%D0%9E%D0%B7%D0%BE%D0%BD)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-11-30&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Mon, 30 Nov 2026 23:46:05 GMT",
+        "age_hours": 9.76,
+        "text": "Итоги III квартала. Почему рынок спокойно встретил убыток Интер РАО и чем удивили Ozon, Промомед и банки - Smart-Lab Итоги III квартала. Почему рынок спокойно встретил убыток Интер РАО и чем удивили Ozon, Промомед и банк"
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Mon, 30 Nov 2026 09:34:00 +0300",
-        "age_hours": 9.5,
-        "text": "Рынок затаился, ситуация непредсказуемая Новостной фон очень противоречивый..."
+        "published_at": "Mon, 30 Nov 2026 22:29:38 +0300",
+        "age_hours": 14.03,
+        "text": "Путин подписал закон о федеральном бюджете России с дефицитом 2,2% ВВП в 2027 году В 2028-2029 годах дефицит запланирован по 1,9% ВВП..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Mon, 30 Nov 2026 20:56:18 +0300",
+        "age_hours": 15.59,
+        "text": "Объем средств в российской пенсионной системе превысил 10 трлн рублей Совокупный портфель пенсионных средств за год вырос почти на 15%..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Mon, 30 Nov 2026 20:37:23 +0300",
+        "age_hours": 15.9,
+        "text": "Подписан закон о введении с 2027 года налога на сверхдоходы горно-металлургических компаний Ставка налога на сверхдоходы составит 30%, а для золота - 20%..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Mon, 30 Nov 2026 20:25:47 +0300",
+        "age_hours": 16.09,
+        "text": "Сложный финал ноября Разнонаправленные драйверы и общий негатив на российском рынке..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Mon, 30 Nov 2026 20:17:23 +0300",
+        "age_hours": 16.23,
+        "text": "Подписан закон, расширяющий льготы по НДПИ для ряда нефтяных и газовых проектов Документ, в том числе, продлевает нулевую ставку НДПИ для проектов по сжижению газа на Ямале до конца 2029 года..."
+      },
+      {
+        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-11-30&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Mon, 30 Nov 2026 17:11:40 GMT",
+        "age_hours": 16.33,
+        "text": "Госпомощь \"Яндексу\" и ВК - поддержка или преждевременная эйфория - Финам Госпомощь \"Яндексу\" и ВК - поддержка или преждевременная эйфория Финам"
+      },
+      {
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Mon, 30 Nov 2026 20:11:36 +0300",
+        "age_hours": 16.33,
+        "text": "Путин подписал закон о включении пассивных доходов в основную налоговую базу по НДФЛ Для пассивных доходов вводятся ставки НДФЛ в диапазоне от 13% до 22% по общей прогрессивной шкале вместо нынешних ставок в 13-15%..."
       },
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Mon, 30 Nov 2026 09:32:33 +0300",
-        "age_hours": 9.52,
-        "text": "Инвесторы переоценивают портфели госбумаг к концу года Ожидания размещения флоатеров в декабре поддержали сегмент ОФЗ-ПД..."
+        "published_at": "Mon, 30 Nov 2026 20:07:31 +0300",
+        "age_hours": 16.4,
+        "text": "Госпомощь \"Яндексу\" и ВК - поддержка или преждевременная эйфория Поддержка от государства - еще не повод переоценивать акции..."
       },
       {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Mon, 30 Nov 2026 09:20:29 +0300",
-        "age_hours": 9.73,
-        "text": "Для России пауза в пересмотре квот ОПЕК — позитив Наращивать добычу сейчас сложно, а ценовая война ударила бы по бюджету..."
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Mon, 30 Nov 2026 19:40:47 +0300",
+        "age_hours": 16.84,
+        "text": "«Циан» вечером в лидерах падения, а «ВК» и «Русагро» растут против рынка Индекс МосБиржи теряет более 1%..."
       }
     ],
     "rejection_samples": [
       {
         "reason": "no_ticker",
-        "text": "Популярность кредитов наличными в России снижается При этом в 1 полугодии 2026 года общее число заемщиков по кредитам и займам увеличилось на 0,5 млн человек...",
-        "published_at": "Mon, 30 Nov 2026 18:57:48 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "multiple_tickers",
-        "text": "VK и Яндекс могут получить поддержку, Циан падает на разочарованиях🔥 Акции и инвестиции - Smart-Lab VK и Яндекс могут получить поддержку, Циан падает на разочарованиях🔥 Акции и инвестиции Smart-Lab",
-        "published_at": "Mon, 30 Nov 2026 15:52:35 GMT",
-        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-11-29&hl=ru&gl=RU&ceid=RU:ru"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "По данным ЦБ, инфляция в октябре с поправкой на сезонность ускорилась до 11,4% Наибольший вклад в ускорение роста цен внесли разовые факторы...",
-        "published_at": "Mon, 30 Nov 2026 18:51:36 +0300",
+        "text": "Акционеры \"Самолета\" решили не выплачивать дивиденды-2025 За это решение проголосовало 98,84% акционеров...",
+        "published_at": "Tue, 01 Dec 2026 12:22:55 +0300",
         "source": "https://www.finam.ru/analysis/conews/rsspoint/"
       },
       {
         "reason": "no_ticker",
-        "text": "Российский рынок проторговывает новый боковой диапазон Американский рынок демонстрирует неустойчивую динамику...",
-        "published_at": "Mon, 30 Nov 2026 18:46:03 +0300",
+        "text": "На долговой рынок выходит новый игрок Дебютный выпуск облигаций ГК «Цифровые привычки»...",
+        "published_at": "Tue, 01 Dec 2026 12:11:32 +0300",
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
       },
       {
         "reason": "no_ticker",
-        "text": "Путин подписал закон, увеличивающий страховку по длинным вкладам до 2 млн рублей Изменения будут действовать с 1 января...",
-        "published_at": "Mon, 30 Nov 2026 18:41:24 +0300",
+        "text": "Набиуллина заявила о потенциале роста фондового рынка России в 2-3 раза По ее мнению, фондовый рынок России будет играть более существенную роль даже в банкоцентричной модели...",
+        "published_at": "Tue, 01 Dec 2026 12:00:28 +0300",
         "source": "https://www.finam.ru/analysis/conews/rsspoint/"
       },
       {
         "reason": "no_ticker",
-        "text": "Фондовый рынок завершил финальный день ноября падением Завтра индекс МосБиржи может двигаться в диапазоне 2300-2400 пунктов...",
-        "published_at": "Mon, 30 Nov 2026 18:28:08 +0300",
+        "text": "Мировые рынки восстанавливаются после ноябрьской коррекции Российский фондовый рынок во вторник демонстрирует умеренно негативную динамику...",
+        "published_at": "Tue, 01 Dec 2026 11:57:31 +0300",
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
       },
       {
         "reason": "no_ticker",
-        "text": "Рубль перешел к снижению и обновил двухнедельный минимум Давление на курс оказывает завершение налогового периода экспортеров...",
-        "published_at": "Mon, 30 Nov 2026 18:19:46 +0300",
+        "text": "Сырьевые рынки. Иран делает ход В золоте возможен разворот...",
+        "published_at": "Tue, 01 Dec 2026 11:50:59 +0300",
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
+      },
+      {
+        "reason": "no_direction",
+        "text": "⛴ Совкомфлот: прибыль растет, но адекватна ли оценка? - Smart-Lab ⛴ Совкомфлот: прибыль растет, но адекватна ли оценка? Smart-Lab"
+      },
+      {
+        "reason": "no_direction",
+        "text": "«ВТБ лизинг»: объем нового бизнеса в лизинге оборудования вырастет на 7–8% - Ведомости «ВТБ лизинг»: объем нового бизнеса в лизинге оборудования вырастет на 7–8% Ведомости"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Индекс доллара по итогам ноября вырос на 2,4% Это четвертый месячный рост подряд...",
+        "published_at": "Tue, 01 Dec 2026 11:39:51 +0300",
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
       },
       {
         "reason": "no_ticker",
-        "text": "ЦБ повысил официальный курс доллара на 1 декабря до 82,3692 рубля Курс евро снижен до 90,2519 рубля...",
-        "published_at": "Mon, 30 Nov 2026 18:09:33 +0300",
+        "text": "ЦБ допустил размещение акций НСПК на бирже По словам Набиуллиной, Банк России видит интерес инвесторов к рынку IPO...",
+        "published_at": "Tue, 01 Dec 2026 11:34:29 +0300",
         "source": "https://www.finam.ru/analysis/conews/rsspoint/"
       },
       {
-        "reason": "multiple_tickers",
-        "text": "\"Газпром нефть\" и \"Транснефть\" – считаем дивиденды - Финам \"Газпром нефть\" и \"Транснефть\" – считаем дивиденды Финам",
-        "published_at": "Mon, 30 Nov 2026 14:55:00 GMT",
-        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-11-29&hl=ru&gl=RU&ceid=RU:ru"
-      },
-      {
         "reason": "no_ticker",
-        "text": "Контейнерный рынок России по итогам 10 месяцев вырос на 7% Показатель достиг 6,5 млн TEU (двадцатифутовых контейнеров)...",
-        "published_at": "Mon, 30 Nov 2026 17:54:22 +0300",
+        "text": "Силуанов подтвердил планы Минфина сократить программу заимствований на 2026 год Силуанов заявил, что дефицит бюджета и размещения ОФЗ для финансирования дефицита бюджета влияют на ставки в экономике...",
+        "published_at": "Tue, 01 Dec 2026 11:14:42 +0300",
         "source": "https://www.finam.ru/analysis/conews/rsspoint/"
       }
     ]
   },
   "classification": {
-    "attempts": 2,
+    "attempts": 4,
     "inferred_long_short": 0,
-    "abstentions": 2,
+    "abstentions": 4,
     "errors": 0,
     "max_attempts_per_run": 4
   },
@@ -151,22 +147,22 @@
     "model": "openai/gpt-oss-20b",
     "api_key_present": true,
     "api_key_prefix_looks_like_groq": true,
-    "attempts": 2,
-    "successes": 2,
+    "attempts": 4,
+    "successes": 4,
     "errors": [],
     "by_purpose": {
       "classification": {
-        "attempts": 2,
-        "successes": 2,
+        "attempts": 4,
+        "successes": 4,
         "errors": 0
       }
     }
   },
   "processing": {
-    "candidates": 2,
+    "candidates": 0,
     "specialist_reviews_completed": 0,
-    "rejected_pending": 0,
-    "stale_pending": 0,
+    "rejected_pending": 2,
+    "stale_pending": 2,
     "undated_pending": 0,
     "open_paper_positions": 0,
     "live_orders_enabled": false
