@@ -248,3 +248,13 @@
 - Confirmed virtual entries use MOEX ISS LAST. Virtual exits use completed H1 candles, 3% stop / 5% target, stop-first on intrabar ambiguity, 0.26 percentage-point round-trip cost. At most one open virtual position per ticker.
 - Persistent data: `data/external_signals/{sources.json,state.json,inbox.jsonl,reviews.jsonl,paper_trades.json}`. Workflow requires `GROQ_API_KEY` and reuses `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID`.
 - No Finam account, order endpoint or real execution is called. The new workflow has not been manually dispatched; no runtime result is claimed.
+
+
+## Исследовательский контроль — 2026-12-02
+
+- Единственный открытый PR на момент проверки: [#257 — candidate-only dividend ex-date mapping](https://github.com/vkazarin763-cloud/moex-edge-fast1/pull/257), head `3e102b05bb257ee2ac48d7d7d33f5a472efc83f3`. PR открыт, mergeable; не объединён.
+- Для этого SHA проверены 4 workflow runs: Research Agent Safety Tests, Finam AI Screener MCP Probe (read-only), Manual Groq Fallback Routing Check (offline), Finam Executor Safety Tests — все завершились success. В unit-tests job проверены compile и research unit tests.
+- Helper `research_agent/dividend_ex_date.py` остаётся candidate-only и не подключён к OHLCV. Он требует явно заявленный полный проверенный календарь; тесты не подтверждают полноту календаря для всех 207 эмитентских событий.
+- Блокер Stage 1: отсутствует в репозитории импортированный и проверенный полный календарь торговых сессий на весь период событий, а также эмитентская сверка дат и шести коэффициентов сплитов. Для фондов нулевой Finam feed и снимок правил ЦБ на 2026-09-30 не доказывают историческую неизменность условий. Поэтому ценовые ряды не корректировать, сравнение с депозитом оставить `NOT_COMPARABLE`.
+- Последние Actions на main включают AI Virtual Agent и торговые workflow; это не исследовательские batch. В рамках research не запускать их, не использовать их результат и не обращаться к account/order/SLTP endpoints.
+- Следующее безопасное действие: получить разрешённый полный календарь MOEX из подтверждённого источника и построить issuer-event reconciliation dataset; до этого не продвигать raw-price лидеров к total-return ranking.
