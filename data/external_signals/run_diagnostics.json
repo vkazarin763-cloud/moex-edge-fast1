@@ -1,140 +1,146 @@
 {
-  "timestamp_utc": "2026-12-02T15:13:42+00:00",
+  "timestamp_utc": "2026-12-02T17:49:42+00:00",
   "intake": {
-    "rss_items": 616,
+    "rss_items": 543,
     "telegram_items": 0,
-    "total_items": 616,
-    "unparsed_or_ambiguous": 44,
-    "stale": 516,
-    "already_seen": 56,
+    "total_items": 543,
+    "unparsed_or_ambiguous": 33,
+    "stale": 446,
+    "already_seen": 64,
     "undated_items": 0,
     "rejection_reasons": {
-      "no_direction": 15,
-      "no_ticker": 26,
-      "multiple_tickers": 3
+      "no_ticker": 28,
+      "no_direction": 4,
+      "multiple_tickers": 1
     },
     "stale_samples": [
       {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Wed, 02 Dec 2026 10:10:08 +0300",
-        "age_hours": 8.06,
-        "text": "Акционеры «ИКС 5» утвердили дивиденды в 204 рубля на акцию по итогам 9 месяцев Реестр для получения дивидендов закроется 11 декабря..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Wed, 02 Dec 2026 09:57:15 +0300",
+        "source": "https://news.google.com/rss/search?q=(%D0%A4%D0%BE%D1%81%D0%90%D0%B3%D1%80%D0%BE%20OR%20%D0%9F%D0%BE%D0%BB%D1%8E%D1%81%20OR%20%22Positive%20Technologies%22%20OR%20%D0%A0%D1%83%D1%81%D0%B0%D0%B3%D1%80%D0%BE%20OR%20%22%D0%A0%D0%B5%D0%BD%D0%B5%D1%81%D1%81%D0%B0%D0%BD%D1%81%20%D1%81%D1%82%D1%80%D0%B0%D1%85%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%22%20OR%20%D0%A0%D0%BE%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A0%D0%BE%D1%81%D1%82%D0%B5%D0%BB%D0%B5%D0%BA%D0%BE%D0%BC%20OR%20%D0%A0%D1%83%D1%81%D0%B0%D0%BB%20OR%20%D0%A1%D0%B1%D0%B5%D1%80%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A1%D1%83%D1%80%D0%B3%D1%83%D1%82%D0%BD%D0%B5%D1%84%D1%82%D0%B5%D0%B3%D0%B0%D0%B7%22)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-01&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Wed, 02 Dec 2026 09:33:15 GMT",
         "age_hours": 8.27,
-        "text": "Великобритания расширила санкции против России Под ограничения попали еще 17 физических и юридических лиц..."
+        "text": "❗️❗️Роснефть – прибыль выросла, но дивиденды пока скромные! - Smart-Lab ❗️❗️Роснефть – прибыль выросла, но дивиденды пока скромные! Smart-Lab"
       },
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Wed, 02 Dec 2026 09:49:04 +0300",
-        "age_hours": 8.41,
-        "text": "Пока явно позитивных триггеров для роста рынка ОФЗ нет Основная надежда инвесторов на переоценку рынка в преддверии закрытия года..."
+        "published_at": "Wed, 02 Dec 2026 12:19:27 +0300",
+        "age_hours": 8.5,
+        "text": "Мировые фондовые рынки демонстрируют положительную динамику Аналитики отмечают, что потенциал роста прибыли американских компаний за счет внедрения технологий ИИ еще практически не учтен в текущих котировках..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Wed, 02 Dec 2026 12:02:23 +0300",
+        "age_hours": 8.79,
+        "text": "Риски снижения сохраняются Совокупность технических сигналов указывает на продолжение коррекции..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Wed, 02 Dec 2026 11:54:51 +0300",
+        "age_hours": 8.91,
+        "text": "Акционеры «ИНГРАДа» утвердили реорганизацию в форме присоединения «Осеннего квартала» Уставный капитал «ИНГРАДа» в результате реорганизации не изменится и составит 41,22 млрд рублей..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Wed, 02 Dec 2026 11:51:33 +0300",
+        "age_hours": 8.97,
+        "text": "Рынок алюминия переходит от дефицитного к сбалансированному Завод Al Taweelah в Абу-Даби планирует полностью возобновить производство в I квартале 2027 года..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Wed, 02 Dec 2026 11:44:51 +0300",
+        "age_hours": 9.08,
+        "text": "Сырьевые рынки. Опасения нарастают Вероятность перехода эскалации на Ближнем Востоке в очередную горячую фазу является достаточно высокой..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Wed, 02 Dec 2026 11:41:00 +0300",
+        "age_hours": 9.14,
+        "text": "Индекс доллара продолжает подъем Новых поводов для дальнейшего укрепления доллара не появилось..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Wed, 02 Dec 2026 11:29:28 +0300",
+        "age_hours": 9.34,
+        "text": "Инфляция с двумя лицами Регулятору есть за что зацепиться в пользу оптимизма, но расслабляться ему пока рано..."
       },
       {
         "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-01&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Wed, 02 Dec 2026 06:47:05 GMT",
-        "age_hours": 8.44,
-        "text": "Прогноз на матч Автодор – Зенит 5 декабря 2026, Единая лига ВТБ: ставка и коэффициенты - Ironwin Прогноз на матч Автодор – Зенит 5 декабря 2026, Единая лига ВТБ: ставка и коэффициенты Ironwin"
+        "published_at": "Wed, 02 Dec 2026 08:19:43 GMT",
+        "age_hours": 9.5,
+        "text": "Финпоказатели Газпрома будут улучшены в 2027 году и компания сможет заплатить дивиденды — Степан Сумин, ВТБ Мои Инвестиции — Инвестиционный форум ВТБ «РОССИЯ ЗОВЕТ!» - Smart-Lab Финпоказатели Газпрома будут улучшены в 20"
       },
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Wed, 02 Dec 2026 09:41:44 +0300",
-        "age_hours": 8.53,
-        "text": "Улучшение финпоказателей \"Башнефти\" повышает ожидания дивидендных выплат по итогам 2026 годов Прибыль компании только за 3 квартал могла в 1,5 раза превысить результат за весь 2025 г...."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Wed, 02 Dec 2026 09:35:11 +0300",
-        "age_hours": 8.64,
-        "text": "Для сдерживания инфляции правительству надо добиться исполнения бюджета в рамках плана Тогда и ставку получится снижать пониже..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Wed, 02 Dec 2026 09:33:50 +0300",
-        "age_hours": 8.66,
-        "text": "ЦМАКП сообщил о падении капвложений в России в 3 квартале на 1,4% Главным сдерживающим фактором аналитики ЦМАКП называют высокие реальные процентные ставки..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Wed, 02 Dec 2026 09:27:29 +0300",
-        "age_hours": 8.77,
-        "text": "Целевым диапазоном по юаню в ближайшие сессии может выступить район 12,3 - 12,8 рубля Есть риски дальнейшего снижения рубля на фоне пониженного предложения иностранной валюты..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Wed, 02 Dec 2026 09:26:19 +0300",
-        "age_hours": 8.79,
-        "text": "Новак заявил о контроле ситуации с топливоснабжением в России Новак поручил принимать решения по вопросам бесперебойного топливообеспечения в минимальные сроки..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Wed, 02 Dec 2026 09:23:57 +0300",
-        "age_hours": 8.83,
-        "text": "У ФРС США появился еще один повод повысить ставку Объем увольнений на рынке труда США оставался на крайне низких уровнях, что в пользу дальнейшего ужесточения денежно-кредитной политики ФРС..."
+        "published_at": "Wed, 02 Dec 2026 11:19:00 +0300",
+        "age_hours": 9.51,
+        "text": "Топ-10 активов портфеля с защитной стратегией Он показал себя лучше индекса Мосбиржи за последние 2 года..."
       }
     ],
     "rejection_samples": [
       {
-        "reason": "no_direction",
-        "text": "🛢 Транснефть (TRNFP) | Выручка держится, а прибыль - падает. - Smart-Lab 🛢 Транснефть (TRNFP) | Выручка держится, а прибыль - падает. Smart-Lab"
-      },
-      {
-        "reason": "no_direction",
-        "text": "Яндекс выпустит устройство Маяк — для навигации при сбоях GPS - rb.ru Яндекс выпустит устройство Маяк — для навигации при сбоях GPS rb.ru"
-      },
-      {
         "reason": "no_ticker",
-        "text": "ЦБ практически неизменным оставил официальный курс доллара на 3 декабря Курс евро вырос до 90,5746 рубля...",
-        "published_at": "Wed, 02 Dec 2026 17:42:16 +0300",
+        "text": "Частные компании в 2026 году вложили в геологоразведку в России более 400 млрд рублей С начала 2026 года в стране было открыто 270 месторождений...",
+        "published_at": "Wed, 02 Dec 2026 20:42:56 +0300",
         "source": "https://www.finam.ru/analysis/conews/rsspoint/"
       },
       {
         "reason": "no_ticker",
-        "text": "Средняя цена нефти Urals для расчета налогов в ноябре упала на 30%, до $70,82 за баррель В октябре показатель составлял $101,46 за баррель...",
-        "published_at": "Wed, 02 Dec 2026 17:42:00 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "no_direction",
-        "text": "Аналитика МТС: перед Чёрной пятницей мошенники позвонили жителям Московского региона более 22 миллионов раз - ICT-Online.ru Аналитика МТС: перед Чёрной пятницей мошенники позвонили жителям Московского региона более 22 миллионов раз ICT-Online.ru"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Ожидаем чистую прибыль Мосбиржи за 2026 год в размере 69,3 млрд руб. (RoE 25%) и дивиденды 22,8 руб. на акцию (14% к текущей цене) — Ренессанс Капитал - Smart-Lab Ожидаем чистую прибыль Мосбиржи за 2026 год в размере 69,3 млрд руб. (RoE 25%) и дивиденды 22,8 руб. на акцию (14% к ",
-        "published_at": "Wed, 02 Dec 2026 14:29:14 GMT",
+        "text": "💡 Сектор электроэнергетики – Подробный обзор 3 квартала - Smart-Lab 💡 Сектор электроэнергетики – Подробный обзор 3 квартала Smart-Lab",
+        "published_at": "Wed, 02 Dec 2026 17:22:09 GMT",
         "source": "https://news.google.com/rss/search?q=(%22%D0%9D%D0%BE%D1%80%D0%B8%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BD%D0%B8%D0%BA%D0%B5%D0%BB%D1%8C%22%20OR%20HeadHunter%20OR%20%22%D0%98%D0%BD%D1%82%D0%B5%D1%80%20%D0%A0%D0%90%D0%9E%22%20OR%20%D0%9B%D1%83%D0%BA%D0%BE%D0%B9%D0%BB%20OR%20%D0%9C%D0%9C%D0%9A%20OR%20%22%D0%9C%D0%B0%D1%82%D1%8C%20%D0%B8%20%D0%B4%D0%B8%D1%82%D1%8F%22%20OR%20%22%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%B1%D0%B8%D1%80%D0%B6%D0%B0%22%20OR%20%D0%9C%D0%A2%D0%A1%20OR%20%D0%9D%D0%9B%D0%9C%D0%9A%20OR%20%D0%9D%D0%BE%D0%B2%D0%B0%D1%82%D1%8D%D0%BA%20OR%20%D0%9E%D0%B7%D0%BE%D0%BD)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-01&hl=ru&gl=RU&ceid=RU:ru"
       },
       {
-        "reason": "no_direction",
-        "text": "\"Транснефть\" — выручка держится, а прибыль — падает Бумага стала интереснее после летней коррекции..."
-      },
-      {
         "reason": "no_ticker",
-        "text": "Банк России проведет аукционы РЕПО на срок 1 месяц Соответствующие аукционы запланированы на 7 декабря 2026 года и 11 января 2027 года...",
-        "published_at": "Wed, 02 Dec 2026 16:21:22 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Флоатер или индексируемый номинал: что выгоднее? Доход инвестора устроен по-разному...",
-        "published_at": "Wed, 02 Dec 2026 16:09:20 +0300",
+        "text": "АПРИ снова падает. В чем причина По обслуживанию долга пока что все спокойно...",
+        "published_at": "Wed, 02 Dec 2026 20:02:03 +0300",
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
       },
       {
         "reason": "no_ticker",
-        "text": "Почему ОФЗ всё еще дешевы Сказать, что рынок поверил в повышение ставки, нельзя...",
-        "published_at": "Wed, 02 Dec 2026 15:51:57 +0300",
+        "text": "Аутсайдером дня на рынке стали акции «Делимобиля», в лидерах ЛСР и «ВК» Российский рынок вечером продолжает рост после выхода данных по инфляции...",
+        "published_at": "Wed, 02 Dec 2026 19:45:52 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+      },
+      {
+        "reason": "no_direction",
+        "text": "Путин разрешил \"ЛУКОЙЛу\" выкупить свою долю в КТК Российская компания заберет свои 12,5%..."
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Бензин и дизель дорожают в большинстве регионов России В Москве и Петербурге бензин подорожал на 0,4% и 0,2% соответственно...",
+        "published_at": "Wed, 02 Dec 2026 19:19:26 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Годовая инфляция в России ускорилась до 7,26% За неделю с 24 по 30 ноября 2026 года инфляция в России составила 0,19%...",
+        "published_at": "Wed, 02 Dec 2026 19:16:35 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Российский рынок акций закрывает торги ростом Поддержку рынку оказывает продолжающийся рост цен на нефть...",
+        "published_at": "Wed, 02 Dec 2026 19:14:37 +0300",
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "В России снова зафиксирована инфляция За последнюю неделю ноября цены выросли на 0,19%...",
+        "published_at": "Wed, 02 Dec 2026 19:07:52 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Индекс МосБиржи снова вернулся на уровень выше 2300 пунктов Надолго ли – есть сомнения...",
+        "published_at": "Wed, 02 Dec 2026 18:41:55 +0300",
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
       }
     ]
   },
   "classification": {
     "attempts": 4,
-    "inferred_long_short": 0,
-    "abstentions": 2,
-    "errors": 2,
+    "inferred_long_short": 1,
+    "abstentions": 3,
+    "errors": 0,
     "max_attempts_per_run": 4
   },
   "groq": {
@@ -143,27 +149,18 @@
     "api_key_present": true,
     "api_key_prefix_looks_like_groq": true,
     "attempts": 4,
-    "successes": 2,
-    "errors": [
-      {
-        "purpose": "classification",
-        "error": "RuntimeError: Groq HTTP 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
-      },
-      {
-        "purpose": "classification",
-        "error": "RuntimeError: Groq HTTP 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}"
-      }
-    ],
+    "successes": 4,
+    "errors": [],
     "by_purpose": {
       "classification": {
         "attempts": 4,
-        "successes": 2,
-        "errors": 2
+        "successes": 4,
+        "errors": 0
       }
     }
   },
   "processing": {
-    "candidates": 0,
+    "candidates": 1,
     "specialist_reviews_completed": 0,
     "rejected_pending": 0,
     "stale_pending": 0,
