@@ -1,5 +1,14 @@
 # MOEX EDGE — контекст проекта
 
+## Актуальное состояние Actions — 2026-12-03
+- Репозиторий работает в режиме research-only; автоматический legacy workflow `moex-edge-fast.yml` отключён: расписание удалено, job заблокирован `if: false`. Не запускать его и не снимать блокировку.
+- Автоматические futures workflows `futures-scan.yml` и `moex-futures-simple-signals.yml` приостановлены, поскольку фьючерсы отложены; ручной запуск read-only сканеров сохранён.
+- `moex-fund-weekly-paper.yml` заблокирован: он обращается к account-scoped Finam permissions. Не снимать блокировку без изменения read-only политики.
+- `moex-agent-v1-paper.yml` больше не запускается на каждый push в main; сохранён его плановый paper-цикл.
+- Сохранены: AI Virtual Agent (виртуальный режим), External Signals AI Review and Paper Trader (paper-only), Simple MOEX Options Signals (read-only), Research PR Watch, Price Forecast collector, Multi-Timeframe candles, Autonomous Research, Corporate Action Audit и weekly paper research, если они не используют брокерские account/order endpoints.
+- Последние изменения workflow проверены повторным чтением файлов из main. Эти изменения не являются доказательством прибыльности стратегий и не затрагивают Finam live-флаги или секреты.
+
+
 ## Актуальные ограничения и состояние исследования — 2026-11-30 (после Actions run 46369840487)
 
 - **Только read-only research.** Не запускать live-workflow или executor, не менять DRY_RUN/LIVE, не отправлять брокерские заявки и не вызывать account/order/SLTP endpoints. Допустимы только разрешённые read-only market-data и research endpoints. Этот запрет имеет приоритет над всеми историческими разделами ниже.
