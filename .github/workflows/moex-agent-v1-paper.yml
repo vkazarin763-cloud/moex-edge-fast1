@@ -2,8 +2,6 @@ name: MOEX Agent V1 Paper
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "5 4-15 * * 1-5"
 
 permissions:
   contents: read
