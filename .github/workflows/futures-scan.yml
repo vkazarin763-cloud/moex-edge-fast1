@@ -2,9 +2,6 @@ name: MOEX Futures Signal Scan
 
 on:
   workflow_dispatch:
-  schedule:
-    # Hourly on MOEX business days; scanner is read-only and publishes a CSV artifact.
-    - cron: "0 4-20 * * 1-5"
 
 permissions:
   contents: read
