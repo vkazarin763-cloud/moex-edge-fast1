@@ -201,3 +201,10 @@
 - Corporate actions: 56/56 dividend queries и 41/41 split queries OK; 207 dividend rows, 7 raw splits, 6 unique splits после удаления одного точного дубля TRNFP; все 6 split records имеют CONVTYPE_UNKNOWN.
 - 2,184 trailing-metric rows, 6,357 walk-forward rows; все 2,184 deposit comparisons остаются NOT_COMPARABLE. При 0.25% one-way cost SMA Trend 10w по фондам: trailing median CAGR +10.05%; fold medians +1.61%, +17.23%, +4.37% (в третьем fold 11 фондов). Только raw-price diagnostics.
 - Подробный разбор, coverage и ограничения: `research_agent/WEEKLY_RESEARCH_2026-11-30.md`. Никакие цены не корректировались, торговые и executor workflow не запускались этим исследованием.
+
+## 2026-12-03 — очистка автоматических Actions и соблюдение research-only режима
+- Отключено расписание legacy `MOEX EDGE FAST (Hourly Trading)`; job дополнительно заблокирован условием `if: false`, поскольку workflow вызывает `finam_executor.py` и Finam account/order контур. Live-флаги и секреты не менялись.
+- Приостановлены автоматические расписания двух futures-сканеров (`futures-scan.yml` и `moex-futures-simple-signals.yml`): фьючерсы остаются отложенными. Ручной read-only запуск сохранён.
+- Отключены автоматические и push-триггеры `moex-fund-weekly-paper.yml`; его job заблокирован, поскольку сценарий запрашивает account-scoped Finam permissions, что не соответствует текущей read-only директиве.
+- Удалён push-триггер у экспериментального `moex-agent-v1-paper.yml`, чтобы каждый коммит в main не запускал отдельный paper-cycle; плановый paper-запуск и ручной запуск сохранены.
+- Оставлены активными необходимые paper/research-процессы и мониторинг PR. Реальные брокерские заявки не отправлялись. Все изменения — только конфигурация GitHub Actions.
