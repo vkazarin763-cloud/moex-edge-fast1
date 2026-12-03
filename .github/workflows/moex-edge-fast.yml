@@ -10,13 +10,10 @@ concurrency:
 
 on:
   workflow_dispatch:
-  schedule:
-    # Signal scanning may continue, but live broker execution is disabled below.
-    - cron: "0 4-20 * * 1-5"
-    - cron: "0 7-16 * * 6,0"
 
 jobs:
   scan_and_execute:
+    if: false # Disabled: legacy workflow invokes Finam account/executor endpoints; research-only policy.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
