@@ -50,3 +50,12 @@ Use a cash-flow total-return calculation with reinvestment assumptions stated. C
 ## Cross-stage promotion gate
 
 A strategy may move from exploration to a candidate report only when its data lineage, cash-flow treatment, costs, no-lookahead tests, out-of-sample folds and reproducibility are documented. Passing research gates does not authorize live trading.
+
+
+## Control update — 2026-12-03
+
+PR #257 adds a candidate-only settlement-calendar mapper and remains open. Its head SHA `3e102b05bb257ee2ac48d7d7d33f5a472efc83f3` has four successful workflow runs, including the isolated research compile/unit-test job. Current GitHub PR metadata reports `mergeable=false`; do not merge until the base/merge conflict is reconciled. This validates the helper's tested examples only; it does not validate a complete historical exchange calendar or all 207 issuer events.
+
+**Stage 1 remains blocked from total-return promotion.** The repository does not yet contain a complete verified MOEX session calendar covering the event history, issuer-level ex/last-buy-date evidence for all dividend rows, independently verified split ratios, or full-period fund rule/distribution evidence. Do not apply corporate actions to OHLCV. Keep every deposit comparison `NOT_COMPARABLE`.
+
+MOEX publishes an official trading-calendar web page with year navigation and an archive: https://www.moex.com/en/tradingcalendar/ and https://www.moex.com/s3346. MOEX's separate machine-readable calendar documentation describes ISS calendar tables, while the 2024 service-testing notice says access was provided after registration/login; public full-history machine-readable access has not been verified. See https://www.moex.com/n68609. The next permitted task is to verify an authorized export/API path and version the exact calendar data with retrieval date, then reconcile each issuer event with source URL/document, publication date, record date, candidate date, verified date, amount, currency, and review status. Do not treat a candidate calendar calculation as issuer confirmation.
