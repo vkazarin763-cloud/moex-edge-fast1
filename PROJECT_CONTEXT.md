@@ -4,7 +4,7 @@
 - Репозиторий работает в режиме research-only; автоматический legacy workflow `moex-edge-fast.yml` отключён: расписание удалено, job заблокирован `if: false`. Не запускать его и не снимать блокировку.
 - Автоматические futures workflows `futures-scan.yml` и `moex-futures-simple-signals.yml` приостановлены, поскольку фьючерсы отложены; ручной запуск read-only сканеров сохранён.
 - `moex-fund-weekly-paper.yml` заблокирован: он обращается к account-scoped Finam permissions. Не снимать блокировку без изменения read-only политики.
-- `moex-agent-v1-paper.yml` больше не запускается на каждый push в main; сохранён его плановый paper-цикл.
+- `moex-agent-v1-paper.yml` переведён на ручной запуск: расписание удалено, push-триггера нет. Workflow не запускать даже вручную до проверки полного исходного кода upstream: команда `live --once` требует отдельной проверки на отсутствие брокерских вызовов.
 - Сохранены: AI Virtual Agent (виртуальный режим), External Signals AI Review and Paper Trader (paper-only), Simple MOEX Options Signals (read-only), Research PR Watch, Price Forecast collector, Multi-Timeframe candles, Autonomous Research, Corporate Action Audit и weekly paper research, если они не используют брокерские account/order endpoints.
 - Последние изменения workflow проверены повторным чтением файлов из main. Эти изменения не являются доказательством прибыльности стратегий и не затрагивают Finam live-флаги или секреты.
 
