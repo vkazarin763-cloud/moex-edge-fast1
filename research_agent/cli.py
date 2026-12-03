@@ -18,7 +18,7 @@ from .independent_validator import validate_research_report
 from .experiment_lab import run_experiment_lab
 from .strategy_registry import build_strategy_registry
 from .session_mapping import (
-    earliest_session_date, latest_completed_session_date,
+    SessionMappingError, earliest_session_date, latest_completed_session_date,
     build_trading_day_candles, reconcile_session_candles,
     combine_morning_main_history_records,
 )
@@ -92,7 +92,8 @@ def run_universe(
                     legacy_history_errors[ticker] = str(alias_exc)
 
     effective_till = latest_completed_session_date(
-        history_records_by_ticker, calendar_date_ceiling
+        history_records_by_ticker, calendar_date_ceiling,
+        history_errors=history_errors,
     ).isoformat()
     effective_from = earliest_session_date(
         history_records_by_ticker, fetch_from, effective_till
@@ -438,7 +439,26 @@ def main() -> int:
     )
     args = parser.parse_args()
     tickers = [item.strip().upper() for item in args.tickers.split(",") if item.strip()]
-    report = run_universe(args.date_from, args.date_till, tickers, run_experiment_lab_enabled=args.run_experiment_lab)
+    try:
+        report = run_universe(
+            args.date_from, args.date_till, tickers,
+            run_experiment_lab_enabled=args.run_experiment_lab,
+        )
+    except SessionMappingError as exc:
+        diagnostic_path = Path(args.output).with_name("research_diagnostic.json")
+        diagnostic = {
+            "status": "BLOCKED_NO_COMPLETED_TQBR_HISTORY",
+            "error": str(exc),
+            "diagnostics": exc.diagnostics,
+            "research_report_written": False,
+            "price_adjustment_performed": False,
+            "deposit_comparison": "NOT_COMPARABLE",
+        }
+        diagnostic_path.write_text(
+            json.dumps(diagnostic, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        print(f"Research blocked; diagnostic={diagnostic_path}: {exc}")
+        return 4
     Path(args.output).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     registry_path = Path(args.registry_output) if args.registry_output else Path(args.output).with_name("strategy_registry.json")
     registry = build_strategy_registry(report)
