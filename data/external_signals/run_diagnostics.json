@@ -1,145 +1,141 @@
 {
-  "timestamp_utc": "2026-12-02T17:49:42+00:00",
+  "timestamp_utc": "2026-12-03T09:37:56+00:00",
   "intake": {
-    "rss_items": 543,
+    "rss_items": 629,
     "telegram_items": 0,
-    "total_items": 543,
-    "unparsed_or_ambiguous": 33,
-    "stale": 446,
-    "already_seen": 64,
+    "total_items": 629,
+    "unparsed_or_ambiguous": 27,
+    "stale": 569,
+    "already_seen": 32,
     "undated_items": 0,
     "rejection_reasons": {
-      "no_ticker": 28,
-      "no_direction": 4,
-      "multiple_tickers": 1
+      "retrospective": 1,
+      "no_ticker": 19,
+      "no_direction": 7
     },
     "stale_samples": [
       {
-        "source": "https://news.google.com/rss/search?q=(%D0%A4%D0%BE%D1%81%D0%90%D0%B3%D1%80%D0%BE%20OR%20%D0%9F%D0%BE%D0%BB%D1%8E%D1%81%20OR%20%22Positive%20Technologies%22%20OR%20%D0%A0%D1%83%D1%81%D0%B0%D0%B3%D1%80%D0%BE%20OR%20%22%D0%A0%D0%B5%D0%BD%D0%B5%D1%81%D1%81%D0%B0%D0%BD%D1%81%20%D1%81%D1%82%D1%80%D0%B0%D1%85%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%22%20OR%20%D0%A0%D0%BE%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A0%D0%BE%D1%81%D1%82%D0%B5%D0%BB%D0%B5%D0%BA%D0%BE%D0%BC%20OR%20%D0%A0%D1%83%D1%81%D0%B0%D0%BB%20OR%20%D0%A1%D0%B1%D0%B5%D1%80%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A1%D1%83%D1%80%D0%B3%D1%83%D1%82%D0%BD%D0%B5%D1%84%D1%82%D0%B5%D0%B3%D0%B0%D0%B7%22)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-01&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Wed, 02 Dec 2026 09:33:15 GMT",
-        "age_hours": 8.27,
-        "text": "❗️❗️Роснефть – прибыль выросла, но дивиденды пока скромные! - Smart-Lab ❗️❗️Роснефть – прибыль выросла, но дивиденды пока скромные! Smart-Lab"
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Wed, 02 Dec 2026 12:19:27 +0300",
-        "age_hours": 8.5,
-        "text": "Мировые фондовые рынки демонстрируют положительную динамику Аналитики отмечают, что потенциал роста прибыли американских компаний за счет внедрения технологий ИИ еще практически не учтен в текущих котировках..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Wed, 02 Dec 2026 12:02:23 +0300",
-        "age_hours": 8.79,
-        "text": "Риски снижения сохраняются Совокупность технических сигналов указывает на продолжение коррекции..."
+        "source": "https://news.google.com/rss/search?q=(%22%D0%9D%D0%BE%D1%80%D0%B8%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BD%D0%B8%D0%BA%D0%B5%D0%BB%D1%8C%22%20OR%20HeadHunter%20OR%20%22%D0%98%D0%BD%D1%82%D0%B5%D1%80%20%D0%A0%D0%90%D0%9E%22%20OR%20%D0%9B%D1%83%D0%BA%D0%BE%D0%B9%D0%BB%20OR%20%D0%9C%D0%9C%D0%9A%20OR%20%22%D0%9C%D0%B0%D1%82%D1%8C%20%D0%B8%20%D0%B4%D0%B8%D1%82%D1%8F%22%20OR%20%22%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%B1%D0%B8%D1%80%D0%B6%D0%B0%22%20OR%20%D0%9C%D0%A2%D0%A1%20OR%20%D0%9D%D0%9B%D0%9C%D0%9A%20OR%20%D0%9D%D0%BE%D0%B2%D0%B0%D1%82%D1%8D%D0%BA%20OR%20%D0%9E%D0%B7%D0%BE%D0%BD)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-02&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Wed, 02 Dec 2026 19:12:58 GMT",
+        "age_hours": 14.42,
+        "text": "Путин разрешил «Лукойлу» выкупить долю в КТК у зарубежной «дочки». Этот пакет соответствовал 10,8 млрд рублей дивидендов за 2025 год - The Insider Путин разрешил «Лукойлу» выкупить долю в КТК у зарубежной «дочки». Этот п"
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Wed, 02 Dec 2026 11:54:51 +0300",
-        "age_hours": 8.91,
-        "text": "Акционеры «ИНГРАДа» утвердили реорганизацию в форме присоединения «Осеннего квартала» Уставный капитал «ИНГРАДа» в результате реорганизации не изменится и составит 41,22 млрд рублей..."
+        "published_at": "Wed, 02 Dec 2026 22:11:00 +0300",
+        "age_hours": 14.45,
+        "text": "Экспорт российской продукции АПК с начала 2026 года вырос на 10% По итогам текущего года Россия планирует сохранить первое место в мире по поставкам пшеницы..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Wed, 02 Dec 2026 22:06:12 +0300",
+        "age_hours": 14.53,
+        "text": "В России в рамках уборочной кампании собрано 144 млн тонн зерна в первоначальном весе Урожай зерновых в чистом весе по итогам года ожидается на уровне 140 млн тонн..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Wed, 02 Dec 2026 21:57:49 +0300",
+        "age_hours": 14.67,
+        "text": "В Норильское запущена первая очередь Черногорского ГОКа с объемом инвестиций 475 млрд рублей Проектом предусмотрен ежегодный выпуск 195 тысяч тонн никелевого и 57 тысяч тонн медного концентратов..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Wed, 02 Dec 2026 21:45:33 +0300",
+        "age_hours": 14.87,
+        "text": "Власти планируют отложенный налоговый вычет для компаний, инвестирующих в высокотехнологичные отрасли Предполагаются изменения в законодательство..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Wed, 02 Dec 2026 21:39:51 +0300",
+        "age_hours": 14.97,
+        "text": "Путин поручил правительству и ЦБ заняться развитием фондов роста и прямых инвестиций Будет рассмотрено совершенствование регулирования..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Wed, 02 Dec 2026 21:27:34 +0300",
+        "age_hours": 15.17,
+        "text": "По данным Bloomberg, Россия снизила морской экспорт нефти из-за зимних штормов в портах За четыре недели по 29 ноября объем поставок составил 3,8 млн баррелей в сутки..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Wed, 02 Dec 2026 20:42:56 +0300",
+        "age_hours": 15.92,
+        "text": "Частные компании в 2026 году вложили в геологоразведку в России более 400 млрд рублей С начала 2026 года в стране было открыто 270 месторождений..."
       },
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Wed, 02 Dec 2026 11:51:33 +0300",
-        "age_hours": 8.97,
-        "text": "Рынок алюминия переходит от дефицитного к сбалансированному Завод Al Taweelah в Абу-Даби планирует полностью возобновить производство в I квартале 2027 года..."
+        "published_at": "Wed, 02 Dec 2026 20:02:03 +0300",
+        "age_hours": 16.6,
+        "text": "АПРИ снова падает. В чем причина По обслуживанию долга пока что все спокойно..."
       },
       {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Wed, 02 Dec 2026 11:44:51 +0300",
-        "age_hours": 9.08,
-        "text": "Сырьевые рынки. Опасения нарастают Вероятность перехода эскалации на Ближнем Востоке в очередную горячую фазу является достаточно высокой..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Wed, 02 Dec 2026 11:41:00 +0300",
-        "age_hours": 9.14,
-        "text": "Индекс доллара продолжает подъем Новых поводов для дальнейшего укрепления доллара не появилось..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Wed, 02 Dec 2026 11:29:28 +0300",
-        "age_hours": 9.34,
-        "text": "Инфляция с двумя лицами Регулятору есть за что зацепиться в пользу оптимизма, но расслабляться ему пока рано..."
-      },
-      {
-        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-01&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Wed, 02 Dec 2026 08:19:43 GMT",
-        "age_hours": 9.5,
-        "text": "Финпоказатели Газпрома будут улучшены в 2027 году и компания сможет заплатить дивиденды — Степан Сумин, ВТБ Мои Инвестиции — Инвестиционный форум ВТБ «РОССИЯ ЗОВЕТ!» - Smart-Lab Финпоказатели Газпрома будут улучшены в 20"
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Wed, 02 Dec 2026 11:19:00 +0300",
-        "age_hours": 9.51,
-        "text": "Топ-10 активов портфеля с защитной стратегией Он показал себя лучше индекса Мосбиржи за последние 2 года..."
+        "source": "https://news.google.com/rss/search?q=(%22%D0%9D%D0%BE%D1%80%D0%B8%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BD%D0%B8%D0%BA%D0%B5%D0%BB%D1%8C%22%20OR%20HeadHunter%20OR%20%22%D0%98%D0%BD%D1%82%D0%B5%D1%80%20%D0%A0%D0%90%D0%9E%22%20OR%20%D0%9B%D1%83%D0%BA%D0%BE%D0%B9%D0%BB%20OR%20%D0%9C%D0%9C%D0%9A%20OR%20%22%D0%9C%D0%B0%D1%82%D1%8C%20%D0%B8%20%D0%B4%D0%B8%D1%82%D1%8F%22%20OR%20%22%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%B1%D0%B8%D1%80%D0%B6%D0%B0%22%20OR%20%D0%9C%D0%A2%D0%A1%20OR%20%D0%9D%D0%9B%D0%9C%D0%9A%20OR%20%D0%9D%D0%BE%D0%B2%D0%B0%D1%82%D1%8D%D0%BA%20OR%20%D0%9E%D0%B7%D0%BE%D0%BD)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-02&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Wed, 02 Dec 2026 16:59:04 GMT",
+        "age_hours": 16.65,
+        "text": "Volvo Car Group сократила продажи на 17% в сентябре–ноябре - InvestFuture Volvo Car Group сократила продажи на 17% в сентябре–ноябре InvestFuture"
       }
     ],
     "rejection_samples": [
       {
-        "reason": "no_ticker",
-        "text": "Частные компании в 2026 году вложили в геологоразведку в России более 400 млрд рублей С начала 2026 года в стране было открыто 270 месторождений...",
-        "published_at": "Wed, 02 Dec 2026 20:42:56 +0300",
+        "reason": "retrospective",
+        "text": "Акционеры \"Займера\" одобрили дивиденды за 3 квартал в размере 7,14 рубля на акцию Дата закрытия реестра - 13 декабря...",
+        "published_at": "Thu, 03 Dec 2026 12:15:30 +0300",
         "source": "https://www.finam.ru/analysis/conews/rsspoint/"
       },
       {
         "reason": "no_ticker",
-        "text": "💡 Сектор электроэнергетики – Подробный обзор 3 квартала - Smart-Lab 💡 Сектор электроэнергетики – Подробный обзор 3 квартала Smart-Lab",
-        "published_at": "Wed, 02 Dec 2026 17:22:09 GMT",
-        "source": "https://news.google.com/rss/search?q=(%22%D0%9D%D0%BE%D1%80%D0%B8%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BD%D0%B8%D0%BA%D0%B5%D0%BB%D1%8C%22%20OR%20HeadHunter%20OR%20%22%D0%98%D0%BD%D1%82%D0%B5%D1%80%20%D0%A0%D0%90%D0%9E%22%20OR%20%D0%9B%D1%83%D0%BA%D0%BE%D0%B9%D0%BB%20OR%20%D0%9C%D0%9C%D0%9A%20OR%20%22%D0%9C%D0%B0%D1%82%D1%8C%20%D0%B8%20%D0%B4%D0%B8%D1%82%D1%8F%22%20OR%20%22%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%B1%D0%B8%D1%80%D0%B6%D0%B0%22%20OR%20%D0%9C%D0%A2%D0%A1%20OR%20%D0%9D%D0%9B%D0%9C%D0%9A%20OR%20%D0%9D%D0%BE%D0%B2%D0%B0%D1%82%D1%8D%D0%BA%20OR%20%D0%9E%D0%B7%D0%BE%D0%BD)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-01&hl=ru&gl=RU&ceid=RU:ru"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "АПРИ снова падает. В чем причина По обслуживанию долга пока что все спокойно...",
-        "published_at": "Wed, 02 Dec 2026 20:02:03 +0300",
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Аутсайдером дня на рынке стали акции «Делимобиля», в лидерах ЛСР и «ВК» Российский рынок вечером продолжает рост после выхода данных по инфляции...",
-        "published_at": "Wed, 02 Dec 2026 19:45:52 +0300",
+        "text": "С 7 декабря Минфин будет покупать валюту и золото на 8 млрд рублей в день Сейчас объем покупок составляет 15,6 млрд рублей в день...",
+        "published_at": "Thu, 03 Dec 2026 12:01:50 +0300",
         "source": "https://www.finam.ru/analysis/conews/rsspoint/"
       },
       {
         "reason": "no_direction",
-        "text": "Путин разрешил \"ЛУКОЙЛу\" выкупить свою долю в КТК Российская компания заберет свои 12,5%..."
+        "text": "В ВТБ объяснили, почему в России модели ИИ создают только техногиганты - VSE42.Ru В ВТБ объяснили, почему в России модели ИИ создают только техногиганты VSE42.Ru"
       },
       {
         "reason": "no_ticker",
-        "text": "Бензин и дизель дорожают в большинстве регионов России В Москве и Петербурге бензин подорожал на 0,4% и 0,2% соответственно...",
-        "published_at": "Wed, 02 Dec 2026 19:19:26 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Годовая инфляция в России ускорилась до 7,26% За неделю с 24 по 30 ноября 2026 года инфляция в России составила 0,19%...",
-        "published_at": "Wed, 02 Dec 2026 19:16:35 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Российский рынок акций закрывает торги ростом Поддержку рынку оказывает продолжающийся рост цен на нефть...",
-        "published_at": "Wed, 02 Dec 2026 19:14:37 +0300",
+        "text": "Сырьевые рынки. Brent всё ещё ниже $100/б В золоте предпринята попытка пробить уровень сопротивления...",
+        "published_at": "Thu, 03 Dec 2026 11:54:40 +0300",
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
       },
       {
         "reason": "no_ticker",
-        "text": "В России снова зафиксирована инфляция За последнюю неделю ноября цены выросли на 0,19%...",
-        "published_at": "Wed, 02 Dec 2026 19:07:52 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+        "text": "Индекс доллара поднялся на новый максимум с начала марта 2025 года Курс евро опустился до 1,081 к доллару...",
+        "published_at": "Thu, 03 Dec 2026 11:50:06 +0300",
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
+      },
+      {
+        "reason": "no_direction",
+        "text": "Российские компании назвали факторы роста акционерной стоимости на форуме ВТБ «РОССИЯ ЗОВЕТ! - АБН24 Российские компании назвали факторы роста акционерной стоимости на форуме ВТБ «РОССИЯ ЗОВЕТ! АБН24"
       },
       {
         "reason": "no_ticker",
-        "text": "Индекс МосБиржи снова вернулся на уровень выше 2300 пунктов Надолго ли – есть сомнения...",
-        "published_at": "Wed, 02 Dec 2026 18:41:55 +0300",
+        "text": "SberCIB ожидает роста индекса МосБиржи до 2 700 пунктов к концу 2027 года При улучшении геополитической ситуации индекс может достичь 3 350 пунктов...",
+        "published_at": "Thu, 03 Dec 2026 11:27:00 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+      },
+      {
+        "reason": "no_direction",
+        "text": "Лидеры российского бизнеса раскрыли стратегии роста на форуме ВТБ «РОССИЯ ЗОВЕТ!» - Дальневосточное обозрение - Лидеры российского бизнеса раскрыли стратегии роста на форуме ВТБ «РОССИЯ ЗОВЕТ!» Дальневосточное обозрение -"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Что делать инвестору на спекулятивном рынке? В эфире \"Финама\" эксперты ищут идеи...",
+        "published_at": "Thu, 03 Dec 2026 11:07:47 +0300",
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Запас до верхней границы прогноза ЦБ по инфляции есть, но он тонкий Недельная инфляция замедлилась до 0,19%, но годовой рост цен ускорился до 7,26%...",
+        "published_at": "Thu, 03 Dec 2026 10:25:40 +0300",
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
       }
     ]
   },
   "classification": {
     "attempts": 4,
-    "inferred_long_short": 1,
-    "abstentions": 3,
+    "inferred_long_short": 0,
+    "abstentions": 4,
     "errors": 0,
     "max_attempts_per_run": 4
   },
@@ -162,8 +158,8 @@
   "processing": {
     "candidates": 1,
     "specialist_reviews_completed": 0,
-    "rejected_pending": 0,
-    "stale_pending": 0,
+    "rejected_pending": 1,
+    "stale_pending": 1,
     "undated_pending": 0,
     "open_paper_positions": 0,
     "live_orders_enabled": false
