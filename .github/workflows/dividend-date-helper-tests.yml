@@ -1,0 +1,33 @@
+name: Candidate Dividend Date Helper Tests
+
+on:
+  pull_request:
+    paths:
+      - "research_agent/dividend_ex_date.py"
+      - "tests/test_dividend_ex_date.py"
+      - ".github/workflows/dividend-date-helper-tests.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "research_agent/dividend_ex_date.py"
+      - "tests/test_dividend_ex_date.py"
+      - ".github/workflows/dividend-date-helper-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  candidate-date-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile isolated helper
+        run: python -m py_compile research_agent/dividend_ex_date.py tests/test_dividend_ex_date.py
+      - name: Run candidate date unit tests
+        run: python -m unittest discover -s tests -p "test_dividend_ex_date.py" -v
