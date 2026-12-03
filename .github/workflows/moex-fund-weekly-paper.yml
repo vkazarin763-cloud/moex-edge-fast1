@@ -1,16 +1,7 @@
 name: Finam-Verified MOEX Funds Weekly Paper
 
 on:
-  schedule:
-    - cron: "30 22 * * 5"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "experimental_portfolio/moex_fund_weekly.py"
-      - "scripts/run_moex_fund_weekly_paper.py"
-      - "tests/test_moex_fund_weekly_strategy.py"
-      - ".github/workflows/moex-fund-weekly-paper.yml"
 
 permissions:
   contents: write
@@ -21,6 +12,7 @@ concurrency:
 
 jobs:
   paper-research:
+    if: false # Disabled: workflow queries account-scoped Finam permissions; current policy is read-only market research only.
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
