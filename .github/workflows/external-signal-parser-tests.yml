@@ -1,6 +1,12 @@
 name: External Signal Parser Tests
 on:
   push:
+    branches: ["**"]
+    paths:
+      - "research_agent/external_signal_pipeline.py"
+      - "tests/test_external_signal_pipeline.py"
+      - ".github/workflows/external-signal-parser-tests.yml"
+  pull_request:
     paths:
       - "research_agent/external_signal_pipeline.py"
       - "tests/test_external_signal_pipeline.py"
