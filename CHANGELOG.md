@@ -214,3 +214,9 @@
 - Отключены автоматические и push-триггеры `moex-fund-weekly-paper.yml`; его job заблокирован, поскольку сценарий запрашивает account-scoped Finam permissions, что не соответствует текущей read-only директиве.
 - Удалён push-триггер у экспериментального `moex-agent-v1-paper.yml`, чтобы каждый коммит в main не запускал отдельный paper-cycle; плановый paper-запуск и ручной запуск сохранены.
 - Оставлены активными необходимые paper/research-процессы и мониторинг PR. Реальные брокерские заявки не отправлялись. Все изменения — только конфигурация GitHub Actions.
+
+
+## 2026-12-04 — MOEX ISS quote TLS resilience
+- External-signal quote retrieval now uses the current certifi CA bundle explicitly and retries transient SSL handshake failures up to three attempts with short backoff.
+- TLS certificate verification remains enabled; no insecure verify=False fallback was added.
+- External signal workflow upgrades requests and certifi before running. Added a mocked regression test for retry behavior; no broker/account endpoints or real orders are involved.
