@@ -35,6 +35,34 @@ jobs:
           python-version: "3.11"
       - name: Install dependency
         run: python -m pip install --disable-pip-version-check --upgrade requests certifi
+      - name: Install pinned Russian Trusted Root CA for MOEX ISS
+        env:
+          MOEX_ROOT_CA_SHA256: D26D2D0231B7C39F92CC738512BA54103519E4405D68B5BD703E9788CA8ECF31
+        run: |
+          set -euo pipefail
+          root_ca="$RUNNER_TEMP/russian_trusted_root_ca_pem.crt"
+          # The bootstrap download may not validate on the stock runner because this is
+          # the missing trust anchor. Accept it only if its DER SHA-256 matches the
+          # independently pinned official root certificate fingerprint.
+          curl --fail --location --silent --show-error --insecure \
+            "https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt" \
+            -o "$root_ca"
+          fingerprint="$(openssl x509 -in "$root_ca" -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr '[:lower:]' '[:upper:]')"
+          if [ "$fingerprint" != "$MOEX_ROOT_CA_SHA256" ]; then
+            echo "Russian Trusted Root CA fingerprint mismatch; refusing to trust downloaded certificate."
+            exit 1
+          fi
+          openssl x509 -in "$root_ca" -noout -subject -nameopt RFC2253 | grep -F "CN=Russian Trusted Root CA"
+          openssl x509 -in "$root_ca" -noout -checkend 0
+          openssl x509 -in "$root_ca" -noout -text | grep -F "CA:TRUE" >/dev/null
+          python - <<'PY'
+          import certifi, os, pathlib
+          root = pathlib.Path(os.environ["RUNNER_TEMP"])
+          bundle = root / "moex-ca-bundle.pem"
+          bundle.write_bytes(pathlib.Path(certifi.where()).read_bytes() + b"\n" + (root / "russian_trusted_root_ca_pem.crt").read_bytes())
+          print("PASS: verified Russian Trusted Root CA pinned into MOEX-only CA bundle")
+          PY
+          echo "MOEX_CA_BUNDLE=$RUNNER_TEMP/moex-ca-bundle.pem" >> "$GITHUB_ENV"
       - name: Diagnose MOEX ISS TLS certificate chain
         continue-on-error: true
         run: |
