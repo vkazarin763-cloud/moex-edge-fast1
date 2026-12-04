@@ -232,3 +232,9 @@
 - When MOEX ISS fails TLS certificate validation, external-signal verification now falls back to Finam Trade API LastQuote using FINAM_API_SECRET.
 - The fallback uses only the session-auth and latest-quote endpoints; no account, order, or execution endpoints are called. Quote provenance is retained in paper-trade records.
 - Added a mocked test for the fallback path.
+
+
+## 2026-12-04 — MOEX ISS official Russian NCA CA bundle
+- External-signal workflow now downloads the official Russian Trusted Root CA and issuing CA over normally verified HTTPS, checks their names and validates the issuing certificate chain before use.
+- MOEX ISS quote requests prefer the combined official NCA + certifi + system CA bundle, with existing verified fallbacks and read-only Finam quote fallback retained.
+- Added a mocked regression test confirming the configured official bundle is preferred. TLS verification is never disabled; no broker account or order endpoints are called.
