@@ -1,5 +1,5 @@
 """External MOEX signal intake, AI panel and virtual trader. No broker orders."""
-import hashlib, html, json, os, re, xml.etree.ElementTree as ET
+import hashlib, html, json, os, re, time, certifi, xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -196,9 +196,23 @@ def telegram(token, offset):
     return items,next_offset
 
 def quote(symbol):
+    """Fetch a verified MOEX ISS quote; retry transient TLS handshake failures."""
     url=f"{MOEX}/engines/stock/markets/shares/securities/{symbol}.json"
-    r=requests.get(url,params={"iss.meta":"off","iss.only":"marketdata","marketdata.columns":"SECID,LAST,UPDATETIME,BOARDID"},timeout=20)
-    r.raise_for_status(); b=r.json().get("marketdata",{})
+    params={"iss.meta":"off","iss.only":"marketdata","marketdata.columns":"SECID,LAST,UPDATETIME,BOARDID"}
+    response = None
+    for attempt in range(3):
+        try:
+            # Use certifi's current CA bundle explicitly; never disable TLS verification.
+            response = requests.get(url, params=params, timeout=20, verify=certifi.where())
+            break
+        except requests.exceptions.SSLError:
+            if attempt == 2:
+                raise
+            delay = 1 + attempt
+            print(f"MOEX ISS TLS handshake failed for {symbol}; retrying in {delay}s ({attempt + 1}/2).")
+            time.sleep(delay)
+    response.raise_for_status()
+    b=response.json().get("marketdata",{})
     ix={c:i for i,c in enumerate(b.get("columns",[]))}
     for row in b.get("data",[]):
         try: price=float(row[ix["LAST"]])
