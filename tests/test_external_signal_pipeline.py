@@ -108,6 +108,24 @@ class ExternalSignalParserTests(unittest.TestCase):
         self.assertIsNone(ai_classify("Слабый неподтверждённый тезис"))
 
 
+    @patch.dict("os.environ", {"MOEX_ISS_CA_BUNDLE": "/test/moex-iss-ca-bundle.pem"})
+    @patch("research_agent.external_signal_pipeline.certifi.where", return_value="/test/certifi.pem")
+    @patch("research_agent.external_signal_pipeline.requests.get")
+    def test_quote_prefers_official_moex_nca_bundle_when_configured(self, mocked_get, mocked_ca):
+        response = Mock()
+        response.json.return_value = {
+            "marketdata": {
+                "columns": ["SECID", "LAST", "UPDATETIME", "BOARDID"],
+                "data": [["ALRS", 45.25, "2026-12-04 10:00:00", "TQBR"]],
+            }
+        }
+        response.raise_for_status.return_value = None
+        mocked_get.return_value = response
+        with patch("research_agent.external_signal_pipeline.os.path.isfile", return_value=True):
+            result = quote("ALRS")
+        self.assertEqual(result["price"], 45.25)
+        self.assertEqual(mocked_get.call_args.kwargs["verify"], "/test/moex-iss-ca-bundle.pem")
+
     @patch("research_agent.external_signal_pipeline.time.sleep")
     @patch("research_agent.external_signal_pipeline.certifi.where", return_value="/test/ca-bundle.pem")
     @patch("research_agent.external_signal_pipeline.requests.get")
