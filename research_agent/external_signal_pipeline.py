@@ -195,6 +195,47 @@ def telegram(token, offset):
                           "text":text,"url":"","published_at":m.get("date")})
     return items,next_offset
 
+FINAM_API_BASE = "https://api.finam.ru"
+_FINAM_QUOTE_TOKEN = None
+
+def finam_quote(symbol):
+    """Read the latest quote from Finam Trade API; this function never calls order endpoints."""
+    global _FINAM_QUOTE_TOKEN
+    secret = os.getenv("FINAM_API_SECRET", "").strip()
+    if not secret:
+        raise RuntimeError("FINAM_API_SECRET missing; cannot use read-only Finam quote fallback")
+    if not _FINAM_QUOTE_TOKEN:
+        auth = requests.post(
+            f"{FINAM_API_BASE}/v1/sessions",
+            json={"secret": secret},
+            timeout=20,
+        )
+        auth.raise_for_status()
+        _FINAM_QUOTE_TOKEN = auth.json().get("token")
+        if not _FINAM_QUOTE_TOKEN:
+            raise RuntimeError("Finam session did not return a JWT token")
+    finam_symbol = f"{symbol}@MISX"
+    response = requests.get(
+        f"{FINAM_API_BASE}/v1/instruments/{finam_symbol}/quotes/latest",
+        headers={"Authorization": f"Bearer {_FINAM_QUOTE_TOKEN}"},
+        timeout=20,
+    )
+    response.raise_for_status()
+    payload = response.json().get("quote", {})
+    try:
+        price = float(payload.get("last", {}).get("value"))
+    except (TypeError, ValueError):
+        return None
+    if price <= 0:
+        return None
+    return {
+        "price": price,
+        "updated_at": payload.get("timestamp"),
+        "board": "MISX",
+        "data_origin": "FINAM Trade API LastQuote",
+    }
+
+
 def quote(symbol):
     """Fetch a verified MOEX ISS quote using certifi, then the OS CA store if needed."""
     url=f"{MOEX}/engines/stock/markets/shares/securities/{symbol}.json"
@@ -229,7 +270,8 @@ def quote(symbol):
             break
     if response is None:
         if last_ssl_error:
-            raise last_ssl_error
+            print(f"MOEX ISS unavailable for {symbol}; trying Finam read-only LastQuote.")
+            return finam_quote(symbol)
         raise requests.exceptions.SSLError(f"No trusted CA bundle available for MOEX ISS quote {symbol}")
     response.raise_for_status()
     b=response.json().get("marketdata",{})
@@ -237,7 +279,7 @@ def quote(symbol):
     for row in b.get("data",[]):
         try: price=float(row[ix["LAST"]])
         except (ValueError,TypeError,KeyError): continue
-        if price>0: return {"price":price,"updated_at":row[ix["UPDATETIME"]],"board":row[ix["BOARDID"]]}
+        if price>0: return {"price":price,"updated_at":row[ix["UPDATETIME"]],"board":row[ix["BOARDID"]],"data_origin":"MOEX ISS LAST"}
     return None
 
 AI_CALL_STATS = {"attempts": 0, "successes": 0, "errors": [], "by_purpose": {}}
@@ -608,7 +650,7 @@ def main():
                         trades.append({"signal_id":signal["id"],"symbol":signal["symbol"],"direction":d,
                           "source":signal["source"],"source_url":signal.get("url"),"entry_time_utc":stamp(),
                           "entry_price":entry,"stop_price":round(stop,6),"target_price":round(target,6),
-                          "stop_pct":STOP_PCT,"target_pct":TARGET_PCT,"status":"OPEN","data_origin":"MOEX ISS LAST"})
+                          "stop_pct":STOP_PCT,"target_pct":TARGET_PCT,"status":"OPEN","data_origin":q.get("data_origin", "MOEX ISS LAST")})
                         send(f"MOEX EDGE PAPER {signal['symbol']} {d} CONFIRM | entry {entry} | SL {stop:.4f} | TP {target:.4f}")
                 else: send(f"MOEX EDGE {signal['symbol']} {signal['direction']} {verdict['decision']}")
             else:

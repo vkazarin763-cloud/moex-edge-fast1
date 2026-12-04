@@ -226,3 +226,9 @@
 - After the observed CERTIFICATE_VERIFY_FAILED response, quote retrieval now tries the OS-provided CA bundle as a second verified trust store after certifi.
 - Certificate verification remains enabled for both bundles; persistent TLS errors still fail closed.
 - Added a mocked regression test for the system CA fallback.
+
+
+## 2026-12-04 — Finam read-only quote fallback
+- When MOEX ISS fails TLS certificate validation, external-signal verification now falls back to Finam Trade API LastQuote using FINAM_API_SECRET.
+- The fallback uses only the session-auth and latest-quote endpoints; no account, order, or execution endpoints are called. Quote provenance is retained in paper-trade records.
+- Added a mocked test for the fallback path.
