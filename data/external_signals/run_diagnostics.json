@@ -1,89 +1,121 @@
 {
-  "timestamp_utc": "2026-12-04T13:20:08+00:00",
+  "timestamp_utc": "2026-12-04T14:59:59+00:00",
   "intake": {
-    "rss_items": 625,
-    "telegram_items": 1,
-    "total_items": 626,
-    "unparsed_or_ambiguous": 32,
-    "stale": 560,
-    "already_seen": 34,
+    "rss_items": 523,
+    "telegram_items": 0,
+    "total_items": 523,
+    "unparsed_or_ambiguous": 31,
+    "stale": 455,
+    "already_seen": 37,
     "undated_items": 0,
     "rejection_reasons": {
-      "no_direction": 4,
-      "multiple_tickers": 2,
-      "no_ticker": 26
+      "no_ticker": 24,
+      "no_direction": 5,
+      "multiple_tickers": 2
     },
     "stale_samples": [
       {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Fri, 04 Dec 2026 09:46:29 +0300",
+        "age_hours": 8.23,
+        "text": "Поддержку золоту оказывает распродажа биткоина и слабая статистика США Дополнительным фактором остаются покупки центральных банков: в октябре регуляторы приобрели 40 тонн золота..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Fri, 04 Dec 2026 09:32:11 +0300",
+        "age_hours": 8.46,
+        "text": "Сокращение объемов покупок по бюджетному правилу лишь краткосрочно поддержит рубль Eже в ближайшие сессии может возобновиться его ослабление..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Fri, 04 Dec 2026 09:26:33 +0300",
+        "age_hours": 8.56,
+        "text": "Российским инвесторам не хватает стимулов для покупок К 09:20 мск индексы опускаются на 0,14%..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Fri, 04 Dec 2026 09:23:31 +0300",
+        "age_hours": 8.61,
+        "text": "Свежие данные по статистике показывают быструю деградацию в экономике Данные предполагают как минимум неповышение ключевой ставки ЦБ..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Fri, 04 Dec 2026 09:11:26 +0300",
+        "age_hours": 8.81,
+        "text": "Сможет ли \"Делимобиль\" пережить следующий год? Основная и единственная надежда на выживание — глубина кармана основателя Винченцо Трани..."
+      },
+      {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
         "published_at": "Fri, 04 Dec 2026 08:18:22 +0300",
-        "age_hours": 8.03,
+        "age_hours": 9.69,
         "text": "Рынок пытается удержать 2300 пунктов на фоне слабеющей нефти Инвесторы ждут новых сигналов..."
       },
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
         "published_at": "Fri, 04 Dec 2026 08:17:18 +0300",
-        "age_hours": 8.05,
+        "age_hours": 9.71,
         "text": "Дефицит банковской ликвидности может быть индикатором нарастающих кредитных проблем Реальное качество банковского кредитного портфеля можно понять с большим опозданием по внезапно ухудшившейся отчетности банка..."
       },
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
         "published_at": "Fri, 04 Dec 2026 08:07:44 +0300",
-        "age_hours": 8.21,
+        "age_hours": 9.87,
         "text": "В декабре рубль может получить передышку Но в начале 2027 года риски его ослабления возрастут..."
       },
       {
         "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-03&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Fri, 04 Dec 2026 02:01:33 GMT",
+        "age_hours": 12.97,
+        "text": "Завершил работу Инвестиционный форум ВТБ «РОССИЯ ЗОВЕТ!»: ИИ-изация экономики, новый инвестцикл и долгосрочные вложения - prospect.com.ru Завершил работу Инвестиционный форум ВТБ «РОССИЯ ЗОВЕТ!»: ИИ-изация экономики, нов"
+      },
+      {
+        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-03&hl=ru&gl=RU&ceid=RU:ru",
         "published_at": "Thu, 03 Dec 2026 23:28:00 GMT",
-        "age_hours": 13.87,
+        "age_hours": 15.53,
         "text": "Лидеры российского бизнеса раскрыли стратегии роста на форуме ВТБ РОССИЯ ЗОВЕТ! - PrimaMedia.ru Лидеры российского бизнеса раскрыли стратегии роста на форуме ВТБ РОССИЯ ЗОВЕТ! PrimaMedia.ru"
-      },
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Thu, 03 Dec 2026 21:17:45 +0300",
-        "age_hours": 19.04,
-        "text": "Расходы бюджета на субсидирование льготной ипотеки в 2027-2029 годах составят 3 трлн рублей В долгосрочной перспективе доля субсидируемых ипотечных программ на первичном рынке жилья должна составлять 25%..."
-      },
-      {
-        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-03&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Thu, 03 Dec 2026 18:04:14 GMT",
-        "age_hours": 19.26,
-        "text": "Завершил работу Инвестиционный форум ВТБ «РОССИЯ ЗОВЕТ!»: ИИ-изация экономики, новый инвестцикл и долгосрочные вложения - newsivanovo.ru Завершил работу Инвестиционный форум ВТБ «РОССИЯ ЗОВЕТ!»: ИИ-изация экономики, новы"
-      },
-      {
-        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-03&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Thu, 03 Dec 2026 18:02:00 GMT",
-        "age_hours": 19.3,
-        "text": "ВТБ назвал дату начала SPO - Эксперт ВТБ назвал дату начала SPO Эксперт"
-      },
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Thu, 03 Dec 2026 20:55:31 +0300",
-        "age_hours": 19.41,
-        "text": "Индекс МосБиржи «в гриппе» Со стороны геополитики тревожные сигналы, однако участники рынка предпочли сосредоточиться на локальных корпоративных историях..."
-      },
-      {
-        "source": "https://news.google.com/rss/search?q=(%22%D0%9D%D0%BE%D1%80%D0%B8%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BD%D0%B8%D0%BA%D0%B5%D0%BB%D1%8C%22%20OR%20HeadHunter%20OR%20%22%D0%98%D0%BD%D1%82%D0%B5%D1%80%20%D0%A0%D0%90%D0%9E%22%20OR%20%D0%9B%D1%83%D0%BA%D0%BE%D0%B9%D0%BB%20OR%20%D0%9C%D0%9C%D0%9A%20OR%20%22%D0%9C%D0%B0%D1%82%D1%8C%20%D0%B8%20%D0%B4%D0%B8%D1%82%D1%8F%22%20OR%20%22%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%B1%D0%B8%D1%80%D0%B6%D0%B0%22%20OR%20%D0%9C%D0%A2%D0%A1%20OR%20%D0%9D%D0%9B%D0%9C%D0%9A%20OR%20%D0%9D%D0%BE%D0%B2%D0%B0%D1%82%D1%8D%D0%BA%20OR%20%D0%9E%D0%B7%D0%BE%D0%BD)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-03&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Thu, 03 Dec 2026 17:27:03 GMT",
-        "age_hours": 19.88,
-        "text": "RAEX и AK&M присвоили наивысшие оценки МТС за отчет об устойчивом развитии - AKM.RU RAEX и AK&M присвоили наивысшие оценки МТС за отчет об устойчивом развитии AKM.RU"
-      },
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Thu, 03 Dec 2026 20:16:41 +0300",
-        "age_hours": 20.06,
-        "text": "Российские власти рассматривают изменения в регулировании экспорта СУГ Внутренний рынок сжиженных углеводородных газов сейчас сбалансирован..."
       }
     ],
     "rejection_samples": [
       {
+        "reason": "no_ticker",
+        "text": "ЦБ поднял официальный курс доллара выше 83 рублей на 5 декабря Курс евро - выше 90 рублей...",
+        "published_at": "Fri, 04 Dec 2026 17:05:45 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+      },
+      {
         "reason": "no_direction",
-        "text": "Аналитика ВТБ: банковский сектор лидирует по масштабам инвестиций в ИИ - Обозреватель.Врн Аналитика ВТБ: банковский сектор лидирует по масштабам инвестиций в ИИ Обозреватель.Врн"
+        "text": "Аналитика ВТБ: банковский сектор лидирует по масштабам инвестиций в ИИ - Клинцы.ИНФО Аналитика ВТБ: банковский сектор лидирует по масштабам инвестиций в ИИ Клинцы.ИНФО"
+      },
+      {
+        "reason": "no_direction",
+        "text": "ВТБ: продажи ипотеки в 2027 году превысят 5 трлн рублей - Живая Кубань ВТБ: продажи ипотеки в 2027 году превысят 5 трлн рублей Живая Кубань"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "ЦБ готовит поправки в механизм комплексной санации об обязательном участии владельцев облигаций Суть поправок в том, чтобы одни кредиторы не могли ухудшить положение других...",
+        "published_at": "Fri, 04 Dec 2026 16:41:38 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "ОЭСР оставила неизменными прогнозы по росту ВВП России на 2026 год В текущем году ожидается прирост экономики на 0,5%...",
+        "published_at": "Fri, 04 Dec 2026 16:35:14 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+      },
+      {
+        "reason": "no_direction",
+        "text": "Допэмиссия давно стала частью бизнес-модели ВТБ На рынок постоянно приходят новые инвесторы и начинают с чистого листа..."
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Банк России может повысить антициклическую надбавку не ранее 1 июля 2027 года Вопрос может быть рассмотрен с учетом высоких темпов роста кредитования...",
+        "published_at": "Fri, 04 Dec 2026 16:18:17 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
       },
       {
         "reason": "multiple_tickers",
         "text": "ЕС запрещает российский газ. Что будет с Газпромом и Новатэком? - InvestFuture ЕС запрещает российский газ. Что будет с Газпромом и Новатэком? InvestFuture",
-        "published_at": "Fri, 04 Dec 2026 13:09:56 GMT",
+        "published_at": "Fri, 04 Dec 2026 13:09:44 GMT",
         "source": "https://news.google.com/rss/search?q=(%22%D0%9D%D0%BE%D1%80%D0%B8%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BD%D0%B8%D0%BA%D0%B5%D0%BB%D1%8C%22%20OR%20HeadHunter%20OR%20%22%D0%98%D0%BD%D1%82%D0%B5%D1%80%20%D0%A0%D0%90%D0%9E%22%20OR%20%D0%9B%D1%83%D0%BA%D0%BE%D0%B9%D0%BB%20OR%20%D0%9C%D0%9C%D0%9A%20OR%20%22%D0%9C%D0%B0%D1%82%D1%8C%20%D0%B8%20%D0%B4%D0%B8%D1%82%D1%8F%22%20OR%20%22%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%B1%D0%B8%D1%80%D0%B6%D0%B0%22%20OR%20%D0%9C%D0%A2%D0%A1%20OR%20%D0%9D%D0%9B%D0%9C%D0%9A%20OR%20%D0%9D%D0%BE%D0%B2%D0%B0%D1%82%D1%8D%D0%BA%20OR%20%D0%9E%D0%B7%D0%BE%D0%BD)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-03&hl=ru&gl=RU&ceid=RU:ru"
       },
       {
@@ -97,49 +129,13 @@
         "text": "Потенциал роста рынка США ограничивают опасения вокруг монетизации ИИ Для поставщиков чипов и облачных мощностей важна способность заказчиков наращивать доходы и финансировать заключенные контракты...",
         "published_at": "Fri, 04 Dec 2026 15:57:48 +0300",
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "ЦБ назвал основные риски для российского рынка ценных бумаг Основными внутренними факторами риска являются бюджетный дефицит и инфляционное давление...",
-        "published_at": "Fri, 04 Dec 2026 15:52:40 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "/start",
-        "published_at": 1796388739,
-        "source": "telegram:7898623218"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Экономика остывает, цены — нет Какое решение примет Банк России?...",
-        "published_at": "Fri, 04 Dec 2026 15:35:45 +0300",
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "ЦБ отмечает рост доли корпоративного кредитного портфеля, которую банки относят к «желтой зоне» Большая часть корпоративного портфеля сохраняет высокое качество...",
-        "published_at": "Fri, 04 Dec 2026 15:32:29 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "По оценке ЦБ, в 2027 году трудности возможны лишь у отдельных закредитованных компаний Российский корпоративный сектор в целом сохраняет устойчивое финансовое положение...",
-        "published_at": "Fri, 04 Dec 2026 15:26:33 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "ЦБ предупредил о риске схлопывания ИИ-пузыря Он также указал на угрозу распространения шока по финансовому рынку...",
-        "published_at": "Fri, 04 Dec 2026 15:24:09 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
       }
     ]
   },
   "classification": {
     "attempts": 4,
-    "inferred_long_short": 1,
-    "abstentions": 3,
+    "inferred_long_short": 0,
+    "abstentions": 4,
     "errors": 0,
     "max_attempts_per_run": 4
   },
@@ -148,49 +144,19 @@
     "model": "openai/gpt-oss-20b",
     "api_key_present": true,
     "api_key_prefix_looks_like_groq": true,
-    "attempts": 9,
-    "successes": 8,
-    "errors": [
-      {
-        "purpose": "specialist_risk",
-        "error": "RuntimeError: Groq HTTP 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"max completion tokens reached before generating a valid document\"}}"
-      }
-    ],
+    "attempts": 4,
+    "successes": 4,
+    "errors": [],
     "by_purpose": {
       "classification": {
         "attempts": 4,
         "successes": 4,
         "errors": 0
-      },
-      "specialist_trend": {
-        "attempts": 1,
-        "successes": 1,
-        "errors": 0
-      },
-      "specialist_technical": {
-        "attempts": 1,
-        "successes": 1,
-        "errors": 0
-      },
-      "specialist_bull": {
-        "attempts": 1,
-        "successes": 1,
-        "errors": 0
-      },
-      "specialist_bear": {
-        "attempts": 1,
-        "successes": 1,
-        "errors": 0
-      },
-      "specialist_risk": {
-        "attempts": 1,
-        "successes": 0,
-        "errors": 1
       }
     }
   },
   "processing": {
-    "candidates": 1,
+    "candidates": 0,
     "specialist_reviews_completed": 0,
     "rejected_pending": 0,
     "stale_pending": 0,
