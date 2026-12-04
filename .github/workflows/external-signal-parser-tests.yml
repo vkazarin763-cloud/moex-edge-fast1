@@ -6,6 +6,7 @@ on:
       - "research_agent/external_signal_pipeline.py"
       - "tests/test_external_signal_pipeline.py"
       - ".github/workflows/external-signal-parser-tests.yml"
+      - ".github/workflows/external-signal-paper-trader.yml"
   pull_request:
     paths:
       - "research_agent/external_signal_pipeline.py"
