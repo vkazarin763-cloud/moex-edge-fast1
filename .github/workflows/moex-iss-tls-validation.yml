@@ -41,7 +41,7 @@ jobs:
           import certifi, os, pathlib
           root = pathlib.Path(os.environ["RUNNER_TEMP"])
           bundle = root / "moex-ca-bundle.pem"
-          bundle.write_bytes(pathlib.Path(certifi.where()).read_bytes() + b"\\n" + (root / "russian_trusted_root_ca_pem.crt").read_bytes())
+          bundle.write_bytes(pathlib.Path(certifi.where()).read_bytes() + b"\n" + (root / "russian_trusted_root_ca_pem.crt").read_bytes())
           print("PASS: pinned Russian Trusted Root CA fingerprint and certificate constraints")
           PY
           echo "MOEX_CA_BUNDLE=$RUNNER_TEMP/moex-ca-bundle.pem" >> "$GITHUB_ENV"
