@@ -61,7 +61,7 @@ jobs:
               (root / "russian_trusted_sub_ca_pem.crt").read_bytes(),
           ])
           bundle = root / "moex-iss-ca-bundle.pem"
-          bundle.write_bytes(b"\\n".join(parts) + b"\\n")
+          bundle.write_bytes(b"\n".join(parts) + b"\n")
           print("Prepared verified CA bundle:", bundle)
           PY
           echo "MOEX_ISS_CA_BUNDLE=$RUNNER_TEMP/moex-iss-ca-bundle.pem" >> "$GITHUB_ENV"
