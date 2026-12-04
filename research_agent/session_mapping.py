@@ -19,6 +19,10 @@ from .moex_iss import HistoryRecord
 class SessionMappingError(ValueError):
     """Raised when history-backed session mapping is inconsistent."""
 
+    def __init__(self, message: str, diagnostics: dict | None = None):
+        super().__init__(message)
+        self.diagnostics = diagnostics or {}
+
 
 # MOEX explicitly designated these 2026 weekday public holidays as additional
 # weekend sessions. Each session belongs to the next ordinary trading date.
@@ -43,6 +47,7 @@ def _records_by_date(records: list[HistoryRecord]) -> dict[date, HistoryRecord]:
 def latest_completed_session_date(
     records_by_ticker: dict[str, list[HistoryRecord] | None],
     calendar_date_ceiling: str | date,
+    history_errors: dict[str, str] | None = None,
 ) -> date:
     """Latest positive-trade TQBR date across the selected universe up to cutoff."""
     ceiling = (
@@ -60,8 +65,35 @@ def latest_completed_session_date(
         and record.num_trades > 0
     ]
     if not candidates:
+        errors = history_errors or {}
+        per_ticker = {}
+        for ticker, records in sorted(records_by_ticker.items()):
+            rows = records or []
+            positive = [
+                row for row in rows
+                if row.trade_date <= ceiling
+                and row.num_trades is not None
+                and row.num_trades > 0
+            ]
+            per_ticker[ticker] = {
+                "fetch_status": "ERROR" if records is None else ("EMPTY" if not rows else "ROWS_NO_POSITIVE_TRADES"),
+                "rows": len(rows) if records is not None else None,
+                "positive_trade_rows": len(positive),
+                "last_returned_date": max((row.trade_date for row in rows), default=None).isoformat() if rows else None,
+                "fetch_error": str(errors.get(ticker, ""))[:240] or None,
+            }
+        diagnostics = {
+            "calendar_date_ceiling": ceiling.isoformat(),
+            "tickers_requested": len(records_by_ticker),
+            "tickers_with_rows": sum(1 for rows in records_by_ticker.values() if rows),
+            "tickers_empty": sum(1 for rows in records_by_ticker.values() if rows == []),
+            "tickers_fetch_failed": sum(1 for rows in records_by_ticker.values() if rows is None),
+            "positive_trade_rows": 0,
+            "per_ticker": per_ticker,
+        }
         raise SessionMappingError(
-            f"No positive-trade TQBR history date exists on or before {ceiling}"
+            f"No positive-trade TQBR history date exists on or before {ceiling}; per-ticker diagnostics are attached",
+            diagnostics=diagnostics,
         )
     return max(candidates)
 

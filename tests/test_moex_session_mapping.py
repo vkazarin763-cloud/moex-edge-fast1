@@ -41,6 +41,22 @@ class SessionDateBoundsTests(unittest.TestCase):
                 "2025-03-04",
             )
 
+    def test_empty_and_failed_ticker_diagnostics_are_preserved(self):
+        with self.assertRaises(SessionMappingError) as caught:
+            latest_completed_session_date(
+                {"EMPTY": [], "FAILED": None,
+                 "ZERO": [HistoryRecord(date(2025, 3, 3), 0)]},
+                "2025-03-04",
+                history_errors={"FAILED": "ISSDataError: HTTP unavailable"},
+            )
+        diagnostics = caught.exception.diagnostics
+        self.assertEqual(diagnostics["tickers_requested"], 3)
+        self.assertEqual(diagnostics["tickers_empty"], 1)
+        self.assertEqual(diagnostics["tickers_fetch_failed"], 1)
+        self.assertEqual(diagnostics["per_ticker"]["FAILED"]["fetch_error"],
+                         "ISSDataError: HTTP unavailable")
+        self.assertEqual(diagnostics["per_ticker"]["ZERO"]["rows"], 1)
+
 
 class WeekendHistoryMappingTests(unittest.TestCase):
     def test_weekend_bars_are_preserved_separately_without_history(self):
