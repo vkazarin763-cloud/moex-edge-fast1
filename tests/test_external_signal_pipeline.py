@@ -1,6 +1,6 @@
 import unittest
 from datetime import datetime, timezone
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from research_agent.external_signal_pipeline import (ai_classify, configured_groq_model, parse_signal, quote,
                                                        parse_signal_details, run_agent_smoke_test, ai_signal_is_valid, rss_query_url)
@@ -112,7 +112,7 @@ class ExternalSignalParserTests(unittest.TestCase):
     @patch("research_agent.external_signal_pipeline.certifi.where", return_value="/test/ca-bundle.pem")
     @patch("research_agent.external_signal_pipeline.requests.get")
     def test_quote_retries_transient_ssl_errors_with_verified_ca_bundle(self, mocked_get, mocked_ca, mocked_sleep):
-        response = unittest.mock.Mock()
+        response = Mock()
         response.json.return_value = {
             "marketdata": {
                 "columns": ["SECID", "LAST", "UPDATETIME", "BOARDID"],
