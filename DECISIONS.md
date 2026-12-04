@@ -207,3 +207,8 @@
 - For MOEX ISS quote requests, keep certificate verification enabled and use certifi's CA bundle. Retry transient requests SSLError up to three total attempts with 1s/2s backoff.
 - Never use verify=False or suppress certificate validation. Persistent TLS errors must continue to fail closed as WAIT and keep the signal queued for retry.
 - Update requests/certifi in the external-signal Actions job and cover retry behavior with mocked tests only.
+
+
+## 2026-12-04 — MOEX ISS system trust fallback
+- When certifi rejects the MOEX ISS certificate chain, retry using the OS default CA bundle if it exists and differs from certifi's bundle.
+- Keep TLS certificate verification enabled for both trust stores; never use verify=False. Persistent certificate errors must remain WAIT/fail-closed.
