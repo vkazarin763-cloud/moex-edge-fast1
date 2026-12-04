@@ -2,7 +2,7 @@ import unittest
 from datetime import datetime, timezone
 from unittest.mock import patch
 
-from research_agent.external_signal_pipeline import (ai_classify, configured_groq_model, parse_signal,
+from research_agent.external_signal_pipeline import (ai_classify, configured_groq_model, parse_signal, quote,
                                                        parse_signal_details, run_agent_smoke_test, ai_signal_is_valid, rss_query_url)
 
 
@@ -106,6 +106,30 @@ class ExternalSignalParserTests(unittest.TestCase):
         self.assertIsNone(ai_classify("Обзор рынка без торговой идеи"))
         mocked.return_value = {"symbol": "SBER", "direction": "SHORT", "confidence": 0.51}
         self.assertIsNone(ai_classify("Слабый неподтверждённый тезис"))
+
+
+    @patch("research_agent.external_signal_pipeline.time.sleep")
+    @patch("research_agent.external_signal_pipeline.certifi.where", return_value="/test/ca-bundle.pem")
+    @patch("research_agent.external_signal_pipeline.requests.get")
+    def test_quote_retries_transient_ssl_errors_with_verified_ca_bundle(self, mocked_get, mocked_ca, mocked_sleep):
+        response = unittest.mock.Mock()
+        response.json.return_value = {
+            "marketdata": {
+                "columns": ["SECID", "LAST", "UPDATETIME", "BOARDID"],
+                "data": [["SBER", 250.5, "2026-12-04 10:00:00", "TQBR"]],
+            }
+        }
+        response.raise_for_status.return_value = None
+        mocked_get.side_effect = [
+            __import__("requests").exceptions.SSLError("temporary TLS handshake failure"),
+            __import__("requests").exceptions.SSLError("temporary TLS handshake failure"),
+            response,
+        ]
+        result = quote("SBER")
+        self.assertEqual(result["price"], 250.5)
+        self.assertEqual(mocked_get.call_count, 3)
+        self.assertEqual(mocked_get.call_args.kwargs["verify"], "/test/ca-bundle.pem")
+        self.assertEqual([call.args[0] for call in mocked_sleep.call_args_list], [1, 2])
 
 
 if __name__ == "__main__":
