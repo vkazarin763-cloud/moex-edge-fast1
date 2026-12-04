@@ -1,0 +1,82 @@
+name: MOEX ISS pinned TLS validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - research_agent/external_signal_pipeline.py
+      - tests/test_external_signal_pipeline.py
+      - .github/workflows/external-signal-paper-trader.yml
+      - .github/workflows/moex-iss-tls-validation.yml
+
+permissions:
+  contents: read
+
+jobs:
+  moex-iss-tls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check requests certifi
+      - name: Download and verify Russian Trusted Root CA
+        env:
+          MOEX_ROOT_CA_SHA256: D26D2D0231B7C39F92CC738512BA54103519E4405D68B5BD703E9788CA8ECF31
+        run: |
+          set -euo pipefail
+          root_ca="$RUNNER_TEMP/russian_trusted_root_ca_pem.crt"
+          curl --fail --location --silent --show-error --insecure \
+            "https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt" \
+            -o "$root_ca"
+          fingerprint="$(openssl x509 -in "$root_ca" -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr '[:lower:]' '[:upper:]')"
+          test "$fingerprint" = "$MOEX_ROOT_CA_SHA256"
+          openssl x509 -in "$root_ca" -noout -subject -nameopt RFC2253 | grep -F "CN=Russian Trusted Root CA"
+          openssl x509 -in "$root_ca" -noout -checkend 0
+          openssl x509 -in "$root_ca" -noout -text | grep -F "CA:TRUE" >/dev/null
+          python - <<'PY'
+          import certifi, os, pathlib
+          root = pathlib.Path(os.environ["RUNNER_TEMP"])
+          bundle = root / "moex-ca-bundle.pem"
+          bundle.write_bytes(pathlib.Path(certifi.where()).read_bytes() + b"\\n" + (root / "russian_trusted_root_ca_pem.crt").read_bytes())
+          print("PASS: pinned Russian Trusted Root CA fingerprint and certificate constraints")
+          PY
+          echo "MOEX_CA_BUNDLE=$RUNNER_TEMP/moex-ca-bundle.pem" >> "$GITHUB_ENV"
+      - name: Run external signal unit tests
+        run: python -m unittest discover -s tests -p 'test_external_signal_pipeline.py' -v
+      - name: Verify live MOEX ISS TLS and read-only quote
+        run: |
+          python - <<'PY'
+          import json, os, requests
+          url = "https://iss.moex.com/iss/engines/stock/markets/shares/securities/ALRS.json"
+          params = {
+              "iss.meta": "off",
+              "iss.only": "marketdata",
+              "marketdata.columns": "SECID,LAST,UPDATETIME,BOARDID",
+          }
+          response = requests.get(url, params=params, timeout=20, verify=os.environ["MOEX_CA_BUNDLE"])
+          response.raise_for_status()
+          block = response.json().get("marketdata", {})
+          columns = block.get("columns", [])
+          rows = block.get("data", [])
+          if not rows:
+              raise SystemExit("FAIL: MOEX ISS returned no ALRS marketdata row")
+          ix = {name: index for index, name in enumerate(columns)}
+          row = rows[0]
+          price = float(row[ix["LAST"]])
+          if price <= 0:
+              raise SystemExit("FAIL: MOEX ISS returned an invalid ALRS LAST")
+          print("PASS: verified TLS request to public MOEX ISS")
+          print(json.dumps({
+              "symbol": "ALRS",
+              "last": price,
+              "updated_at": row[ix["UPDATETIME"]],
+              "board": row[ix["BOARDID"]],
+              "source": "MOEX ISS",
+              "tls_verification": "enabled",
+              "broker_order_calls": 0
+          }, ensure_ascii=False))
+          PY
