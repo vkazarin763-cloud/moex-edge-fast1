@@ -160,5 +160,39 @@ class ExternalSignalParserTests(unittest.TestCase):
         self.assertEqual(mocked_get.call_args.kwargs["verify"], "/etc/ssl/certs/ca-certificates.crt")
 
 
+    @patch.dict("os.environ", {"FINAM_API_SECRET": "test-secret"})
+    @patch("research_agent.external_signal_pipeline.requests.post")
+    @patch("research_agent.external_signal_pipeline.requests.get")
+    @patch("research_agent.external_signal_pipeline.ssl.get_default_verify_paths")
+    @patch("research_agent.external_signal_pipeline.certifi.where", return_value="/test/certifi.pem")
+    def test_quote_falls_back_to_finam_after_moex_certificate_failure(self, mocked_ca, mocked_paths, mocked_get, mocked_post):
+        mocked_paths.return_value = __import__("ssl").DefaultVerifyPaths(
+            cafile="/etc/ssl/certs/ca-certificates.crt", capath=None,
+            openssl_cafile_env="SSL_CERT_FILE", openssl_cafile="/etc/ssl/cert.pem",
+            openssl_capath_env="SSL_CERT_DIR", openssl_capath="/etc/ssl/certs",
+        )
+        auth_response = Mock()
+        auth_response.json.return_value = {"token": "test-jwt"}
+        auth_response.raise_for_status.return_value = None
+        mocked_post.return_value = auth_response
+        quote_response = Mock()
+        quote_response.json.return_value = {"quote": {
+            "last": {"value": "45.25"}, "timestamp": "2026-12-04T10:30:00Z"
+        }}
+        quote_response.raise_for_status.return_value = None
+        mocked_get.side_effect = [
+            __import__("requests").exceptions.SSLError("CERTIFICATE_VERIFY_FAILED: self-signed certificate"),
+            __import__("requests").exceptions.SSLError("CERTIFICATE_VERIFY_FAILED: self-signed certificate"),
+            quote_response,
+        ]
+        import research_agent.external_signal_pipeline as pipeline
+        pipeline._FINAM_QUOTE_TOKEN = None
+        result = quote("ALRS")
+        self.assertEqual(result["price"], 45.25)
+        self.assertEqual(result["data_origin"], "FINAM Trade API LastQuote")
+        self.assertIn("/v1/instruments/ALRS@MISX/quotes/latest", mocked_get.call_args.args[0])
+        self.assertEqual(mocked_get.call_args.kwargs["headers"]["Authorization"], "Bearer test-jwt")
+
+
 if __name__ == "__main__":
     unittest.main()
