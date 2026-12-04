@@ -217,3 +217,9 @@
 ## 2026-12-04 — External signal quote source fallback
 - Prefer MOEX ISS with certificate verification. If its certificate chain is rejected by both certifi and the OS CA store, use Finam Trade API LastQuote with FINAM_API_SECRET as a read-only market-data fallback.
 - Do not disable TLS verification or call account/order endpoints. Preserve the actual quote source in the record. If Finam auth or quote retrieval fails, keep the signal in WAIT/retry state.
+
+## 2026-12-04 — MOEX ISS Russian root CA trust
+- The GitHub Actions TLS diagnostic confirmed that iss.moex.com presents a certificate issued by Russian Trusted Sub CA, chaining to Russian Trusted Root CA; stock certifi and Ubuntu trust stores do not contain this root.
+- Add the Russian Trusted Root CA only to a dedicated MOEX quote CA bundle. The root is downloaded from the Gosuslugi/NCA distribution host and accepted only when its DER SHA-256 fingerprint matches the pinned value D26D2D0231B7C39F92CC738512BA54103519E4405D68B5BD703E9788CA8ECF31, its subject is Russian Trusted Root CA, it is a CA certificate, and it is not expired.
+- The bootstrap download uses curl --insecure only because the missing trust anchor prevents normal TLS validation; the downloaded bytes are not trusted unless the independent fingerprint check passes. All subsequent MOEX ISS requests continue normal TLS verification using the combined CA bundle.
+- The dedicated bundle is used only for MOEX ISS quote requests. Finam and other HTTPS requests retain their standard trust stores. Never use verify=False.
