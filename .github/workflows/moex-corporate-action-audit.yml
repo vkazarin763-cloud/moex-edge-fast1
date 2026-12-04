@@ -71,8 +71,41 @@ jobs:
           with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as out:
               out.write(Path("audit_summary.md").read_text(encoding="utf-8"))
           PY
+          elif [ -f research_diagnostic.json ]; then
+            python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          diagnostic = json.loads(Path("research_diagnostic.json").read_text(encoding="utf-8"))
+          lines = [
+              "# MOEX corporate-action price-basis audit",
+              "",
+              "**Status: BLOCKED — no completed TQBR history was established.**",
+              "",
+              f"- Error: {diagnostic.get('error', 'not provided')}",
+              f"- Calendar ceiling: {diagnostic.get('diagnostics', {}).get('calendar_date_ceiling')}",
+              f"- Tickers requested: {diagnostic.get('diagnostics', {}).get('tickers_requested')}",
+              f"- Tickers with rows: {diagnostic.get('diagnostics', {}).get('tickers_with_rows')}",
+              f"- Empty tickers: {diagnostic.get('diagnostics', {}).get('tickers_empty')}",
+              f"- Fetch failures: {diagnostic.get('diagnostics', {}).get('tickers_fetch_failed')}",
+              "- No price adjustment was performed; deposit comparison remains NOT_COMPARABLE.",
+              "",
+              "| Ticker | Fetch status | Rows | Positive-trade rows | Last returned date | Error |",
+              "|---|---|---:|---:|---|---|",
+          ]
+          for ticker, item in diagnostic.get("diagnostics", {}).get("per_ticker", {}).items():
+              safe_error = str(item.get("fetch_error") or "").replace("|", "/")
+              lines.append(
+                  f"| {ticker} | {item.get('fetch_status')} | {item.get('rows')} | "
+                  f"{item.get('positive_trade_rows')} | {item.get('last_returned_date')} | {safe_error} |"
+              )
+          Path("audit_summary.md").write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+          with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as out:
+              out.write(Path("audit_summary.md").read_text(encoding="utf-8"))
+          PY
           else
-            echo "Research report was not produced." >> "$GITHUB_STEP_SUMMARY"
+            echo "Neither research report nor diagnostic was produced; inspect the audit step logs." >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Upload audit report
         if: always()
@@ -81,6 +114,7 @@ jobs:
           name: moex-corporate-action-price-basis-audit
           path: |
             corporate_action_audit_report.json
+            research_diagnostic.json
             audit_summary.md
           if-no-files-found: warn
           retention-days: 30
