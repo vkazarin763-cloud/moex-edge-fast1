@@ -132,5 +132,33 @@ class ExternalSignalParserTests(unittest.TestCase):
         self.assertEqual([call.args[0] for call in mocked_sleep.call_args_list], [1, 2])
 
 
+    @patch("research_agent.external_signal_pipeline.ssl.get_default_verify_paths")
+    @patch("research_agent.external_signal_pipeline.certifi.where", return_value="/test/certifi.pem")
+    @patch("research_agent.external_signal_pipeline.requests.get")
+    def test_quote_falls_back_to_system_ca_after_certificate_verify_failure(self, mocked_get, mocked_ca, mocked_paths):
+        mocked_paths.return_value = __import__("ssl").DefaultVerifyPaths(
+            cafile="/etc/ssl/certs/ca-certificates.crt",
+            capath=None, openssl_cafile_env="SSL_CERT_FILE",
+            openssl_cafile="/etc/ssl/cert.pem",
+            openssl_capath_env="SSL_CERT_DIR", openssl_capath="/etc/ssl/certs",
+        )
+        response = Mock()
+        response.json.return_value = {
+            "marketdata": {
+                "columns": ["SECID", "LAST", "UPDATETIME", "BOARDID"],
+                "data": [["ALRS", 45.25, "2026-12-04 10:00:00", "TQBR"]],
+            }
+        }
+        response.raise_for_status.return_value = None
+        mocked_get.side_effect = [
+            __import__("requests").exceptions.SSLError("CERTIFICATE_VERIFY_FAILED: self-signed certificate in certificate chain"),
+            response,
+        ]
+        result = quote("ALRS")
+        self.assertEqual(result["price"], 45.25)
+        self.assertEqual(mocked_get.call_count, 2)
+        self.assertEqual(mocked_get.call_args.kwargs["verify"], "/etc/ssl/certs/ca-certificates.crt")
+
+
 if __name__ == "__main__":
     unittest.main()

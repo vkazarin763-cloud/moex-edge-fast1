@@ -1,5 +1,5 @@
 """External MOEX signal intake, AI panel and virtual trader. No broker orders."""
-import hashlib, html, json, os, re, time, certifi, xml.etree.ElementTree as ET
+import hashlib, html, json, os, re, ssl, time, certifi, xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -196,21 +196,41 @@ def telegram(token, offset):
     return items,next_offset
 
 def quote(symbol):
-    """Fetch a verified MOEX ISS quote; retry transient TLS handshake failures."""
+    """Fetch a verified MOEX ISS quote using certifi, then the OS CA store if needed."""
     url=f"{MOEX}/engines/stock/markets/shares/securities/{symbol}.json"
     params={"iss.meta":"off","iss.only":"marketdata","marketdata.columns":"SECID,LAST,UPDATETIME,BOARDID"}
+    certifi_bundle = certifi.where()
+    system_bundle = ssl.get_default_verify_paths().cafile
+    bundles = [certifi_bundle]
+    if system_bundle and system_bundle != certifi_bundle and os.path.isfile(system_bundle):
+        bundles.append(system_bundle)
+
     response = None
-    for attempt in range(3):
-        try:
-            # Use certifi's current CA bundle explicitly; never disable TLS verification.
-            response = requests.get(url, params=params, timeout=20, verify=certifi.where())
+    last_ssl_error = None
+    for bundle in bundles:
+        for attempt in range(3):
+            try:
+                # Both CA bundles verify the peer certificate; never disable TLS verification.
+                response = requests.get(url, params=params, timeout=20, verify=bundle)
+                last_ssl_error = None
+                break
+            except requests.exceptions.SSLError as exc:
+                last_ssl_error = exc
+                message = str(exc)
+                if "CERTIFICATE_VERIFY_FAILED" in message:
+                    print(f"MOEX ISS certificate was not trusted by {bundle}; trying the next trusted CA store.")
+                    break
+                if attempt == 2:
+                    break
+                delay = 1 + attempt
+                print(f"MOEX ISS TLS handshake failed for {symbol}; retrying in {delay}s ({attempt + 1}/2).")
+                time.sleep(delay)
+        if response is not None:
             break
-        except requests.exceptions.SSLError:
-            if attempt == 2:
-                raise
-            delay = 1 + attempt
-            print(f"MOEX ISS TLS handshake failed for {symbol}; retrying in {delay}s ({attempt + 1}/2).")
-            time.sleep(delay)
+    if response is None:
+        if last_ssl_error:
+            raise last_ssl_error
+        raise requests.exceptions.SSLError(f"No trusted CA bundle available for MOEX ISS quote {symbol}")
     response.raise_for_status()
     b=response.json().get("marketdata",{})
     ix={c:i for i,c in enumerate(b.get("columns",[]))}
