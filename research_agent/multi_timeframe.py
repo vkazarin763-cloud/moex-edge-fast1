@@ -268,7 +268,15 @@ def collect_multi_timeframe(
             # provider failure visible; fallback candles are never mislabeled.
             moex_error = f"{type(exc).__name__}: {exc}"
             try:
-                daily_start = current - timedelta(days=365)
+                # Finam daily candles are stamped at 00:00 UTC. A rolling
+                # timestamp such as 06:37 UTC on the first requested day
+                # wrongly excludes that day's candle; request from the UTC
+                # calendar-day boundary instead.
+                daily_start_date = (current - timedelta(days=365)).date()
+                daily_start = datetime(
+                    daily_start_date.year, daily_start_date.month,
+                    daily_start_date.day, tzinfo=timezone.utc,
+                )
                 raw_daily = client.fetch_bars(
                     f"{ticker}@MISX", "TIME_FRAME_D", daily_start, current
                 )
