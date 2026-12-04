@@ -9,6 +9,7 @@ class FakeFinamClient:
     def fetch_bars(self, symbol, timeframe, start, end):
         self.calls = getattr(self, "calls", [])
         self.calls.append((symbol, timeframe))
+        self.call_args = (symbol, timeframe, start, end)
         if timeframe != "TIME_FRAME_D":
             return []
         return [FinamBar(
@@ -39,6 +40,12 @@ class MultiTimeframeD1FallbackTests(unittest.TestCase):
         self.assertIn("MOEX ISS HTTP 503", daily["moex_iss_error"])
         self.assertEqual(daily["completed_bars"], 1)
         self.assertEqual(client.calls, [("SBER@MISX", "TIME_FRAME_D")])
+        # The request must include the first calendar day's midnight stamp.
+        # This is the boundary that was rejected in the 2026-12-04 batch.
+        daily_start = client.call_args[0][2]
+        self.assertEqual(daily_start.hour, 0)
+        self.assertEqual(daily_start.minute, 0)
+        self.assertEqual(daily_start.utcoffset().total_seconds(), 0)
 
 
 if __name__ == "__main__":
