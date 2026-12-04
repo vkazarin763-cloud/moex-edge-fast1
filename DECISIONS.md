@@ -217,3 +217,10 @@
 ## 2026-12-04 — External signal quote source fallback
 - Prefer MOEX ISS with certificate verification. If its certificate chain is rejected by both certifi and the OS CA store, use Finam Trade API LastQuote with FINAM_API_SECRET as a read-only market-data fallback.
 - Do not disable TLS verification or call account/order endpoints. Preserve the actual quote source in the record. If Finam auth or quote retrieval fails, keep the signal in WAIT/retry state.
+
+
+## 2026-12-04 — MOEX ISS Russian NCA certificate trust
+- MOEX documents that its API integrations may fail TLS verification after migration to certificates issued by the Russian National Certification Authority; the root and issuing certificates are published through the official Gosuslugi certificate portal.
+- The external-signal workflow downloads the Russian Trusted Root CA and Russian Trusted Sub CA from the official gu-st.ru endpoints using normally verified HTTPS (no insecure TLS bootstrap), checks the expected certificate subjects, and verifies the issuing certificate against the root before building a combined bundle.
+- MOEX quote retrieval prefers this bundle, then certifi, then the OS trust store. TLS verification remains enabled throughout; if all MOEX trust stores reject the chain, the existing read-only Finam LastQuote fallback remains available.
+- No account, order, SL/TP or execution endpoint is used. This change only affects read-only market-data retrieval and paper-signal verification.

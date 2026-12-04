@@ -27,6 +27,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Validate official Russian NCA certificate downloads
+        run: |
+          set -euo pipefail
+          ROOT_CERT="$RUNNER_TEMP/russian_trusted_root_ca_pem.crt"
+          SUB_CERT="$RUNNER_TEMP/russian_trusted_sub_ca_pem.crt"
+          curl --proto '=https' --tlsv1.2 --retry 3 --fail --location --silent --show-error \
+            https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt -o "$ROOT_CERT"
+          curl --proto '=https' --tlsv1.2 --retry 3 --fail --location --silent --show-error \
+            https://gu-st.ru/content/lending/russian_trusted_sub_ca_pem.crt -o "$SUB_CERT"
+          openssl x509 -in "$ROOT_CERT" -noout -subject | grep -F "Russian Trusted Root CA"
+          openssl x509 -in "$SUB_CERT" -noout -subject | grep -F "Russian Trusted Sub CA"
+          openssl verify -CAfile "$ROOT_CERT" "$SUB_CERT"
       - name: Compile isolated research module
         run: python -m compileall -q research_agent tests
       - name: Run research unit tests

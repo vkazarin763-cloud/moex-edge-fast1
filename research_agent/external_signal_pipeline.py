@@ -242,8 +242,15 @@ def quote(symbol):
     params={"iss.meta":"off","iss.only":"marketdata","marketdata.columns":"SECID,LAST,UPDATETIME,BOARDID"}
     certifi_bundle = certifi.where()
     system_bundle = ssl.get_default_verify_paths().cafile
-    bundles = [certifi_bundle]
-    if system_bundle and system_bundle != certifi_bundle and os.path.isfile(system_bundle):
+    bundles = []
+    # GitHub Actions downloads the official Russian NCA root + issuing certificates
+    # over normally verified HTTPS and builds this combined bundle before execution.
+    moex_bundle = os.getenv("MOEX_ISS_CA_BUNDLE", "").strip()
+    if moex_bundle and os.path.isfile(moex_bundle):
+        bundles.append(moex_bundle)
+    if certifi_bundle and certifi_bundle not in bundles:
+        bundles.append(certifi_bundle)
+    if system_bundle and system_bundle not in bundles and os.path.isfile(system_bundle):
         bundles.append(system_bundle)
 
     response = None

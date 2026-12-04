@@ -35,6 +35,36 @@ jobs:
           python-version: "3.11"
       - name: Install dependency
         run: python -m pip install --disable-pip-version-check --upgrade requests certifi
+      - name: Prepare verified Russian NCA CA bundle for MOEX ISS
+        run: |
+          set -euo pipefail
+          ROOT_CERT="$RUNNER_TEMP/russian_trusted_root_ca_pem.crt"
+          SUB_CERT="$RUNNER_TEMP/russian_trusted_sub_ca_pem.crt"
+          # These are the official certificate URLs referenced by MOEX/Gosuslugi.
+          # Keep normal HTTPS verification enabled while downloading the trust anchors.
+          curl --proto '=https' --tlsv1.2 --retry 3 --fail --location --silent --show-error \
+            https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt -o "$ROOT_CERT"
+          curl --proto '=https' --tlsv1.2 --retry 3 --fail --location --silent --show-error \
+            https://gu-st.ru/content/lending/russian_trusted_sub_ca_pem.crt -o "$SUB_CERT"
+          openssl x509 -in "$ROOT_CERT" -noout -subject | grep -F "Russian Trusted Root CA"
+          openssl x509 -in "$SUB_CERT" -noout -subject | grep -F "Russian Trusted Sub CA"
+          openssl verify -CAfile "$ROOT_CERT" "$SUB_CERT"
+          python - <<'PY'
+          import certifi, os, pathlib, ssl
+          root = pathlib.Path(os.environ["RUNNER_TEMP"])
+          parts = [pathlib.Path(certifi.where()).read_bytes()]
+          system_ca = ssl.get_default_verify_paths().cafile
+          if system_ca and pathlib.Path(system_ca).is_file():
+              parts.append(pathlib.Path(system_ca).read_bytes())
+          parts.extend([
+              (root / "russian_trusted_root_ca_pem.crt").read_bytes(),
+              (root / "russian_trusted_sub_ca_pem.crt").read_bytes(),
+          ])
+          bundle = root / "moex-iss-ca-bundle.pem"
+          bundle.write_bytes(b"\n".join(parts) + b"\n")
+          print("Prepared verified CA bundle:", bundle)
+          PY
+          echo "MOEX_ISS_CA_BUNDLE=$RUNNER_TEMP/moex-iss-ca-bundle.pem" >> "$GITHUB_ENV"
       - name: Diagnose MOEX ISS TLS certificate chain
         continue-on-error: true
         run: |
