@@ -237,13 +237,18 @@ def finam_quote(symbol):
 
 
 def quote(symbol):
-    """Fetch a verified MOEX ISS quote using certifi, then the OS CA store if needed."""
+    """Fetch a verified MOEX ISS quote using the pinned MOEX root, certifi and OS CA stores."""
     url=f"{MOEX}/engines/stock/markets/shares/securities/{symbol}.json"
     params={"iss.meta":"off","iss.only":"marketdata","marketdata.columns":"SECID,LAST,UPDATETIME,BOARDID"}
     certifi_bundle = certifi.where()
     system_bundle = ssl.get_default_verify_paths().cafile
-    bundles = [certifi_bundle]
-    if system_bundle and system_bundle != certifi_bundle and os.path.isfile(system_bundle):
+    bundles = []
+    moex_bundle = os.getenv("MOEX_CA_BUNDLE", "").strip()
+    if moex_bundle and os.path.isfile(moex_bundle):
+        bundles.append(moex_bundle)
+    if certifi_bundle not in bundles:
+        bundles.append(certifi_bundle)
+    if system_bundle and system_bundle not in bundles and os.path.isfile(system_bundle):
         bundles.append(system_bundle)
 
     response = None

@@ -108,6 +108,7 @@ class ExternalSignalParserTests(unittest.TestCase):
         self.assertIsNone(ai_classify("Слабый неподтверждённый тезис"))
 
 
+    @patch.dict("os.environ", {"MOEX_CA_BUNDLE": ""})
     @patch("research_agent.external_signal_pipeline.time.sleep")
     @patch("research_agent.external_signal_pipeline.certifi.where", return_value="/test/ca-bundle.pem")
     @patch("research_agent.external_signal_pipeline.requests.get")
@@ -132,6 +133,32 @@ class ExternalSignalParserTests(unittest.TestCase):
         self.assertEqual([call.args[0] for call in mocked_sleep.call_args_list], [1, 2])
 
 
+    @patch.dict("os.environ", {"MOEX_CA_BUNDLE": "/test/moex-ca-bundle.pem"})
+    @patch("research_agent.external_signal_pipeline.os.path.isfile", return_value=True)
+    @patch("research_agent.external_signal_pipeline.requests.get")
+    @patch("research_agent.external_signal_pipeline.ssl.get_default_verify_paths")
+    @patch("research_agent.external_signal_pipeline.certifi.where", return_value="/test/certifi.pem")
+    def test_quote_prefers_pinned_moex_ca_bundle(self, mocked_ca, mocked_paths, mocked_get, mocked_isfile):
+        mocked_paths.return_value = __import__("ssl").DefaultVerifyPaths(
+            cafile="/etc/ssl/certs/ca-certificates.crt", capath=None,
+            openssl_cafile_env="SSL_CERT_FILE", openssl_cafile="/etc/ssl/cert.pem",
+            openssl_capath_env="SSL_CERT_DIR", openssl_capath="/etc/ssl/certs",
+        )
+        response = Mock()
+        response.json.return_value = {
+            "marketdata": {
+                "columns": ["SECID", "LAST", "UPDATETIME", "BOARDID"],
+                "data": [["ALRS", 45.25, "2026-12-04 10:00:00", "TQBR"]],
+            }
+        }
+        response.raise_for_status.return_value = None
+        mocked_get.return_value = response
+        result = quote("ALRS")
+        self.assertEqual(result["price"], 45.25)
+        self.assertEqual(mocked_get.call_args.kwargs["verify"], "/test/moex-ca-bundle.pem")
+
+
+    @patch.dict("os.environ", {"MOEX_CA_BUNDLE": ""})
     @patch("research_agent.external_signal_pipeline.ssl.get_default_verify_paths")
     @patch("research_agent.external_signal_pipeline.certifi.where", return_value="/test/certifi.pem")
     @patch("research_agent.external_signal_pipeline.requests.get")
@@ -160,7 +187,7 @@ class ExternalSignalParserTests(unittest.TestCase):
         self.assertEqual(mocked_get.call_args.kwargs["verify"], "/etc/ssl/certs/ca-certificates.crt")
 
 
-    @patch.dict("os.environ", {"FINAM_API_SECRET": "test-secret"})
+    @patch.dict("os.environ", {"FINAM_API_SECRET": "test-secret", "MOEX_CA_BUNDLE": ""})
     @patch("research_agent.external_signal_pipeline.requests.post")
     @patch("research_agent.external_signal_pipeline.requests.get")
     @patch("research_agent.external_signal_pipeline.ssl.get_default_verify_paths")
