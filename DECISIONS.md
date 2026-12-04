@@ -212,3 +212,8 @@
 ## 2026-12-04 — MOEX ISS system trust fallback
 - When certifi rejects the MOEX ISS certificate chain, retry using the OS default CA bundle if it exists and differs from certifi's bundle.
 - Keep TLS certificate verification enabled for both trust stores; never use verify=False. Persistent certificate errors must remain WAIT/fail-closed.
+
+
+## 2026-12-04 — External signal quote source fallback
+- Prefer MOEX ISS with certificate verification. If its certificate chain is rejected by both certifi and the OS CA store, use Finam Trade API LastQuote with FINAM_API_SECRET as a read-only market-data fallback.
+- Do not disable TLS verification or call account/order endpoints. Preserve the actual quote source in the record. If Finam auth or quote retrieval fails, keep the signal in WAIT/retry state.
