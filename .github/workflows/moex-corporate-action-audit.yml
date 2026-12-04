@@ -118,3 +118,12 @@ jobs:
             audit_summary.md
           if-no-files-found: warn
           retention-days: 30
+      - name: Mark blocked audit as failed after preserving diagnostics
+        if: always()
+        env:
+          AUDIT_OUTCOME: ${{ steps.audit.outcome }}
+        run: |
+          if [ "$AUDIT_OUTCOME" != "success" ]; then
+            echo "Corporate-action audit is blocked or failed; diagnostic artifact was preserved when available." >&2
+            exit 1
+          fi
