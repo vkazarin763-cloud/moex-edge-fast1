@@ -1,5 +1,10 @@
 # Changelog MOEX EDGE
 
+## 2026-12-04 — MOEX ISS Russian root CA pinning
+- Added a dedicated MOEX quote CA bundle containing certifi roots plus the Russian Trusted Root CA.
+- The root certificate bootstrap is accepted only after SHA-256 fingerprint, subject, CA constraint and expiry checks; the downloaded root is not trusted based on an insecure transport alone.
+- MOEX quote requests keep TLS verification enabled. The custom CA bundle is scoped to MOEX ISS; other API connections keep their normal trust stores.
+
 ## 2026-12-03 — MOEX Agent V1 перевод на ручной запуск
 - Удалено почасовое расписание `moex-agent-v1-paper.yml`; оставлен только `workflow_dispatch`.
 - Причина: параллельный почасовой эксперимент дублировал нагрузку рядом с AI Virtual Agent и не был необходим для основного Options Scanner.
