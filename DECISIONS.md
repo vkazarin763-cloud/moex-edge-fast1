@@ -201,3 +201,9 @@
 - Фондовые SMA Trend 10w оставлены исследовательским кандидатом, но не promoted: сырые цены, fold coverage 15/15/11, неодинаковые календарные окна между инструментами, total-return и deposit hurdle не подтверждены.
 - Все 2,184 депозитных сравнения остаются NOT_COMPARABLE. Не использовать Finam dividend date как ex-date и не корректировать цены до сверки коэффициентов сплитов и исторических правил фондов.
 - PR #255 остаётся reviewable research-only переносом; старый PR #253 не использовать как основу. Ни один executor/live workflow не запускался в рамках этого research batch.
+
+
+## 2026-12-04 — External signal quote SSL handling
+- For MOEX ISS quote requests, keep certificate verification enabled and use certifi's CA bundle. Retry transient requests SSLError up to three total attempts with 1s/2s backoff.
+- Never use verify=False or suppress certificate validation. Persistent TLS errors must continue to fail closed as WAIT and keep the signal queued for retry.
+- Update requests/certifi in the external-signal Actions job and cover retry behavior with mocked tests only.
