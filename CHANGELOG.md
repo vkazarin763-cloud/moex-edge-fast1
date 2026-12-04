@@ -220,3 +220,9 @@
 - External-signal quote retrieval now uses the current certifi CA bundle explicitly and retries transient SSL handshake failures up to three attempts with short backoff.
 - TLS certificate verification remains enabled; no insecure verify=False fallback was added.
 - External signal workflow upgrades requests and certifi before running. Added a mocked regression test for retry behavior; no broker/account endpoints or real orders are involved.
+
+
+## 2026-12-04 — MOEX ISS system CA fallback
+- After the observed CERTIFICATE_VERIFY_FAILED response, quote retrieval now tries the OS-provided CA bundle as a second verified trust store after certifi.
+- Certificate verification remains enabled for both bundles; persistent TLS errors still fail closed.
+- Added a mocked regression test for the system CA fallback.
