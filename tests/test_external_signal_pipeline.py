@@ -108,6 +108,7 @@ class ExternalSignalParserTests(unittest.TestCase):
         self.assertIsNone(ai_classify("Слабый неподтверждённый тезис"))
 
 
+    @patch.dict("os.environ", {"MOEX_CA_BUNDLE": ""})
     @patch("research_agent.external_signal_pipeline.time.sleep")
     @patch("research_agent.external_signal_pipeline.certifi.where", return_value="/test/ca-bundle.pem")
     @patch("research_agent.external_signal_pipeline.requests.get")
@@ -132,6 +133,7 @@ class ExternalSignalParserTests(unittest.TestCase):
         self.assertEqual([call.args[0] for call in mocked_sleep.call_args_list], [1, 2])
 
 
+    @patch.dict("os.environ", {"MOEX_CA_BUNDLE": ""})
     @patch("research_agent.external_signal_pipeline.ssl.get_default_verify_paths")
     @patch("research_agent.external_signal_pipeline.certifi.where", return_value="/test/certifi.pem")
     @patch("research_agent.external_signal_pipeline.requests.get")
@@ -160,7 +162,7 @@ class ExternalSignalParserTests(unittest.TestCase):
         self.assertEqual(mocked_get.call_args.kwargs["verify"], "/etc/ssl/certs/ca-certificates.crt")
 
 
-    @patch.dict("os.environ", {"FINAM_API_SECRET": "test-secret"})
+    @patch.dict("os.environ", {"FINAM_API_SECRET": "test-secret", "MOEX_CA_BUNDLE": ""})
     @patch("research_agent.external_signal_pipeline.requests.post")
     @patch("research_agent.external_signal_pipeline.requests.get")
     @patch("research_agent.external_signal_pipeline.ssl.get_default_verify_paths")
