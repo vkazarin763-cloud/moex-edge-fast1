@@ -32,12 +32,28 @@ jobs:
       - name: Check out selected experimental branch
         uses: actions/checkout@v4
         with:
-          ref: experiment/tradingagents-groq-evaluation
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
+      - name: Install pinned Russian Trusted Root CA for MOEX ISS
+        env:
+          MOEX_ROOT_CA_SHA256: D26D2D0231B7C39F92CC738512BA54103519E4405D68B5BD703E9788CA8ECF31
+        run: |
+          set -euo pipefail
+          root_ca="$RUNNER_TEMP/russian_trusted_root_ca_pem.crt"
+          curl --fail --location --silent --show-error --insecure \
+            "https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt" \
+            -o "$root_ca"
+          fingerprint="$(openssl x509 -in "$root_ca" -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr '[:lower:]' '[:upper:]')"
+          test "$fingerprint" = "$MOEX_ROOT_CA_SHA256"
+          openssl x509 -in "$root_ca" -noout -subject -nameopt RFC2253 | grep -F "CN=Russian Trusted Root CA"
+          openssl x509 -in "$root_ca" -noout -checkend 0
+          openssl x509 -in "$root_ca" -noout -text | grep -F "CA:TRUE" >/dev/null
+          echo "MOEX_CA_BUNDLE=$root_ca" >> "$GITHUB_ENV"
 
       - name: Resolve dates in Moscow timezone
         id: dates
