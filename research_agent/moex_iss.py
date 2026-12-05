@@ -7,6 +7,8 @@ from __future__ import annotations
 import csv
 import json
 import math
+import os
+import ssl
 import time
 from dataclasses import dataclass
 from datetime import date, datetime
@@ -42,7 +44,9 @@ def _get_json(url: str, timeout: int = 20, retries: int = 3,
     for attempt in range(retries):
         try:
             request = Request(url, headers={"User-Agent": "MOEX-EDGE-Research-Agent/1.0"})
-            with urlopen(request, timeout=timeout) as response:
+            ca_bundle = os.getenv("MOEX_CA_BUNDLE", "").strip()
+            context = ssl.create_default_context(cafile=ca_bundle or None)
+            with urlopen(request, timeout=timeout, context=context) as response:
                 if response.status != 200:
                     raise ISSDataError(f"MOEX ISS HTTP status {response.status}")
                 payload = json.loads(response.read().decode("utf-8"))

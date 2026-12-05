@@ -1,3 +1,8 @@
+## 2026-12-05 — MOEX ISS research TLS trust
+- Added a research-only CA-bundle hook to `research_agent/moex_iss.py`; TLS verification remains enabled and the bundle is scoped to MOEX ISS.
+- Added pinned Russian Trusted Root CA validation to the manual historical research workflow and switched it from a stale experimental checkout to `main`.
+- Added a unit test for CA-bundle selection. Multi-year history is not yet validated; wait for PR #274 CI and a manual read-only batch before treating the TLS issue as resolved.
+
 # Changelog MOEX EDGE
 
 ## 2026-12-03 — MOEX Agent V1 перевод на ручной запуск
