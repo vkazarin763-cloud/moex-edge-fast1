@@ -298,3 +298,9 @@
 
 ## 2026-12-05 — MOEX ISS research TLS follow-up
 A separate research-only change is proposed in PR #274 (`fix/moex-iss-research-ca-bundle-20261205`). The MOEX ISS client can use `MOEX_CA_BUNDLE` via a verified SSL context; no TLS verification is disabled. The manual historical research workflow now targets `main` and validates the Russian Trusted Root CA fingerprint before use. Unit tests and workflow checks are pending. The separate PR #271 TLS probe successfully completed a verified read-only ALRS quote, but it is divergent from current `main` and is not merged. This does not yet prove that multi-year TQBR history retrieval works. Keep all strategy and deposit comparisons on their existing evidence gates; raw price series are not total return.
+
+
+## 2026-12-06 — MOEX ISS CA bundle rollout scope
+- Autonomous research run #87 (2026-12-06, main SHA a32b4bd) failed before producing market data: 44/44 TQBR history requests failed TLS certificate verification; the uploaded diagnostic artifact contains no price rows. This is a transport trust failure, not evidence that the securities have no history.
+- PR #274 now installs and fingerprint-validates the pinned Russian Trusted Root CA in both the manual historical workflow and the scheduled autonomous research workflow, then passes the bundle through MOEX_CA_BUNDLE to the MOEX-only SSL context. TLS verification remains enabled; no HTTP fallback or unverified market data is permitted.
+- PR #274 CI checks passed on its prior head, but the latest workflow extension must complete CI and a fresh read-only run before claiming historical retrieval is restored. Keep price adjustment and deposit comparison disabled until the separate corporate-action/ex-date and fund-distribution gates are satisfied.
