@@ -1,3 +1,12 @@
+## 2026-12-06 — Extend pinned MOEX CA to autonomous research
+- The scheduled autonomous research workflow now installs the same fingerprint-pinned Russian Trusted Root CA as the manual historical workflow before calling the MOEX ISS client.
+- Both workflows retain certificate verification and pass the CA bundle only to the MOEX ISS client. Await CI and a fresh read-only market-data run; no data-retrieval success is claimed yet.
+
+## 2026-12-05 — MOEX ISS research TLS trust
+- Added a research-only CA-bundle hook to `research_agent/moex_iss.py`; TLS verification remains enabled and the bundle is scoped to MOEX ISS.
+- Added pinned Russian Trusted Root CA validation to the manual historical research workflow and switched it from a stale experimental checkout to `main`.
+- Added a unit test for CA-bundle selection. Multi-year history is not yet validated; wait for PR #274 CI and a manual read-only batch before treating the TLS issue as resolved.
+
 # Changelog MOEX EDGE
 
 ## 2026-12-03 — MOEX Agent V1 перевод на ручной запуск

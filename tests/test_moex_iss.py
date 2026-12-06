@@ -1,8 +1,10 @@
 import unittest
+import os
+from unittest.mock import patch, MagicMock
 from urllib.parse import urlparse, parse_qs
 
 from research_agent.moex_iss import (
-    fetch_candles, fetch_history_records, ISSDataError,
+    fetch_candles, fetch_history_records, ISSDataError, _get_json,
 )
 
 
@@ -21,6 +23,21 @@ def history_response(rows, columns=None):
 
 
 class MOEXISSTests(unittest.TestCase):
+
+    def test_get_json_uses_scoped_moex_ca_bundle_with_tls_verification(self):
+        response = MagicMock()
+        response.status = 200
+        response.read.return_value = b'{"ok": true}'
+        context = object()
+        with patch.dict(os.environ, {"MOEX_CA_BUNDLE": "/tmp/moex-ca.pem"}):
+            with patch("research_agent.moex_iss.ssl.create_default_context", return_value=context) as make_context:
+                with patch("research_agent.moex_iss.urlopen") as open_url:
+                    open_url.return_value.__enter__.return_value = response
+                    payload = _get_json("https://iss.moex.com/test", retries=1)
+        make_context.assert_called_once_with(cafile="/tmp/moex-ca.pem")
+        self.assertIs(open_url.call_args.kwargs["context"], context)
+        self.assertEqual(payload, {"ok": True})
+
     def test_paginates_and_preserves_rows(self):
         calls = []
         pages = [
