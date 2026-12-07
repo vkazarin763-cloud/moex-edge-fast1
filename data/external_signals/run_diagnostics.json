@@ -1,81 +1,126 @@
 {
-  "timestamp_utc": "2026-12-07T13:04:58+00:00",
+  "timestamp_utc": "2026-12-07T14:58:16+00:00",
   "intake": {
     "rss_items": 700,
     "telegram_items": 0,
     "total_items": 700,
-    "unparsed_or_ambiguous": 40,
-    "stale": 629,
+    "unparsed_or_ambiguous": 33,
+    "stale": 636,
     "already_seen": 31,
     "undated_items": 0,
     "rejection_reasons": {
-      "no_ticker": 34,
-      "multiple_tickers": 3,
-      "retrospective": 3
+      "no_direction": 2,
+      "no_ticker": 28,
+      "retrospective": 2,
+      "multiple_tickers": 1
     },
     "stale_samples": [
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Mon, 07 Dec 2026 07:39:44 +0300",
-        "age_hours": 8.42,
-        "text": "Politico узнало о готовности ЕС смягчить санкции против России в рамках сделки по Украине При этом ЕС разрабатывает механизм немедленного возобновления санкций в случае нарушения соглашения..."
-      },
-      {
-        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-06&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sun, 06 Dec 2026 17:37:24 GMT",
-        "age_hours": 19.46,
-        "text": "ВТБ: продажи ипотеки в 2027 году превысят 5 трлн рублей - Живая Кубань ВТБ: продажи ипотеки в 2027 году превысят 5 трлн рублей Живая Кубань"
-      },
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Sun, 06 Dec 2026 18:54:53 +0300",
-        "age_hours": 21.17,
-        "text": "Российский рынок растерял рост по итогам торгов в воскресенье Индекс МосБиржи закрылся на отметке 2272,08 пункта..."
-      },
-      {
-        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-06&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sun, 06 Dec 2026 14:36:56 GMT",
-        "age_hours": 22.47,
-        "text": "Яндекс добавил инвестиции в поиск - Smart-Lab Яндекс добавил инвестиции в поиск Smart-Lab"
-      },
-      {
-        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-06&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sun, 06 Dec 2026 13:18:23 GMT",
-        "age_hours": 23.78,
-        "text": "Прогноз погоды на 7 декабря в Новосибирске сделали синоптики - Все новости Новосибирской области Прогноз погоды на 7 декабря в Новосибирске сделали синоптики Все новости Новосибирской области"
-      },
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Sun, 06 Dec 2026 14:51:28 +0300",
-        "age_hours": 25.23,
-        "text": "Новак назвал ситуацию на российском рынке топлива сложной По словам вице-премьера, власти и нефтяники делают все возможное для обеспечения российского рынка..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Sun, 06 Dec 2026 14:47:20 +0300",
-        "age_hours": 25.29,
-        "text": "Силуанов заявил, что дефицит бюджета России в 2026 году составит менее 3% ВВП При этом в действующей редакции закона о бюджете дефицит на текущий год ожидается на уровне 3,2% ВВП..."
+        "published_at": "Mon, 07 Dec 2026 09:54:55 +0300",
+        "age_hours": 8.06,
+        "text": "Акционеры \"ФосАгро\" одобрили дивиденды за 9 месяцев в размере 309 рублей Дата закрытия реестра для их получения - 13 декабря 2026 года..."
       },
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Sun, 06 Dec 2026 14:07:36 +0300",
-        "age_hours": 25.96,
-        "text": "Динамика денежной массы в России не должна играть в пользу ужесточения политики ЦБ С начала года М2 выросла на 7,8%, это выше траектории 2016-2019 годов, что отчасти связано с бюджетными авансами начала года..."
+        "published_at": "Mon, 07 Dec 2026 09:42:40 +0300",
+        "age_hours": 8.26,
+        "text": "Размещение флоатера позволит снять навес предложения с длинного конца кривой госбумаг Индекс RGBI обновил минимумы этого года..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Mon, 07 Dec 2026 09:42:18 +0300",
+        "age_hours": 8.27,
+        "text": "ЦБ будет стимулировать банки формировать резервы Как показал опыт 2025 г., кредитный риск и финансовая стабильность имеют приоритет..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Mon, 07 Dec 2026 09:37:18 +0300",
+        "age_hours": 8.35,
+        "text": "Спрос на инвалюту до конца года будет нарастать Это связано с сезонным ростом импорта товаров и услуг и с активизацией спроса на валюту в условиях традиционного значительного прироста рублёвой денежной массы в декабре..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Mon, 07 Dec 2026 09:33:58 +0300",
+        "age_hours": 8.41,
+        "text": "Рынок подрастает, в лидерах - \"Сегежа\" и \"Газпром\" \"Циан\" в минусе на 0,5% - сегодня компания рассмотрит оферту \"Т-Технологий\"..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Mon, 07 Dec 2026 09:27:43 +0300",
+        "age_hours": 8.51,
+        "text": "Уровень 2200 пунктов по индексу МосБиржи вполне реален Среднесрочно остаются интересными дивидендные акции с крепким балансом..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Mon, 07 Dec 2026 09:23:14 +0300",
+        "age_hours": 8.58,
+        "text": "«Сегежа» намерена увеличить OIBDA и выйти в плюс по FCF в 2027 году В начале следующего года компания планирует представить стратегию развития..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Mon, 07 Dec 2026 09:19:25 +0300",
+        "age_hours": 8.65,
+        "text": "Вернуть оптимизм в рынок может прямая линия и бoльшaя кoнфepeнция Путина Рынок две недели торговал в боковике надежду на следующий этап переговоров, но даты нe пoявилoсь — «надежда закрыла позиции»..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Mon, 07 Dec 2026 09:13:40 +0300",
+        "age_hours": 8.74,
+        "text": "«М.Видео» перезапускает бренд «Эльдорадо» Магазин перейдет в формат хард-дискаунтера с 2027 года..."
       },
       {
         "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-06&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sun, 06 Dec 2026 09:35:57 GMT",
-        "age_hours": 27.48,
-        "text": "План ВТБ по прибыли на 2026 год под угрозой. Что будет с дивидендами? - Финам План ВТБ по прибыли на 2026 год под угрозой. Что будет с дивидендами? Финам"
-      },
-      {
-        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-06&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Sun, 06 Dec 2026 09:25:31 GMT",
-        "age_hours": 27.66,
-        "text": "Как купить биткоин легально: на форуме ВТБ «Россия зовет!» разобрали правила, лимиты и риски - ЯСИА Как купить биткоин легально: на форуме ВТБ «Россия зовет!» разобрали правила, лимиты и риски ЯСИА"
+        "published_at": "Mon, 07 Dec 2026 06:00:00 GMT",
+        "age_hours": 8.97,
+        "text": "«Элегантные решения учитывают интересы всех сторон» - Эксперт «Элегантные решения учитывают интересы всех сторон» Эксперт"
       }
     ],
     "rejection_samples": [
+      {
+        "reason": "no_direction",
+        "text": "Объём инвестиций через внебиржевую платформу ВТБ Регистратор превысил 10 млрд руб. - AKM.RU Объём инвестиций через внебиржевую платформу ВТБ Регистратор превысил 10 млрд руб. AKM.RU"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Инвесторы не дождались позитивных новостей от политиков Индекс МосБиржи ушел ниже 2250 пунктов...",
+        "published_at": "Mon, 07 Dec 2026 17:44:31 +0300",
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "ЦБ снизил официальный курс доллара выше 83,2502 рублей на 8 декабря Курс евро ушел ниже 90 рублей...",
+        "published_at": "Mon, 07 Dec 2026 17:40:09 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Мосбиржа предлагает внедрить механизм выкупа акций у миноритариев при делистинге по решению биржи В настоящее время процедура делистинга предусмотрена законодательством по желанию самой компании...",
+        "published_at": "Mon, 07 Dec 2026 17:34:32 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Договоренности с банками снижают риски банкротства \"Самолета\", но не решают фундаментальных проблем бизнеса Держателям облигаций \"Самолета\" стоит готовиться к принудительному пересмотру первоначальных условий обслуживания и погашения долга...",
+        "published_at": "Mon, 07 Dec 2026 17:21:43 +0300",
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "О чем говорит статистика РЖД? Импорт набирает скорость...",
+        "published_at": "Mon, 07 Dec 2026 17:17:05 +0300",
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
+      },
+      {
+        "reason": "no_direction",
+        "text": "АКРА подтвердило кредитный рейтинг «Яндекса» на уровне ААА(RU) Прогноз - «стабильный»..."
+      },
+      {
+        "reason": "retrospective",
+        "text": "Акционеры «ИНАРКТИКА» утвердили дивиденды за 9 месяцев в размере 10 рублей на акцию Дата закрытия дивидендного реестра – 15 декабря текущего года...",
+        "published_at": "Mon, 07 Dec 2026 16:32:11 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+      },
       {
         "reason": "no_ticker",
         "text": "Курс рубля на неделе останется в диапазоне 82–84,5 за доллар Снижение покупок валюты может не оказать поддержки...",
@@ -87,61 +132,13 @@
         "text": "\"Самолет\": выходим из облигаций? Долговые бумаги компании выглядят неинтересно...",
         "published_at": "Mon, 07 Dec 2026 15:28:18 +0300",
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "В АФК \"Система\" ситуация в моменте стала лучше Наметилась положительная динамика по снижению долговой нагрузки...",
-        "published_at": "Mon, 07 Dec 2026 15:18:31 +0300",
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Акции «Самолета» в моменте падали на 11% ввиду сообщений о планируемом заключении соглашения о санации Компания объявила о проведении голосования в рамках ВОСА по заключению договора о синдицированном кредите...",
-        "published_at": "Mon, 07 Dec 2026 14:54:08 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "multiple_tickers",
-        "text": "«ВТБ Капитал Трейдинг» организует продажу 7.8% минус 1 акция Совкомфлота - AKM.RU «ВТБ Капитал Трейдинг» организует продажу 7.8% минус 1 акция Совкомфлота AKM.RU",
-        "published_at": "Mon, 07 Dec 2026 11:50:24 GMT",
-        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-06&hl=ru&gl=RU&ceid=RU:ru"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "«Эксперт РА» подтвердило рейтинг кредитоспособности «Россети Центр и Приволжье» на уровне ruAAA Прогноз по рейтингу - стабильный...",
-        "published_at": "Mon, 07 Dec 2026 14:22:03 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "«Самолет» проводит ВОСА по долгосрочной программе улучшения финансового профиля Комплекс мер, предусмотренных программой, позволит обеспечить бесперебойное финансирование строительства...",
-        "published_at": "Mon, 07 Dec 2026 14:14:31 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Объем выдачи ипотечных кредитов в России за 11 месяцев вырос на 16% В ноябре семь из десяти кредитов было предоставлено по рыночным программам...",
-        "published_at": "Mon, 07 Dec 2026 14:11:46 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Российский рынок пытается отыграть потери прошлой недели Поддержку акциям оказывают рост мировых цен на нефть и некоторое ослабление рубля...",
-        "published_at": "Mon, 07 Dec 2026 13:56:48 +0300",
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Текущая неделя может стать опорной для определения тренда в гособлигациях Инвесторы пока предпочитают классические бумаги с более коротким горизонтом...",
-        "published_at": "Mon, 07 Dec 2026 13:52:25 +0300",
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
       }
     ]
   },
   "classification": {
-    "attempts": 0,
+    "attempts": 2,
     "inferred_long_short": 0,
-    "abstentions": 0,
+    "abstentions": 2,
     "errors": 0,
     "max_attempts_per_run": 4
   },
@@ -150,10 +147,16 @@
     "model": "openai/gpt-oss-20b",
     "api_key_present": true,
     "api_key_prefix_looks_like_groq": true,
-    "attempts": 0,
-    "successes": 0,
+    "attempts": 2,
+    "successes": 2,
     "errors": [],
-    "by_purpose": {}
+    "by_purpose": {
+      "classification": {
+        "attempts": 2,
+        "successes": 2,
+        "errors": 0
+      }
+    }
   },
   "processing": {
     "candidates": 0,
