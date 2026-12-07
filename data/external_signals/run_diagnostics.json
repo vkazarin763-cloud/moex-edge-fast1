@@ -1,85 +1,105 @@
 {
-  "timestamp_utc": "2026-12-07T14:58:16+00:00",
+  "timestamp_utc": "2026-12-07T16:06:59+00:00",
   "intake": {
     "rss_items": 700,
     "telegram_items": 0,
     "total_items": 700,
-    "unparsed_or_ambiguous": 33,
-    "stale": 636,
-    "already_seen": 31,
+    "unparsed_or_ambiguous": 30,
+    "stale": 638,
+    "already_seen": 32,
     "undated_items": 0,
     "rejection_reasons": {
-      "no_direction": 2,
-      "no_ticker": 28,
-      "retrospective": 2,
+      "no_ticker": 25,
+      "no_direction": 3,
+      "retrospective": 1,
       "multiple_tickers": 1
     },
     "stale_samples": [
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Mon, 07 Dec 2026 10:45:24 +0300",
+        "age_hours": 8.36,
+        "text": "ЦБ продлил на полгода ограничения на переводы за рубеж для нерезидентов из недружественных стран Новые сроки - с 8 декабря 2026 года до 7 июня 2027 года..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Mon, 07 Dec 2026 10:30:24 +0300",
+        "age_hours": 8.61,
+        "text": "Акционеры «МегаФона» утвердили дивиденды за 9 месяцев в размере 25,72 рубля на акцию Всего на выплату промежуточных дивидендов «МегаФон» направит 15,946 млрд рублей..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Mon, 07 Dec 2026 10:25:01 +0300",
+        "age_hours": 8.7,
+        "text": "Валютные инструменты могут быть интересны в 2027 году Цены на нефть с высокой вероятностью будут снижаться..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Mon, 07 Dec 2026 10:07:00 +0300",
+        "age_hours": 9.0,
+        "text": "В истории \"Транснефти\" есть не только дивидендная составляющая На фоне слабого четвёртого квартала дивиденды по итогам года могут составить около 160 рублей на акцию..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Mon, 07 Dec 2026 10:05:53 +0300",
+        "age_hours": 9.02,
+        "text": "«ИКС 5» открыл 10 000-й магазин под брендом «Около» С начала этого года число торговых точек, подключенных по модели прямого франчайзинга, выросло в 2,5 раза...."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Mon, 07 Dec 2026 10:04:14 +0300",
+        "age_hours": 9.05,
+        "text": "Акционеры \"Т-Технологий\" одобрили дивиденды за 9 месяцев в размере 4,8 рубля Дата закрытия реестра для получения выплат – 14 декабря 2026 года..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
         "published_at": "Mon, 07 Dec 2026 09:54:55 +0300",
-        "age_hours": 8.06,
+        "age_hours": 9.2,
         "text": "Акционеры \"ФосАгро\" одобрили дивиденды за 9 месяцев в размере 309 рублей Дата закрытия реестра для их получения - 13 декабря 2026 года..."
       },
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
         "published_at": "Mon, 07 Dec 2026 09:42:40 +0300",
-        "age_hours": 8.26,
+        "age_hours": 9.41,
         "text": "Размещение флоатера позволит снять навес предложения с длинного конца кривой госбумаг Индекс RGBI обновил минимумы этого года..."
       },
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
         "published_at": "Mon, 07 Dec 2026 09:42:18 +0300",
-        "age_hours": 8.27,
+        "age_hours": 9.41,
         "text": "ЦБ будет стимулировать банки формировать резервы Как показал опыт 2025 г., кредитный риск и финансовая стабильность имеют приоритет..."
       },
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
         "published_at": "Mon, 07 Dec 2026 09:37:18 +0300",
-        "age_hours": 8.35,
+        "age_hours": 9.49,
         "text": "Спрос на инвалюту до конца года будет нарастать Это связано с сезонным ростом импорта товаров и услуг и с активизацией спроса на валюту в условиях традиционного значительного прироста рублёвой денежной массы в декабре..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Mon, 07 Dec 2026 09:33:58 +0300",
-        "age_hours": 8.41,
-        "text": "Рынок подрастает, в лидерах - \"Сегежа\" и \"Газпром\" \"Циан\" в минусе на 0,5% - сегодня компания рассмотрит оферту \"Т-Технологий\"..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Mon, 07 Dec 2026 09:27:43 +0300",
-        "age_hours": 8.51,
-        "text": "Уровень 2200 пунктов по индексу МосБиржи вполне реален Среднесрочно остаются интересными дивидендные акции с крепким балансом..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Mon, 07 Dec 2026 09:23:14 +0300",
-        "age_hours": 8.58,
-        "text": "«Сегежа» намерена увеличить OIBDA и выйти в плюс по FCF в 2027 году В начале следующего года компания планирует представить стратегию развития..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Mon, 07 Dec 2026 09:19:25 +0300",
-        "age_hours": 8.65,
-        "text": "Вернуть оптимизм в рынок может прямая линия и бoльшaя кoнфepeнция Путина Рынок две недели торговал в боковике надежду на следующий этап переговоров, но даты нe пoявилoсь — «надежда закрыла позиции»..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Mon, 07 Dec 2026 09:13:40 +0300",
-        "age_hours": 8.74,
-        "text": "«М.Видео» перезапускает бренд «Эльдорадо» Магазин перейдет в формат хард-дискаунтера с 2027 года..."
-      },
-      {
-        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-06&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Mon, 07 Dec 2026 06:00:00 GMT",
-        "age_hours": 8.97,
-        "text": "«Элегантные решения учитывают интересы всех сторон» - Эксперт «Элегантные решения учитывают интересы всех сторон» Эксперт"
       }
     ],
     "rejection_samples": [
       {
+        "reason": "no_ticker",
+        "text": "Российский рынок вновь окрасился в красный Обвал в котировках полупроводников продолжается на рынке США...",
+        "published_at": "Mon, 07 Dec 2026 18:53:34 +0300",
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
+      },
+      {
         "reason": "no_direction",
-        "text": "Объём инвестиций через внебиржевую платформу ВТБ Регистратор превысил 10 млрд руб. - AKM.RU Объём инвестиций через внебиржевую платформу ВТБ Регистратор превысил 10 млрд руб. AKM.RU"
+        "text": "Акции «Циана» устремились вверх на рекомендациях совета директоров по оферте «Т-Техно» В моменте бумаги достигали отметки в 889,4 рубля..."
+      },
+      {
+        "reason": "no_direction",
+        "text": "Совет директоров «Циана» рекомендовал акционерам принять предложение «Т-Технологий» До 24 февраля 2027 года каждый акционер должен самостоятельно решить, принимать ли предложение..."
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Apple подала апелляционные жалобы в рамках спора с VK - Ведомости Apple подала апелляционные жалобы в рамках спора с VK Ведомости",
+        "published_at": "Mon, 07 Dec 2026 15:11:23 GMT",
+        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-06&hl=ru&gl=RU&ceid=RU:ru"
+      },
+      {
+        "reason": "no_direction",
+        "text": "ВТБ стал победителем премии «Лучшее для России. Развитие регионов» - AKM.RU ВТБ стал победителем премии «Лучшее для России. Развитие регионов» AKM.RU"
       },
       {
         "reason": "no_ticker",
@@ -89,7 +109,7 @@
       },
       {
         "reason": "no_ticker",
-        "text": "ЦБ снизил официальный курс доллара выше 83,2502 рублей на 8 декабря Курс евро ушел ниже 90 рублей...",
+        "text": "ЦБ снизил официальный курс доллара до 83,2502 рубля на 8 декабря Курс евро ушел ниже 90 рублей...",
         "published_at": "Mon, 07 Dec 2026 17:40:09 +0300",
         "source": "https://www.finam.ru/analysis/conews/rsspoint/"
       },
@@ -110,35 +130,13 @@
         "text": "О чем говорит статистика РЖД? Импорт набирает скорость...",
         "published_at": "Mon, 07 Dec 2026 17:17:05 +0300",
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
-      },
-      {
-        "reason": "no_direction",
-        "text": "АКРА подтвердило кредитный рейтинг «Яндекса» на уровне ААА(RU) Прогноз - «стабильный»..."
-      },
-      {
-        "reason": "retrospective",
-        "text": "Акционеры «ИНАРКТИКА» утвердили дивиденды за 9 месяцев в размере 10 рублей на акцию Дата закрытия дивидендного реестра – 15 декабря текущего года...",
-        "published_at": "Mon, 07 Dec 2026 16:32:11 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Курс рубля на неделе останется в диапазоне 82–84,5 за доллар Снижение покупок валюты может не оказать поддержки...",
-        "published_at": "Mon, 07 Dec 2026 15:55:13 +0300",
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "\"Самолет\": выходим из облигаций? Долговые бумаги компании выглядят неинтересно...",
-        "published_at": "Mon, 07 Dec 2026 15:28:18 +0300",
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
       }
     ]
   },
   "classification": {
-    "attempts": 2,
+    "attempts": 3,
     "inferred_long_short": 0,
-    "abstentions": 2,
+    "abstentions": 3,
     "errors": 0,
     "max_attempts_per_run": 4
   },
@@ -147,13 +145,13 @@
     "model": "openai/gpt-oss-20b",
     "api_key_present": true,
     "api_key_prefix_looks_like_groq": true,
-    "attempts": 2,
-    "successes": 2,
+    "attempts": 3,
+    "successes": 3,
     "errors": [],
     "by_purpose": {
       "classification": {
-        "attempts": 2,
-        "successes": 2,
+        "attempts": 3,
+        "successes": 3,
         "errors": 0
       }
     }
