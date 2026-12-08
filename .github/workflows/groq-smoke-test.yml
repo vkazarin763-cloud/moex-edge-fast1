@@ -13,7 +13,7 @@ jobs:
     steps:
       - name: Check Groq secret is configured
         env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_API_KEY: 
         run: |
           if [ -z "$GROQ_API_KEY" ]; then
             echo "::error::GROQ_API_KEY secret is missing or empty"
@@ -23,7 +23,7 @@ jobs:
 
       - name: Check model catalog
         env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_API_KEY: 
         run: |
           set +x
           code=$(curl --silent --show-error --output /tmp/groq-models.json --write-out "%{http_code}" \
@@ -57,7 +57,7 @@ jobs:
 
       - name: Send one minimal completion
         env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_API_KEY: 
         run: |
           set +x
           python - <<'PY'
