@@ -31,7 +31,7 @@ jobs:
           FINAM_API_SECRET: ${{ secrets.FINAM_API_SECRET }}
           FINAM_ACCOUNT_ID: ${{ secrets.FINAM_ACCOUNT_ID }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_API_KEY: 
           OPENROUTER_MODEL: "openrouter/free"
           GROQ_MODEL: "openai/gpt-oss-20b"
         run: python scripts/run_moex_fund_weekly_paper.py
