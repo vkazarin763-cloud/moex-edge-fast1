@@ -85,7 +85,7 @@ jobs:
         run: env -u MOEX_ISS_CA_BUNDLE python -m unittest discover -s tests -p 'test_external_signal_pipeline.py' -v
       - name: Collect signals and run AI review
         env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_API_KEY: 
           FINAM_API_SECRET: ${{ secrets.FINAM_API_SECRET }}
           GROQ_MODEL: ${{ vars.GROQ_MODEL || 'openai/gpt-oss-20b' }}
           AGENT_SMOKE_TEST: ${{ inputs.agent_smoke_test || (github.event_name == 'push' && contains(github.event.head_commit.message, '[agent-smoke-test]')) || false }}
