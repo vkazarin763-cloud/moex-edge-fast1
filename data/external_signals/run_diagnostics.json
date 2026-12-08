@@ -1,86 +1,100 @@
 {
-  "timestamp_utc": "2026-12-08T14:48:39+00:00",
+  "timestamp_utc": "2026-12-08T14:57:49+00:00",
   "intake": {
     "rss_items": 700,
     "telegram_items": 0,
     "total_items": 700,
-    "unparsed_or_ambiguous": 31,
-    "stale": 642,
+    "unparsed_or_ambiguous": 33,
+    "stale": 640,
     "already_seen": 26,
     "undated_items": 0,
     "rejection_reasons": {
+      "no_direction": 3,
       "no_ticker": 29,
-      "no_direction": 1,
       "retrospective": 1
     },
     "stale_samples": [
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Tue, 08 Dec 2026 09:52:41 +0300",
+        "age_hours": 8.09,
+        "text": "ОФЗ на годовых минимумах: как защитить портфель с помощью флоатеров и короткой дюрации Рынок ОФЗ не смог найти поддержки и обновил годовые минимумы, уйдя к 110 пунктам..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
         "published_at": "Tue, 08 Dec 2026 09:21:29 +0300",
-        "age_hours": 8.45,
+        "age_hours": 8.61,
         "text": "«Самолет» уходит на реструктуризацию: реакция рынка и риски для инвесторов В кейсе \"Самолета\" реструктуризация или санация лучше дефолта и банкротства..."
       },
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
         "published_at": "Tue, 08 Dec 2026 09:12:54 +0300",
-        "age_hours": 8.6,
+        "age_hours": 8.75,
         "text": "Несостоявшийся отскок: индекс МосБиржи вернулся к минимумам конца сентября Потенциал восстановления рынка пока видится ограниченным..."
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
         "published_at": "Tue, 08 Dec 2026 09:10:45 +0300",
-        "age_hours": 8.63,
+        "age_hours": 8.78,
         "text": "Товарооборот России с Китаем за январь-ноябрь вырос до $272 млрд Рост составил 33,4%..."
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
         "published_at": "Tue, 08 Dec 2026 08:57:44 +0300",
-        "age_hours": 8.85,
+        "age_hours": 9.0,
         "text": "Путин разрешил «Глобал Девелопмент» приобрести акции российской дочки ING Bank «Глобал Девелопмент» сможет купить 4 766 075 акций, принадлежащих ING Bank N.V., и еще 465 акций, которыми владеет Van Zwamen Holding B.V...."
       },
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
         "published_at": "Tue, 08 Dec 2026 08:49:04 +0300",
-        "age_hours": 8.99,
+        "age_hours": 9.15,
         "text": "Российский рынок пытается восстановиться после обновления минимумов с конца сентября До конца дня индекс МосБиржи будет торговаться в диапазоне 2220-2275 пунктов..."
       },
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
         "published_at": "Tue, 08 Dec 2026 08:47:23 +0300",
-        "age_hours": 9.02,
+        "age_hours": 9.17,
         "text": "Высокая доходность может обойтись слишком дорого Рынок не просто так требует от компании повышенную премию..."
       },
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
         "published_at": "Tue, 08 Dec 2026 08:19:27 +0300",
-        "age_hours": 9.49,
+        "age_hours": 9.64,
         "text": "\"Самолет\" — как пройдет санация и кто заплатит за спасение? ⁠У \"Самолета\" накопились серьезные задержки в строительстве и вводе жилья..."
       },
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
         "published_at": "Tue, 08 Dec 2026 08:03:23 +0300",
-        "age_hours": 9.75,
+        "age_hours": 9.91,
         "text": "Российский рынок остается заложником геополитической повестки при слабой внутренней фундаментальной поддержке В ближайшие недели базовый сценарий для индекса МосБиржи предполагает движение в широком боковом диапазоне с п"
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
         "published_at": "Tue, 08 Dec 2026 08:00:55 +0300",
-        "age_hours": 9.8,
+        "age_hours": 9.95,
         "text": "Рынок балансирует вблизи 2250 пунктов, акции ЛСР растут на 5,5% В центре внимания инвесторов остаются геополитическая неопределенность, денежно-кредитная политика ЦБ и цены на сырьевые товары..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Mon, 07 Dec 2026 21:07:42 +0300",
-        "age_hours": 20.68,
-        "text": "Путин подписал указ о возможности передачи ЦОДов во временное управление Временное управление может вводиться, если владельцы ЦОДов не исполняют требования по обеспечению функционирования информационных ресурсов..."
       }
     ],
     "rejection_samples": [
+      {
+        "reason": "no_direction",
+        "text": "В краткосрочном портфеле аутсайдеров акции \"Транснефти\" сменили \"ФосАгро\" - Финам В краткосрочном портфеле аутсайдеров акции \"Транснефти\" сменили \"ФосАгро\" Финам"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "ЦБ повысил официальный курс доллара на 9 декабря до 83,7995 рубля Курс евро изменен до 91,0482, а курс юаня составит 12,4939...",
+        "published_at": "Tue, 08 Dec 2026 17:43:37 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+      },
       {
         "reason": "no_ticker",
         "text": "\"КЛВЗ Кристалл\" заложит ФНС 50% дочернего завода Залог станет заменой обеспечительной меры в виде приостановления операций по расчетным счетам общества...",
         "published_at": "Tue, 08 Dec 2026 17:36:36 +0300",
         "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+      },
+      {
+        "reason": "no_direction",
+        "text": "В краткосрочном портфеле аутсайдеров акции \"Транснефти\" сменили \"ФосАгро\" Уже в 3 квартале 2026 года EBITDA сократилась на 17% квартал к кварталу из-за снижения объемов переработки в РФ..."
       },
       {
         "reason": "no_ticker",
@@ -115,32 +129,14 @@
         "text": "Санация «Самолёта»: что будет с облигациями Есть три сценария...",
         "published_at": "Tue, 08 Dec 2026 15:04:19 +0300",
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
-      },
-      {
-        "reason": "retrospective",
-        "text": "Когда \"ЛУКОЙЛ\" закроет дивидендный гэп Базовым сценарием видится закрытие дивидендного гэпа в течение 3–5 месяцев, то есть в марте — мае 2027 года...",
-        "published_at": "Tue, 08 Dec 2026 14:59:50 +0300",
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "По данным Reuters, Россия увеличит экспорт нефти морским путем из портов Балтийского и Черного морей в декабре Объем может увеличиться примерно на 500 тыс. баррелей в сутки по сравнению с показателями ноября...",
-        "published_at": "Tue, 08 Dec 2026 14:45:06 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Объем операций физлиц на срочном рынке Мосбиржи в ноябре вырос на 37% Показатель достиг 8,2 трлн рублей...",
-        "published_at": "Tue, 08 Dec 2026 14:29:11 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
       }
     ]
   },
   "classification": {
-    "attempts": 1,
+    "attempts": 3,
     "inferred_long_short": 0,
     "abstentions": 0,
-    "errors": 1,
+    "errors": 3,
     "max_attempts_per_run": 4
   },
   "groq": {
@@ -148,9 +144,17 @@
     "model": "openai/gpt-oss-20b",
     "api_key_present": false,
     "api_key_prefix_looks_like_groq": false,
-    "attempts": 2,
+    "attempts": 4,
     "successes": 0,
     "errors": [
+      {
+        "purpose": "classification",
+        "error": "RuntimeError: GROQ_API_KEY missing"
+      },
+      {
+        "purpose": "classification",
+        "error": "RuntimeError: GROQ_API_KEY missing"
+      },
       {
         "purpose": "classification",
         "error": "RuntimeError: GROQ_API_KEY missing"
@@ -162,9 +166,9 @@
     ],
     "by_purpose": {
       "classification": {
-        "attempts": 1,
+        "attempts": 3,
         "successes": 0,
-        "errors": 1
+        "errors": 3
       },
       "specialist_trend": {
         "attempts": 1,
