@@ -27,7 +27,7 @@ jobs:
 
       - name: Verify real Groq fallback with one synthetic request
         env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_API_KEY: 
         run: |
           python - <<'PY'
           import json
