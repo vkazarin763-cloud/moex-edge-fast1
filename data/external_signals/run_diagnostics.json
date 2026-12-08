@@ -1,81 +1,103 @@
 {
-  "timestamp_utc": "2026-12-08T13:13:20+00:00",
+  "timestamp_utc": "2026-12-08T14:48:39+00:00",
   "intake": {
     "rss_items": 700,
     "telegram_items": 0,
     "total_items": 700,
-    "unparsed_or_ambiguous": 35,
-    "stale": 638,
+    "unparsed_or_ambiguous": 31,
+    "stale": 642,
     "already_seen": 26,
     "undated_items": 0,
     "rejection_reasons": {
-      "no_ticker": 32,
-      "no_direction": 2,
+      "no_ticker": 29,
+      "no_direction": 1,
       "retrospective": 1
     },
     "stale_samples": [
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Tue, 08 Dec 2026 09:21:29 +0300",
+        "age_hours": 8.45,
+        "text": "«Самолет» уходит на реструктуризацию: реакция рынка и риски для инвесторов В кейсе \"Самолета\" реструктуризация или санация лучше дефолта и банкротства..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Tue, 08 Dec 2026 09:12:54 +0300",
+        "age_hours": 8.6,
+        "text": "Несостоявшийся отскок: индекс МосБиржи вернулся к минимумам конца сентября Потенциал восстановления рынка пока видится ограниченным..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Tue, 08 Dec 2026 09:10:45 +0300",
+        "age_hours": 8.63,
+        "text": "Товарооборот России с Китаем за январь-ноябрь вырос до $272 млрд Рост составил 33,4%..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Tue, 08 Dec 2026 08:57:44 +0300",
+        "age_hours": 8.85,
+        "text": "Путин разрешил «Глобал Девелопмент» приобрести акции российской дочки ING Bank «Глобал Девелопмент» сможет купить 4 766 075 акций, принадлежащих ING Bank N.V., и еще 465 акций, которыми владеет Van Zwamen Holding B.V...."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Tue, 08 Dec 2026 08:49:04 +0300",
+        "age_hours": 8.99,
+        "text": "Российский рынок пытается восстановиться после обновления минимумов с конца сентября До конца дня индекс МосБиржи будет торговаться в диапазоне 2220-2275 пунктов..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Tue, 08 Dec 2026 08:47:23 +0300",
+        "age_hours": 9.02,
+        "text": "Высокая доходность может обойтись слишком дорого Рынок не просто так требует от компании повышенную премию..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Tue, 08 Dec 2026 08:19:27 +0300",
+        "age_hours": 9.49,
+        "text": "\"Самолет\" — как пройдет санация и кто заплатит за спасение? ⁠У \"Самолета\" накопились серьезные задержки в строительстве и вводе жилья..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
         "published_at": "Tue, 08 Dec 2026 08:03:23 +0300",
-        "age_hours": 8.16,
+        "age_hours": 9.75,
         "text": "Российский рынок остается заложником геополитической повестки при слабой внутренней фундаментальной поддержке В ближайшие недели базовый сценарий для индекса МосБиржи предполагает движение в широком боковом диапазоне с п"
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
         "published_at": "Tue, 08 Dec 2026 08:00:55 +0300",
-        "age_hours": 8.2,
+        "age_hours": 9.8,
         "text": "Рынок балансирует вблизи 2250 пунктов, акции ЛСР растут на 5,5% В центре внимания инвесторов остаются геополитическая неопределенность, денежно-кредитная политика ЦБ и цены на сырьевые товары..."
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
         "published_at": "Mon, 07 Dec 2026 21:07:42 +0300",
-        "age_hours": 19.09,
+        "age_hours": 20.68,
         "text": "Путин подписал указ о возможности передачи ЦОДов во временное управление Временное управление может вводиться, если владельцы ЦОДов не исполняют требования по обеспечению функционирования информационных ресурсов..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Mon, 07 Dec 2026 20:44:13 +0300",
-        "age_hours": 19.48,
-        "text": "Рынок в унынии, поводов для оптимизма нет Инвесторы предпочитают наблюдать, а спекулянты отыгрывают выборочные идеи..."
-      },
-      {
-        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-07&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Mon, 07 Dec 2026 17:15:35 GMT",
-        "age_hours": 19.96,
-        "text": "Группа 'Московская Биржа' - Московская биржа Группа 'Московская Биржа' Московская биржа"
-      },
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Mon, 07 Dec 2026 19:41:27 +0300",
-        "age_hours": 20.53,
-        "text": "На рынке возобладал негатив, падение возглавили «Самолет» и ЛСР Индекс МосБиржи теряет более 1%..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Mon, 07 Dec 2026 19:24:49 +0300",
-        "age_hours": 20.8,
-        "text": "МГКЛ допустил дефолт по 16-му купону облигаций серии 001Р-08 У владельцев возникло право требовать досрочное погашение..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Mon, 07 Dec 2026 19:05:08 +0300",
-        "age_hours": 21.13,
-        "text": "Курс рубля резко снизился Продолжение консолидации рубля остается более вероятным сценарием по меньшей мере на краткосрочном горизонте..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Mon, 07 Dec 2026 18:53:34 +0300",
-        "age_hours": 21.32,
-        "text": "Российский рынок вновь окрасился в красный Обвал в котировках полупроводников продолжается на рынке США..."
-      },
-      {
-        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-07&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Mon, 07 Dec 2026 15:18:31 GMT",
-        "age_hours": 21.91,
-        "text": "Решения ВТБ для бизнеса стали лауреатами премии «Лучшее для России» - AKM.RU Решения ВТБ для бизнеса стали лауреатами премии «Лучшее для России» AKM.RU"
       }
     ],
     "rejection_samples": [
+      {
+        "reason": "no_ticker",
+        "text": "\"КЛВЗ Кристалл\" заложит ФНС 50% дочернего завода Залог станет заменой обеспечительной меры в виде приостановления операций по расчетным счетам общества...",
+        "published_at": "Tue, 08 Dec 2026 17:36:36 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Распродажа на рынке облигаций набирает обороты Фактически инвесторы начинают переоценивать кредитные риски целого сегмента ВДО...",
+        "published_at": "Tue, 08 Dec 2026 16:37:16 +0300",
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
+      },
+      {
+        "reason": "no_direction",
+        "text": "Евгений Юрченко избран председателем совета директоров «Эталона» Юрченко является старшим независимым директором наблюдательного совета ВТБ..."
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Индекс гособлигаций RGBI упал до 110 пунктов впервые с конца мая 2025 года Снижение RGBI вызвано комплексом факторов...",
+        "published_at": "Tue, 08 Dec 2026 16:23:01 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+      },
       {
         "reason": "no_ticker",
         "text": "Путин заявил об устойчивом исполнении федерального бюджета России По словам президента, поступления в федеральный бюджет России в 3 квартале превысили плановые показатели за счет роста ненефтегазовых доходов...",
@@ -84,13 +106,15 @@
       },
       {
         "reason": "no_ticker",
-        "text": "Фонды денежного рынка, ОФЗ или облигации AAA Где держать деньги, если не хочется лишнего риска...",
+        "text": "Где держать деньги, если не хочется лишнего риска Фонды денежного рынка, ОФЗ или облигации AAA...",
         "published_at": "Tue, 08 Dec 2026 15:20:33 +0300",
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
       },
       {
-        "reason": "no_direction",
-        "text": "Дивиденды «ЛУКОЙЛа» — это хорошо. А дальше? Нефтекомпания получает комбинацию из падения Brent, расширения дисконта на Urals и сокращения демпферных выплат..."
+        "reason": "no_ticker",
+        "text": "Санация «Самолёта»: что будет с облигациями Есть три сценария...",
+        "published_at": "Tue, 08 Dec 2026 15:04:19 +0300",
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
       },
       {
         "reason": "retrospective",
@@ -100,7 +124,7 @@
       },
       {
         "reason": "no_ticker",
-        "text": "По данным Reuters, Россия увеличит экспорт сырой нефти морским путем из портов Балтийского и Черного морей в декабре Объем может увеличиться примерно на 500 тыс. баррелей в сутки по сравнению с показателями ноября...",
+        "text": "По данным Reuters, Россия увеличит экспорт нефти морским путем из портов Балтийского и Черного морей в декабре Объем может увеличиться примерно на 500 тыс. баррелей в сутки по сравнению с показателями ноября...",
         "published_at": "Tue, 08 Dec 2026 14:45:06 +0300",
         "source": "https://www.finam.ru/analysis/conews/rsspoint/"
       },
@@ -109,53 +133,43 @@
         "text": "Объем операций физлиц на срочном рынке Мосбиржи в ноябре вырос на 37% Показатель достиг 8,2 трлн рублей...",
         "published_at": "Tue, 08 Dec 2026 14:29:11 +0300",
         "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Чем интересны новые выпуски облигаций «Россети Урал» и РЖД Рыночная история, рейтинги и отчетность...",
-        "published_at": "Tue, 08 Dec 2026 14:16:33 +0300",
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "«Рентал ПРО» выплатил пайщикам 10 млрд рублей Выплаты дохода производятся ежемесячно с момента IPO в июне 2024 года...",
-        "published_at": "Tue, 08 Dec 2026 14:09:11 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Наиболее чувствительным к заявлениям ФРС остается ИИ-сегмент Для инвесторов важнее будут обновленные макропрогнозы ФРС...",
-        "published_at": "Tue, 08 Dec 2026 14:04:28 +0300",
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "«Россети» вложили свыше 10 млрд рублей в реконструкцию энергосистемы Пермского края Реализация данного проекта позволила увеличить надежность энергосистемы...",
-        "published_at": "Tue, 08 Dec 2026 13:56:22 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
       }
     ]
   },
   "classification": {
-    "attempts": 2,
+    "attempts": 1,
     "inferred_long_short": 0,
-    "abstentions": 2,
-    "errors": 0,
+    "abstentions": 0,
+    "errors": 1,
     "max_attempts_per_run": 4
   },
   "groq": {
     "endpoint": "https://api.groq.com/openai/v1/chat/completions",
     "model": "openai/gpt-oss-20b",
-    "api_key_present": true,
-    "api_key_prefix_looks_like_groq": true,
+    "api_key_present": false,
+    "api_key_prefix_looks_like_groq": false,
     "attempts": 2,
-    "successes": 2,
-    "errors": [],
+    "successes": 0,
+    "errors": [
+      {
+        "purpose": "classification",
+        "error": "RuntimeError: GROQ_API_KEY missing"
+      },
+      {
+        "purpose": "specialist_trend",
+        "error": "RuntimeError: GROQ_API_KEY missing"
+      }
+    ],
     "by_purpose": {
       "classification": {
-        "attempts": 2,
-        "successes": 2,
-        "errors": 0
+        "attempts": 1,
+        "successes": 0,
+        "errors": 1
+      },
+      "specialist_trend": {
+        "attempts": 1,
+        "successes": 0,
+        "errors": 1
       }
     }
   },
