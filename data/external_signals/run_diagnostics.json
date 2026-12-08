@@ -1,81 +1,107 @@
 {
-  "timestamp_utc": "2026-12-08T14:57:49+00:00",
+  "timestamp_utc": "2026-12-08T16:02:37+00:00",
   "intake": {
     "rss_items": 700,
     "telegram_items": 0,
     "total_items": 700,
-    "unparsed_or_ambiguous": 33,
+    "unparsed_or_ambiguous": 34,
     "stale": 640,
-    "already_seen": 26,
+    "already_seen": 25,
     "undated_items": 0,
     "rejection_reasons": {
-      "no_direction": 3,
-      "no_ticker": 29,
+      "no_ticker": 28,
+      "no_direction": 5,
       "retrospective": 1
     },
     "stale_samples": [
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Tue, 08 Dec 2026 10:30:10 +0300",
+        "age_hours": 8.54,
+        "text": "Экспорт Китая в ноябре замедлился до 30,2%, но юань сохраняет устойчивость Вышедшие сегодня утром данные показали, что рост товарного экспорта Китая замедлился с 35,2% до все еще высоких 30,2% г/г (прогноз 30,5% г/г). По"
+      },
+      {
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Tue, 08 Dec 2026 10:12:54 +0300",
+        "age_hours": 8.83,
+        "text": "Курс юаня превысил 12,5 рубля впервые почти за 2 месяца В краткосрочной перспективе тренд к умеренному ослаблению рубля продолжится, предупреждают аналитики..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Tue, 08 Dec 2026 10:07:08 +0300",
+        "age_hours": 8.92,
+        "text": "Пять надежных облигаций, чтобы пересидеть турбулентность Подборка корпоративных облигаций с рейтингом 'ААА'..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Tue, 08 Dec 2026 09:58:20 +0300",
+        "age_hours": 9.07,
+        "text": "Возможность конвертации долга \"Самолета\" в акции создает для акционеров дополнительную неопределенность \"Самолет\" раскрыл первые детали планируемой реструктуризации долга, негативно..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
         "published_at": "Tue, 08 Dec 2026 09:52:41 +0300",
-        "age_hours": 8.09,
+        "age_hours": 9.17,
         "text": "ОФЗ на годовых минимумах: как защитить портфель с помощью флоатеров и короткой дюрации Рынок ОФЗ не смог найти поддержки и обновил годовые минимумы, уйдя к 110 пунктам..."
       },
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
         "published_at": "Tue, 08 Dec 2026 09:21:29 +0300",
-        "age_hours": 8.61,
+        "age_hours": 9.69,
         "text": "«Самолет» уходит на реструктуризацию: реакция рынка и риски для инвесторов В кейсе \"Самолета\" реструктуризация или санация лучше дефолта и банкротства..."
       },
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
         "published_at": "Tue, 08 Dec 2026 09:12:54 +0300",
-        "age_hours": 8.75,
+        "age_hours": 9.83,
         "text": "Несостоявшийся отскок: индекс МосБиржи вернулся к минимумам конца сентября Потенциал восстановления рынка пока видится ограниченным..."
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
         "published_at": "Tue, 08 Dec 2026 09:10:45 +0300",
-        "age_hours": 8.78,
+        "age_hours": 9.86,
         "text": "Товарооборот России с Китаем за январь-ноябрь вырос до $272 млрд Рост составил 33,4%..."
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
         "published_at": "Tue, 08 Dec 2026 08:57:44 +0300",
-        "age_hours": 9.0,
+        "age_hours": 10.08,
         "text": "Путин разрешил «Глобал Девелопмент» приобрести акции российской дочки ING Bank «Глобал Девелопмент» сможет купить 4 766 075 акций, принадлежащих ING Bank N.V., и еще 465 акций, которыми владеет Van Zwamen Holding B.V...."
       },
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
         "published_at": "Tue, 08 Dec 2026 08:49:04 +0300",
-        "age_hours": 9.15,
+        "age_hours": 10.23,
         "text": "Российский рынок пытается восстановиться после обновления минимумов с конца сентября До конца дня индекс МосБиржи будет торговаться в диапазоне 2220-2275 пунктов..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Tue, 08 Dec 2026 08:47:23 +0300",
-        "age_hours": 9.17,
-        "text": "Высокая доходность может обойтись слишком дорого Рынок не просто так требует от компании повышенную премию..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Tue, 08 Dec 2026 08:19:27 +0300",
-        "age_hours": 9.64,
-        "text": "\"Самолет\" — как пройдет санация и кто заплатит за спасение? ⁠У \"Самолета\" накопились серьезные задержки в строительстве и вводе жилья..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Tue, 08 Dec 2026 08:03:23 +0300",
-        "age_hours": 9.91,
-        "text": "Российский рынок остается заложником геополитической повестки при слабой внутренней фундаментальной поддержке В ближайшие недели базовый сценарий для индекса МосБиржи предполагает движение в широком боковом диапазоне с п"
-      },
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Tue, 08 Dec 2026 08:00:55 +0300",
-        "age_hours": 9.95,
-        "text": "Рынок балансирует вблизи 2250 пунктов, акции ЛСР растут на 5,5% В центре внимания инвесторов остаются геополитическая неопределенность, денежно-кредитная политика ЦБ и цены на сырьевые товары..."
       }
     ],
     "rejection_samples": [
+      {
+        "reason": "no_ticker",
+        "text": "Российский рынок снижается на фоне негативных геополитических сигналов В Кремле заявили о повышении уровня вовлечённости Германии в украинский конфликт на фоне возможной передачи Киеву данных о целях на территории РФ...",
+        "published_at": "Tue, 08 Dec 2026 18:46:36 +0300",
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "«АВТОВАЗ» озвучил ключевые задачи на 2027 год Среди них - сохранение лидерских позиций марки, а также вывод на рынок новинок...",
+        "published_at": "Tue, 08 Dec 2026 18:44:11 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "У \"Кристалла\" может появиться шанс остановить цепочку дефолтов Если ФНС согласится на такой вариант и счета разблокируют, у компании хотя бы технически снова появится возможность платить купоны и заниматься реструктуризацией...",
+        "published_at": "Tue, 08 Dec 2026 18:42:07 +0300",
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
+      },
+      {
+        "reason": "no_direction",
+        "text": "Почему акции \"Совкомфлота\" снизились на новости о продаже госпакета Если покупателям предложат акции со скидкой к биржевой цене, у инвесторов будет меньше причин покупать бумаги заранее по более высокой цене..."
+      },
+      {
+        "reason": "no_direction",
+        "text": "Давление продавцов может опустить акции Яндекс к 2872 ₽ (8 декабря 2026 г.) - mondiara.com Давление продавцов может опустить акции Яндекс к 2872 ₽ (8 декабря 2026 г.) mondiara.com"
+      },
       {
         "reason": "no_direction",
         "text": "В краткосрочном портфеле аутсайдеров акции \"Транснефти\" сменили \"ФосАгро\" - Финам В краткосрочном портфеле аутсайдеров акции \"Транснефти\" сменили \"ФосАгро\" Финам"
@@ -93,50 +119,24 @@
         "source": "https://www.finam.ru/analysis/conews/rsspoint/"
       },
       {
-        "reason": "no_direction",
-        "text": "В краткосрочном портфеле аутсайдеров акции \"Транснефти\" сменили \"ФосАгро\" Уже в 3 квартале 2026 года EBITDA сократилась на 17% квартал к кварталу из-за снижения объемов переработки в РФ..."
-      },
-      {
         "reason": "no_ticker",
         "text": "Распродажа на рынке облигаций набирает обороты Фактически инвесторы начинают переоценивать кредитные риски целого сегмента ВДО...",
         "published_at": "Tue, 08 Dec 2026 16:37:16 +0300",
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
       },
       {
-        "reason": "no_direction",
-        "text": "Евгений Юрченко избран председателем совета директоров «Эталона» Юрченко является старшим независимым директором наблюдательного совета ВТБ..."
-      },
-      {
         "reason": "no_ticker",
         "text": "Индекс гособлигаций RGBI упал до 110 пунктов впервые с конца мая 2025 года Снижение RGBI вызвано комплексом факторов...",
         "published_at": "Tue, 08 Dec 2026 16:23:01 +0300",
         "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Путин заявил об устойчивом исполнении федерального бюджета России По словам президента, поступления в федеральный бюджет России в 3 квартале превысили плановые показатели за счет роста ненефтегазовых доходов...",
-        "published_at": "Tue, 08 Dec 2026 15:44:09 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Где держать деньги, если не хочется лишнего риска Фонды денежного рынка, ОФЗ или облигации AAA...",
-        "published_at": "Tue, 08 Dec 2026 15:20:33 +0300",
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Санация «Самолёта»: что будет с облигациями Есть три сценария...",
-        "published_at": "Tue, 08 Dec 2026 15:04:19 +0300",
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
       }
     ]
   },
   "classification": {
-    "attempts": 3,
+    "attempts": 4,
     "inferred_long_short": 0,
     "abstentions": 0,
-    "errors": 3,
+    "errors": 4,
     "max_attempts_per_run": 4
   },
   "groq": {
@@ -144,9 +144,13 @@
     "model": "openai/gpt-oss-20b",
     "api_key_present": false,
     "api_key_prefix_looks_like_groq": false,
-    "attempts": 4,
+    "attempts": 5,
     "successes": 0,
     "errors": [
+      {
+        "purpose": "classification",
+        "error": "RuntimeError: GROQ_API_KEY missing"
+      },
       {
         "purpose": "classification",
         "error": "RuntimeError: GROQ_API_KEY missing"
@@ -166,9 +170,9 @@
     ],
     "by_purpose": {
       "classification": {
-        "attempts": 3,
+        "attempts": 4,
         "successes": 0,
-        "errors": 3
+        "errors": 4
       },
       "specialist_trend": {
         "attempts": 1,
