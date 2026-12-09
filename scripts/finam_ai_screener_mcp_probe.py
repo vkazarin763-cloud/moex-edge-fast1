@@ -112,6 +112,29 @@ def acquire_client_credentials(token_url: str, client_id: str, client_secret: st
     return str(data["access_token"]), status
 
 
+
+def acquire_refresh_token(token_url: str, client_id: str, client_secret: str,
+                          refresh_token: str, auth_methods: list[str]):
+    fields = {"grant_type": "refresh_token", "refresh_token": refresh_token}
+    headers = {"Content-Type": "application/x-www-form-urlencoded",
+               "Accept": "application/json"}
+    if "client_secret_post" in auth_methods:
+        fields.update({"client_id": client_id, "client_secret": client_secret})
+    else:
+        raw = f"{client_id}:{client_secret}".encode("utf-8")
+        headers["Authorization"] = "Basic " + base64.b64encode(raw).decode("ascii")
+    status, _, body = request(
+        token_url, method="POST", headers=headers,
+        data=urlencode(fields).encode("ascii"),
+    )
+    data = json_body(body)
+    if status < 200 or status >= 300 or not data.get("access_token"):
+        error = str(data.get("error", "unknown"))[:80]
+        return None, status, error, bool(data.get("refresh_token"))
+    # Never print or persist the returned token. Some providers rotate refresh tokens;
+    # if Finam does so, the replacement must be securely saved before another run.
+    return str(data["access_token"]), status, "ok", bool(data.get("refresh_token"))
+
 def main():
     client_id = os.environ.get("FINAM_MCP_ID", "").strip()
     client_secret = os.environ.get("FINAM_MCP_TOKEN", "").strip()
@@ -174,20 +197,39 @@ def main():
           ("yes" if refresh_grant else "no"))
     print("OAUTH_OFFLINE_ACCESS_SCOPE_SUPPORTED=" +
           ("yes" if "offline_access" in scopes else "no"))
+    token_url = oauth_meta.get("token_endpoint")
+    if not token_url:
+        print("RESULT=OAUTH_TOKEN_ENDPOINT_MISSING")
+        return 8
+
+    refresh_token = os.environ.get("FINAM_MCP_REFRESH_TOKEN", "").strip()
+    if refresh_token and refresh_grant:
+        token, token_status, token_error, rotated = acquire_refresh_token(
+            str(token_url), client_id, client_secret, refresh_token, methods
+        )
+        print(f"OAUTH_REFRESH_HTTP_STATUS={token_status}")
+        print("OAUTH_REFRESH_ERROR=" + token_error)
+        print("OAUTH_REFRESH_TOKEN_ROTATED=" + ("yes" if rotated else "no"))
+        if token:
+            init_status, _, _ = initialize(token)
+            print(f"MCP_REFRESH_AUTH_INITIALIZE_HTTP_STATUS={init_status}")
+            if 200 <= init_status < 300:
+                print("RESULT=MCP_REFRESH_AUTHENTICATED")
+                return 0
+            print("RESULT=MCP_INITIALIZE_REJECTED")
+            return 10
+        print("RESULT=REFRESH_TOKEN_REJECTED")
+        return 11
+
     if "client_credentials" not in grants:
         if device_endpoint or device_grant:
             print("RESULT=DEVICE_AUTH_FLOW_POTENTIALLY_AVAILABLE")
             print("Finam advertises a device authorization endpoint/grant; a user-mediated one-time flow may be testable.")
         else:
-            print("RESULT=INTERACTIVE_AUTH_REQUIRED")
-            print("Published OAuth metadata does not advertise client_credentials or device-code authorization.")
-            print("A human Authenticate/browser flow is required; GitHub Actions cannot complete it headlessly.")
+            print("RESULT=REFRESH_TOKEN_REQUIRED")
+            print("Finam supports refresh_token but not headless client_credentials/device-code.")
+            print("Complete Authenticate once in a supported MCP client, then store the issued refresh token as FINAM_MCP_REFRESH_TOKEN.")
         return 0
-
-    token_url = oauth_meta.get("token_endpoint")
-    if not token_url:
-        print("RESULT=OAUTH_TOKEN_ENDPOINT_MISSING")
-        return 8
 
     token, token_status = acquire_client_credentials(
         str(token_url), client_id, client_secret, methods
