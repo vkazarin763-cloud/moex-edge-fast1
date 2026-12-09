@@ -272,7 +272,10 @@ def collect_multi_timeframe(
                 # timestamp such as 06:37 UTC on the first requested day
                 # wrongly excludes that day's candle; request from the UTC
                 # calendar-day boundary instead.
-                daily_start_date = (current - timedelta(days=365)).date()
+                # Finam validates the exact UTC duration, not inclusive calendar labels.
+                # Starting at midnight 364 days ago preserves up to 365 daily
+                # date labels while keeping the requested interval <= 365 days.
+                daily_start_date = current.date() - timedelta(days=364)
                 daily_start = datetime(
                     daily_start_date.year, daily_start_date.month,
                     daily_start_date.day, tzinfo=timezone.utc,
