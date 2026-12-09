@@ -48,8 +48,8 @@ jobs:
         run: |
           set -euo pipefail
           root_ca="$RUNNER_TEMP/russian_trusted_root_ca_pem.crt"
-          curl --fail --location --silent --show-error --insecure \\
-            "https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt" \\
+          curl --fail --location --silent --show-error --insecure \
+            "https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt" \
             -o "$root_ca"
           fingerprint="$(openssl x509 -in "$root_ca" -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr '[:lower:]' '[:upper:]')"
           test "$fingerprint" = "$MOEX_ROOT_CA_SHA256"
