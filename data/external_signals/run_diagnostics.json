@@ -1,134 +1,132 @@
 {
-  "timestamp_utc": "2026-12-09T09:00:45+00:00",
+  "timestamp_utc": "2026-12-09T11:37:37+00:00",
   "intake": {
     "rss_items": 700,
     "telegram_items": 0,
     "total_items": 700,
-    "unparsed_or_ambiguous": 27,
-    "stale": 657,
-    "already_seen": 16,
+    "unparsed_or_ambiguous": 30,
+    "stale": 647,
+    "already_seen": 23,
     "undated_items": 0,
     "rejection_reasons": {
-      "no_ticker": 16,
-      "no_direction": 11
+      "no_direction": 6,
+      "no_ticker": 24
     },
     "stale_samples": [
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
         "published_at": "Tue, 08 Dec 2026 22:05:54 +0300",
-        "age_hours": 13.91,
+        "age_hours": 16.53,
         "text": "ЕК предложила включить более 60 банков и финорганизаций в 22-й пакет санкций против России Предложен запрет на импорт мазута и вакуумного газойля российского происхождения, даже если они поступают в ЕС через третьи стран"
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
         "published_at": "Tue, 08 Dec 2026 21:33:25 +0300",
-        "age_hours": 14.46,
+        "age_hours": 17.07,
         "text": "«АЛРОСА» представила первый российский голубой бриллиант Бриллиант весом 1,37 карата получил название «Вечность»..."
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
         "published_at": "Tue, 08 Dec 2026 21:20:05 +0300",
-        "age_hours": 14.68,
+        "age_hours": 17.29,
         "text": "Изменение расчета НДФЛ по вкладам замедлит рост располагаемых доходов в 2027 году, ожидают в ЦБ В следующем году будет уплачиваться налог с полученных процентов за 2026 и 2027 годы..."
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
         "published_at": "Tue, 08 Dec 2026 21:06:08 +0300",
-        "age_hours": 14.91,
+        "age_hours": 17.52,
         "text": "Рынок в зоне турбулентности на самолетных новостях На облигации и акции колоссальное давление оказывает геополитическая ситуация..."
-      },
-      {
-        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-08&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Tue, 08 Dec 2026 17:34:19 GMT",
-        "age_hours": 15.44,
-        "text": "Разбор акций Транснефть на 2027 год: возможности, дивиденды и риски (8 декабря 2026 г.) - mondiara.com Разбор акций Транснефть на 2027 год: возможности, дивиденды и риски (8 декабря 2026 г.) mondiara.com"
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
         "published_at": "Tue, 08 Dec 2026 20:33:37 +0300",
-        "age_hours": 15.45,
+        "age_hours": 18.07,
         "text": "Путин разрешил сделку с 5% акций «НИПИГАЗ» между двумя структурами Sinopec Компания Soihl Hong Kong Holding сможет купить 28 236 обыкновенных акций «НИПИгазопереработки»..."
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
         "published_at": "Tue, 08 Dec 2026 20:19:26 +0300",
-        "age_hours": 15.69,
+        "age_hours": 18.3,
         "text": "Госдума одобрила в 1 чтении введение единого преференциального режима для Дальнего Востока и Арктики Планируется создать равные условия поддержки инвесторов вне зависимости от места реализации проекта..."
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
         "published_at": "Tue, 08 Dec 2026 19:55:28 +0300",
-        "age_hours": 16.09,
+        "age_hours": 18.7,
         "text": "Отчетность «Сбера» по РСБУ за 11 месяцев и ставка ФРС – основные события 9 декабря Также закроется реестр для получения дивидендов «ЛУКОЙЛа»..."
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
         "published_at": "Tue, 08 Dec 2026 19:40:16 +0300",
-        "age_hours": 16.34,
+        "age_hours": 18.96,
         "text": "Рынок не находит сил для роста, «Самолет» второй день в лидерах падения Индекс МосБиржи вечером опускается на 0,3%..."
       },
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
         "published_at": "Tue, 08 Dec 2026 19:39:08 +0300",
-        "age_hours": 16.36,
+        "age_hours": 18.97,
         "text": "Техническая картина в акциях \"Полюса\" ухудшается Закрытие недели ниже 920 рублей откроет дорогу к снижению в зону 490–530 рублей..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Tue, 08 Dec 2026 19:19:03 +0300",
+        "age_hours": 19.31,
+        "text": "От ЦБ требуются выверенные решения по траектории ставки для замедления инфляции Как отмечает регулятор, устойчивый рост цен в России в начале 4 квартала повысился..."
       }
     ],
     "rejection_samples": [
       {
-        "reason": "no_ticker",
-        "text": "Поддержку драгметаллам оказывает коррекция индекса доллара Среднесрочная картина в золоте пока что остаётся за \"быками\"...",
-        "published_at": "Wed, 09 Dec 2026 11:45:47 +0300",
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Решение о повышении ставки ФРС уже в рынке, поэтому реакция активов будет сдержанной «Мягкий» тон итогового заявления FOMC и невысокие значения CPI снизят вероятность ужесточения ДКП в январе и марте...",
-        "published_at": "Wed, 09 Dec 2026 11:34:15 +0300",
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Ликвидная часть ФНБ будет пополнена ближе к лету В будущем фонд будет расходоваться медленнее...",
-        "published_at": "Wed, 09 Dec 2026 11:21:09 +0300",
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "НКР снизило кредитные рейтинги ТМК и его облигаций с A+.ru до A-.ru Прогноз по кредитному рейтингу изменен с негативного на неопределенный...",
-        "published_at": "Wed, 09 Dec 2026 10:58:51 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
         "reason": "no_direction",
-        "text": "\"Совкомбанк\" - рекорд не значит дивиденды - Финам \"Совкомбанк\" - рекорд не значит дивиденды Финам"
-      },
-      {
-        "reason": "no_direction",
-        "text": "Прибыль Сбербанка выросла на 17% по РСБУ за 11 месяцев - Ведомости Прибыль Сбербанка выросла на 17% по РСБУ за 11 месяцев Ведомости"
+        "text": "Аналитики SberCIB исключили \"Яндекс\" из своего топа российских акций Причина — дополнительные расходы на вычислительные мощности и сохранение масштабной инвестиционной программы..."
       },
       {
         "reason": "no_ticker",
-        "text": "Безвозмездные перечисления российского бизнеса в казну достигли 548 млрд рублей Это более чем в 300 раз выше первоначального прогноза Минфина на 2026 год...",
-        "published_at": "Wed, 09 Dec 2026 10:19:10 +0300",
+        "text": "Чистая прибыль «Роснефти» по РСБУ за 9 месяцев выросла до 134,5 млрд рублей При этом выручка сократилась до 5,97 трлн рублей...",
+        "published_at": "Wed, 09 Dec 2026 14:16:00 +0300",
         "source": "https://www.finam.ru/analysis/conews/rsspoint/"
       },
       {
         "reason": "no_ticker",
-        "text": "Прогноз по цене акций Транснефти. Наметился технический отскок к 980 - БКС Экспресс Прогноз по цене акций Транснефти. Наметился технический отскок к 980 БКС Экспресс",
-        "published_at": "Wed, 09 Dec 2026 07:12:15 GMT",
-        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-08&hl=ru&gl=RU&ceid=RU:ru"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Все указывает в пользу продолжения снижения в направлении 2200 пункта по индексу МосБиржи Затем рынок может попытаться перейти к восстановлению в рамках технической коррекции на фиксации прибыли по коротким позициям в российских акциях...",
-        "published_at": "Wed, 09 Dec 2026 10:07:42 +0300",
+        "text": "Рынок США в ожидании заседания ФРС Главные риски и триггеры для рынка сегодня...",
+        "published_at": "Wed, 09 Dec 2026 14:12:40 +0300",
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
       },
       {
         "reason": "no_ticker",
-        "text": "Золотой дебют: стоит ли брать первый выпуск «Соврудника» Золотодобывающая «дочка» ЮГК — впервые выходит на рынок облигаций с флоатером 001Р-01...",
-        "published_at": "Wed, 09 Dec 2026 10:01:47 +0300",
+        "text": "Опрошенные ЦБ аналитики повысили прогнозы по ключевой ставке и инфляции Эксперты они прогнозируют в 2027 году среднюю ключевую ставку на уровне 13,5% годовых...",
+        "published_at": "Wed, 09 Dec 2026 14:04:33 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Мосбиржа проводила дискретный аукцион по сильно растущим акциям ЛСР Бумаги застройщика росли более чем на 20%...",
+        "published_at": "Wed, 09 Dec 2026 13:58:03 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+      },
+      {
+        "reason": "no_direction",
+        "text": "Дивиденд «Сбера» могут повысить до 44,3-45 рублей на акцию Предполагаемая доходность оценивается в 15,6–16%..."
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Индекс RGBI ниже прежних минимумов Рынок недооценивает риски по госбумагам...",
+        "published_at": "Wed, 09 Dec 2026 13:10:52 +0300",
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
+      },
+      {
+        "reason": "no_direction",
+        "text": "Прогноз акций Транснефть: цели падения на 2027 год (9 декабря 2026 г.) - mondiara.com Прогноз акций Транснефть: цели падения на 2027 год (9 декабря 2026 г.) mondiara.com"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "\"Балтийский лизинг\" рискует попасть в долговую спираль Если банки начнут требовать досрочного погашения...",
+        "published_at": "Wed, 09 Dec 2026 12:50:54 +0300",
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Текущие доходности длинных ОФЗ выглядят всё интереснее Но спешить с наращиванием дюрации пока не стоит...",
+        "published_at": "Wed, 09 Dec 2026 12:11:53 +0300",
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
       }
     ]
@@ -176,8 +174,8 @@
   "processing": {
     "candidates": 0,
     "specialist_reviews_completed": 0,
-    "rejected_pending": 1,
-    "stale_pending": 1,
+    "rejected_pending": 0,
+    "stale_pending": 0,
     "undated_pending": 0,
     "open_paper_positions": 0,
     "live_orders_enabled": false
