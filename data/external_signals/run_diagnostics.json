@@ -1,131 +1,135 @@
 {
-  "timestamp_utc": "2026-12-10T09:07:39+00:00",
+  "timestamp_utc": "2026-12-10T11:37:28+00:00",
   "intake": {
     "rss_items": 700,
     "telegram_items": 0,
     "total_items": 700,
-    "unparsed_or_ambiguous": 47,
-    "stale": 628,
-    "already_seen": 25,
+    "unparsed_or_ambiguous": 45,
+    "stale": 609,
+    "already_seen": 45,
     "undated_items": 0,
     "rejection_reasons": {
-      "no_ticker": 18,
-      "no_direction": 29
+      "no_ticker": 33,
+      "no_direction": 12
     },
     "stale_samples": [
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
         "published_at": "Wed, 09 Dec 2026 21:12:37 +0300",
-        "age_hours": 14.92,
+        "age_hours": 17.41,
         "text": "Угольная компания «МелТЭК» вошла в группу ЮГК ЮГК видит долгосрочный потенциал в консолидации угольного актива..."
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
         "published_at": "Wed, 09 Dec 2026 20:29:38 +0300",
-        "age_hours": 15.63,
+        "age_hours": 18.13,
         "text": "«ЛУКОЙЛ» утянул рынок вниз Рынок отыграл утреннюю просадку, но драйверов для роста не хватает..."
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
         "published_at": "Wed, 09 Dec 2026 19:55:31 +0300",
-        "age_hours": 16.2,
+        "age_hours": 18.7,
         "text": "Владимир Путин подведет итоги года в прямом эфире – основные события 10 декабря Акции «ИКС 5» последний день торгуются с дивидендом в размере 204 рубля..."
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
         "published_at": "Wed, 09 Dec 2026 19:36:58 +0300",
-        "age_hours": 16.51,
+        "age_hours": 19.01,
         "text": "Рынок слаб, «героем дня» стали акции ЛСР с ростом на 20% Индексу МосБиржи не удается выйти в плюс на фоне дивидендного гэпа «ЛУКОЙЛа»..."
       },
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
         "published_at": "Wed, 09 Dec 2026 19:22:22 +0300",
-        "age_hours": 16.75,
+        "age_hours": 19.25,
         "text": "Российский рынок ждет важных событий Предстоящая прямая линия президента РФ способна обеспечить российские индексы краткосрочным \"бычьим\" драйвером..."
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
         "published_at": "Wed, 09 Dec 2026 19:18:22 +0300",
-        "age_hours": 16.82,
+        "age_hours": 19.32,
         "text": "Чистые покупки валюты физлицами в России упали в ноябре до 74,9 млрд рублей С начала года физические лица купили валюты на 846 млрд рублей..."
       },
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
         "published_at": "Wed, 09 Dec 2026 19:12:46 +0300",
-        "age_hours": 16.91,
+        "age_hours": 19.41,
         "text": "Российский рынок акций закрывает торги небольшим снижением На американском фондовом рынке в среду преимущественно наблюдается положительная динамика...."
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
         "published_at": "Wed, 09 Dec 2026 19:09:17 +0300",
-        "age_hours": 16.97,
+        "age_hours": 19.47,
         "text": "Розничные инвесторы в ноябре вернулись к чистым покупкам акций на российском рынке Нетто-покупки составили 23,4 млрд рублей против нетто-продаж в октябре на 9,2 млрд рублей..."
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
         "published_at": "Wed, 09 Dec 2026 19:08:50 +0300",
-        "age_hours": 16.98,
+        "age_hours": 19.48,
         "text": "Нетто-продажи валюты нефинансовыми компаниями в ноябре снизились до $20,5 млрд Объем чистых покупок валюты со стороны нефинансовых компаний также продолжил снижаться..."
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
         "published_at": "Wed, 09 Dec 2026 19:05:07 +0300",
-        "age_hours": 17.04,
+        "age_hours": 19.54,
         "text": "Инфляция в России за неделю по 7 декабря ускорилась до 0,31% Годовая инфляция на 7 декабря ускорилась до 7,52%..."
       }
     ],
     "rejection_samples": [
       {
         "reason": "no_ticker",
-        "text": "«ПРОМОМЕД» предложил экономформат терапии ожирения Компания зарегистрировала препарат Экзетта для терапии ожирения и сахарного диабета 2 типа...",
-        "published_at": "Thu, 10 Dec 2026 11:59:14 +0300",
+        "text": "Путин считает, что Россия могла бы сотрудничать с США по снабжению энергией дата-центров Россия также пошла навстречу Трампу, который попросил не ставить под внешнее управление активы Coca-Cola...",
+        "published_at": "Thu, 10 Dec 2026 14:34:01 +0300",
         "source": "https://www.finam.ru/analysis/conews/rsspoint/"
       },
       {
         "reason": "no_ticker",
-        "text": "Новак призвал в случае необходимости принимать меры на топливном рынке в ручном режиме Это необходимо для преодоления возникающих трудностей и недопущения локальных дефицитов...",
-        "published_at": "Thu, 10 Dec 2026 11:52:13 +0300",
+        "text": "Путин прогнозирует заметный рост товарооборота между Россией и Китаем По его оценкам, товарооборот в этом году составит порядка $290 млрд...",
+        "published_at": "Thu, 10 Dec 2026 14:07:23 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Почему Банк России может сохранить ставку в 14% Ставка в 14% даст регулятору время оценить, как действующие условия влияют на цены, спрос и инвестиции до следующего заседания в феврале 2027 года...",
+        "published_at": "Thu, 10 Dec 2026 14:03:19 +0300",
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Путин рассказал о ситуации с топливом По его словам, дефицит есть, но он не будет критическим...",
+        "published_at": "Thu, 10 Dec 2026 13:50:09 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Путин готов поддержать кандидатуру Эльвиры Набиуллиной на пост главы ЦБ в 2027 году Об этом он заявил в ходе прямой линии...",
+        "published_at": "Thu, 10 Dec 2026 13:35:59 +0300",
         "source": "https://www.finam.ru/analysis/conews/rsspoint/"
       },
       {
         "reason": "no_direction",
-        "text": "«Яндекс» вернул прогноз по EBITDA на 2026 год От Frankmedia - Investing.com «Яндекс» вернул прогноз по EBITDA на 2026 год От Frankmedia Investing.com"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Brent консолидируется в диапазоне $90-100 Рынок нефти зажат между рисками на Ближнем Востоке и ростом запасов в США...",
-        "published_at": "Thu, 10 Dec 2026 11:41:51 +0300",
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
+        "text": "Статистика ВТБ: спрос на автокредиты на электромобили и гибриды вырос в 7 раз - Телекомпания \"Новый век\" Статистика ВТБ: спрос на автокредиты на электромобили и гибриды вырос в 7 раз Телекомпания \"Новый век\""
       },
       {
         "reason": "no_direction",
-        "text": "Акции «Яндекса» выросли почти на 6% после возврата прогноза по EBITDA - Ведомости Акции «Яндекса» выросли почти на 6% после возврата прогноза по EBITDA Ведомости"
-      },
-      {
-        "reason": "no_direction",
-        "text": "Аналитики «Совкомбанка» призывают следить за динамикой устойчивой инфляции перед ближайшими решениями ЦБ по ставке В банке видят риск разворота цикла снижения ставки ЦБ в цикл повышения..."
+        "text": "«Яндекс» вернул прогноз по скорректированной EBITDA после атак на дата-центры / 10.12.2026 - The Bell «Яндекс» вернул прогноз по скорректированной EBITDA после атак на дата-центры / 10.12.2026 The Bell"
       },
       {
         "reason": "no_ticker",
-        "text": "\"Жесткий\" настрой ФРС не обвалил рынки Рынки отреагировали спокойно...",
-        "published_at": "Thu, 10 Dec 2026 11:35:59 +0300",
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
-      },
-      {
-        "reason": "no_direction",
-        "text": "Яндекс возобновил прогноз EBITDA на 2026 год после атак на дата-центры - Электронная газета «Век Яндекс возобновил прогноз EBITDA на 2026 год после атак на дата-центры Электронная газета «Век"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Минфин досрочно выполнил годовой план заимствований Из-за досрочного выполнения плана Минфин отменил последние аукционы ОФЗ в 2026 году...",
-        "published_at": "Thu, 10 Dec 2026 11:28:44 +0300",
+        "text": "Инфляция проверит «ястребиный» настрой ФРС Даже если инфляция окажется ниже прогнозов, это вряд ли отменит повышение ставки в начале 2027 года...",
+        "published_at": "Thu, 10 Dec 2026 13:24:17 +0300",
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
       },
       {
         "reason": "no_ticker",
-        "text": "Федрезерв сохраняет «ястребиный» настрой Глава регулятора Кевин Уорш не дал оснований рассчитывать на поддержку рынка в случае его глубокого падения...",
-        "published_at": "Thu, 10 Dec 2026 11:15:18 +0300",
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
+        "text": "Путин сообщил об экспортном потенциале зерна из России на уровне прошлого года Урожай зерна в этом году на уровне 140 млн тонн...",
+        "published_at": "Thu, 10 Dec 2026 13:23:37 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Рынок почти не двигается Как прямая линия Путина повлияет на индексы?...",
+        "published_at": "Thu, 10 Dec 2026 13:22:01 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
       }
     ]
   },
@@ -141,7 +145,7 @@
     "model": "openai/gpt-oss-20b",
     "api_key_present": false,
     "api_key_prefix_looks_like_groq": false,
-    "attempts": 4,
+    "attempts": 5,
     "successes": 0,
     "errors": [
       {
@@ -159,6 +163,10 @@
       {
         "purpose": "classification",
         "error": "RuntimeError: GROQ_API_KEY missing"
+      },
+      {
+        "purpose": "specialist_trend",
+        "error": "RuntimeError: GROQ_API_KEY missing"
       }
     ],
     "by_purpose": {
@@ -166,11 +174,16 @@
         "attempts": 4,
         "successes": 0,
         "errors": 4
+      },
+      "specialist_trend": {
+        "attempts": 1,
+        "successes": 0,
+        "errors": 1
       }
     }
   },
   "processing": {
-    "candidates": 0,
+    "candidates": 1,
     "specialist_reviews_completed": 0,
     "rejected_pending": 0,
     "stale_pending": 0,
