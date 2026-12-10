@@ -1,140 +1,130 @@
 {
-  "timestamp_utc": "2026-12-10T15:38:07+00:00",
+  "timestamp_utc": "2026-12-10T17:26:04+00:00",
   "intake": {
     "rss_items": 700,
     "telegram_items": 0,
     "total_items": 700,
-    "unparsed_or_ambiguous": 44,
-    "stale": 599,
-    "already_seen": 56,
+    "unparsed_or_ambiguous": 41,
+    "stale": 600,
+    "already_seen": 58,
     "undated_items": 0,
     "rejection_reasons": {
-      "no_ticker": 36,
-      "multiple_tickers": 2,
-      "no_direction": 6
+      "no_direction": 10,
+      "no_ticker": 29,
+      "multiple_tickers": 2
     },
     "stale_samples": [
       {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Thu, 10 Dec 2026 09:52:57 +0300",
-        "age_hours": 8.75,
-        "text": "Инвесторам стоит занять выжидательную позицию Рынок продолжит волну коррекционного восстановления..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Thu, 10 Dec 2026 09:49:43 +0300",
-        "age_hours": 8.81,
-        "text": "В декабре ожидается сохранение ставки ЦБ РФ на уровне 14% Драйверы инфляции прежние — продовольствие и топливо..."
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Thu, 10 Dec 2026 12:00:31 +0300",
+        "age_hours": 8.42,
+        "text": "Путин начал ежегодную «прямую линию» В адрес программы поступило около 2,7 млн вопросов..."
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Thu, 10 Dec 2026 09:27:53 +0300",
+        "published_at": "Thu, 10 Dec 2026 11:59:14 +0300",
+        "age_hours": 8.44,
+        "text": "«ПРОМОМЕД» предложил экономформат терапии ожирения Компания зарегистрировала препарат Экзетта для терапии ожирения и сахарного диабета 2 типа..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
+        "published_at": "Thu, 10 Dec 2026 11:52:13 +0300",
+        "age_hours": 8.56,
+        "text": "Новак призвал в случае необходимости принимать меры на топливном рынке в ручном режиме Это необходимо для преодоления возникающих трудностей и недопущения локальных дефицитов..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Thu, 10 Dec 2026 11:41:51 +0300",
+        "age_hours": 8.73,
+        "text": "Brent консолидируется в диапазоне $90-100 Рынок нефти зажат между рисками на Ближнем Востоке и ростом запасов в США..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Thu, 10 Dec 2026 11:35:59 +0300",
+        "age_hours": 8.83,
+        "text": "\"Жесткий\" настрой ФРС не обвалил рынки Рынки отреагировали спокойно..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Thu, 10 Dec 2026 11:33:11 +0300",
+        "age_hours": 8.88,
+        "text": "Инфляция снова ускорилась Ожидания по ДКП не меняем - сохранение ключевой ставки неизменной в декабре и с высокой вероятностью в феврале..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Thu, 10 Dec 2026 11:28:44 +0300",
+        "age_hours": 8.95,
+        "text": "Минфин досрочно выполнил годовой план заимствований Из-за досрочного выполнения плана Минфин отменил последние аукционы ОФЗ в 2026 году..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Thu, 10 Dec 2026 11:15:18 +0300",
         "age_hours": 9.17,
-        "text": "Российские индексы демонстрируют околонулевую динамику в ожидании прямой линии Путина К 09:25 мск индексы растут на 0,05%, а несколькими минутами ранее снижались на 0,02%..."
+        "text": "Федрезерв сохраняет «ястребиный» настрой Глава регулятора Кевин Уорш не дал оснований рассчитывать на поддержку рынка в случае его глубокого падения..."
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Thu, 10 Dec 2026 09:20:10 +0300",
-        "age_hours": 9.3,
-        "text": "«Софтлайн» ожидает рост оборота в 2027 году до 170-180 млрд рублей Компания прогнозирует рост скорректированной EBITDA в 2027 году не менее чем в 1,5 раза относительно прогноза на 2026 год..."
+        "published_at": "Thu, 10 Dec 2026 10:51:10 +0300",
+        "age_hours": 9.58,
+        "text": "Средний размер потребкредита в России снизился четвертый месяц подряд По данным НБКИ, в ноябре он опустился ниже 150 тыс. рублей впервые с начала года..."
       },
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Thu, 10 Dec 2026 09:10:36 +0300",
-        "age_hours": 9.46,
-        "text": "Облигации подводят - дефолтов стало больше Почему дефолтов стало больше и что будет дальше..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Thu, 10 Dec 2026 08:53:40 +0300",
-        "age_hours": 9.74,
-        "text": "Инфляция ускоряется, ставка под вопросом Для рынка акций это означает сохранение высоких требований к доходности, на долговом рынке длинные ОФЗ будут под давлением..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Thu, 10 Dec 2026 08:38:36 +0300",
-        "age_hours": 9.99,
-        "text": "Как будет реагировать рынок на пресс-конференцию Путина МосБиржа готовится к прямой линии..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Thu, 10 Dec 2026 08:32:29 +0300",
-        "age_hours": 10.09,
-        "text": "Обвал и паника на рынке долга Сложный период на рынке корпоративного долга..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Thu, 10 Dec 2026 08:08:29 +0300",
-        "age_hours": 10.49,
-        "text": "ФРС - дешёвых денег не будет Рынкам предстоит переоценка риска..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Wed, 09 Dec 2026 21:12:37 +0300",
-        "age_hours": 21.43,
-        "text": "Угольная компания «МелТЭК» вошла в группу ЮГК ЮГК видит долгосрочный потенциал в консолидации угольного актива..."
+        "published_at": "Thu, 10 Dec 2026 10:48:54 +0300",
+        "age_hours": 9.61,
+        "text": "Риски жестких сигналов от ЦБ растут Росстат фиксирует рост цен по всем категориям..."
       }
     ],
     "rejection_samples": [
       {
+        "reason": "no_direction",
+        "text": "Яндекс возвращает прогноз по скорректированной EBITDA на 2026 год в размере 350 млрд рублей - mondiara.com Яндекс возвращает прогноз по скорректированной EBITDA на 2026 год в размере 350 млрд рублей mondiara.com"
+      },
+      {
         "reason": "no_ticker",
-        "text": "Отказ Минфина от двух аукционов помог восстановлению котировок ОФЗ Это уменьшило существенный навес предложения новых бумаг, который выступал одним из негативных драйверов для долгового рынка...",
-        "published_at": "Thu, 10 Dec 2026 18:27:27 +0300",
+        "text": "Потребность банков в ликвидности в 2027 году вырастет до 11,8 трлн рублей В прошлом месяце спрос банков на ликвидность вырос до 6,5 трлн рублей на фоне оттока наличных...",
+        "published_at": "Thu, 10 Dec 2026 19:51:14 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+      },
+      {
+        "reason": "no_direction",
+        "text": "Индекс МосБиржи поднялся выше 2240 пунктов, подорожали бумаги \"Яндекс\"а на новостях - Интерфакс Индекс МосБиржи поднялся выше 2240 пунктов, подорожали бумаги \"Яндекс\"а на новостях Интерфакс"
+      },
+      {
+        "reason": "no_direction",
+        "text": "«Яндекс» вернул прогноз - Finversia «Яндекс» вернул прогноз Finversia"
+      },
+      {
+        "reason": "no_direction",
+        "text": "Путин помог рынку немного подрасти Также инвесторов воодушевил \"Яндекс\"..."
+      },
+      {
+        "reason": "no_direction",
+        "text": "Яндекс восстановился после атак на дата-центры, Самолет раскрыл условия реструктуризации🔥 Акции и инвестиции - Smart-Lab Яндекс восстановился после атак на дата-центры, Самолет раскрыл условия реструктуризации🔥 Акции и инвестиции Smart-Lab"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Российский рынок умеренно растёт на фоне корпоративных новостей Американские индексы снижаются из-за опасений вокруг ИИ...",
+        "published_at": "Thu, 10 Dec 2026 18:52:13 +0300",
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
       },
       {
         "reason": "no_ticker",
-        "text": "МГКЛ сменила гендиректора Полномочия Алексея Лазутина прекращены с 9 декабря...",
-        "published_at": "Thu, 10 Dec 2026 18:15:55 +0300",
+        "text": "Банк России в 2028 году рассмотрит возможность снижения цели по инфляции с нынешних 4% Под влиянием целой серии различных шоков инфляция отклонилась от цели, но это не новая норма...",
+        "published_at": "Thu, 10 Dec 2026 18:45:39 +0300",
         "source": "https://www.finam.ru/analysis/conews/rsspoint/"
       },
       {
         "reason": "no_ticker",
-        "text": "«Соллерс» прогнозирует рост продаж своих автомобилей в 2026 году примерно на 10% Инвестпрограмма компании на 2027-2028 годы составит порядка 12 млрд рублей...",
-        "published_at": "Thu, 10 Dec 2026 18:14:22 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "«Эксперт РА» понизил кредитный рейтинг «Магнита» до уровня ruAA+ Понижение рейтинга компании связано с ухудшением метрик долговой и процентной нагрузки...",
-        "published_at": "Thu, 10 Dec 2026 17:35:46 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "С чат-ботами общались 88% россиян, довольна треть: зачем сервису живые люди И почему цифровой сервис не всегда работает...",
-        "published_at": "Thu, 10 Dec 2026 17:33:45 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "ЦБ понизил официальный курс доллара на 11 декабря до 82,7717 рубля Курс евро повышен до 90,0556 рубля...",
-        "published_at": "Thu, 10 Dec 2026 17:26:05 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Риторика президента позитивного влияния на рубль не оказала Скорее всего, действующая денежно-кредитная политика будет продолжаться, о смягчении говорить пока рано...",
-        "published_at": "Thu, 10 Dec 2026 17:05:54 +0300",
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
-      },
-      {
-        "reason": "multiple_tickers",
-        "text": "«Озон Фармацевтика» в подкасте «ВТБ Моя Аналитика» - Smart-Lab «Озон Фармацевтика» в подкасте «ВТБ Моя Аналитика» Smart-Lab",
-        "published_at": "Thu, 10 Dec 2026 13:52:08 GMT",
-        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-09&hl=ru&gl=RU&ceid=RU:ru"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "В облигациях \"Самолета\" пока не видно идеи Облигации \"Самолета\" под ударом реструктуризации...",
-        "published_at": "Thu, 10 Dec 2026 16:20:36 +0300",
+        "text": "Cтоит ли брать новые флоатеры \"СИБУРа\"? На верхней границе ориентиров - да, но неодинаково...",
+        "published_at": "Thu, 10 Dec 2026 18:42:46 +0300",
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
       },
       {
         "reason": "no_ticker",
-        "text": "Международные резервы России выросли на $11 млрд за неделю - до $689,1 млрд Рост на 1,6%...",
-        "published_at": "Thu, 10 Dec 2026 16:12:43 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+        "text": "Несмотря на улучшение, общий инфляционный фон в США сохраняется При нейтральной реальной ставке 1,4% это требует несколько более высоких ставок ФРС...",
+        "published_at": "Thu, 10 Dec 2026 18:39:26 +0300",
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
       }
     ]
   },
@@ -150,7 +140,7 @@
     "model": "openai/gpt-oss-20b",
     "api_key_present": false,
     "api_key_prefix_looks_like_groq": false,
-    "attempts": 5,
+    "attempts": 4,
     "successes": 0,
     "errors": [
       {
@@ -168,10 +158,6 @@
       {
         "purpose": "classification",
         "error": "RuntimeError: GROQ_API_KEY missing"
-      },
-      {
-        "purpose": "specialist_trend",
-        "error": "RuntimeError: GROQ_API_KEY missing"
       }
     ],
     "by_purpose": {
@@ -179,11 +165,6 @@
         "attempts": 4,
         "successes": 0,
         "errors": 4
-      },
-      "specialist_trend": {
-        "attempts": 1,
-        "successes": 0,
-        "errors": 1
       }
     }
   },
