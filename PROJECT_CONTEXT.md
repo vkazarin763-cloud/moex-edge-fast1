@@ -309,3 +309,11 @@ A separate research-only change is proposed in PR #274 (`fix/moex-iss-research-c
 ## 2026-12-07 — MTF historical D1 fallback diagnosis
 
 The scheduled MTF run 47760443150 produced 18,515 completed Finam H1 bars across 44/44 symbols, but D1 failed for 44/44. Artifact inspection confirmed two independent defects: (1) the MTF workflow did not install/export the pinned MOEX CA bundle, so MOEX ISS still failed TLS; (2) Finam D1 fallback rounded a rolling 365-day start down to UTC midnight, making the exact interval exceed Finam's 365-day duration limit. A dedicated fix branch installs the already fingerprint-pinned root CA with TLS verification retained and starts the daily fallback at UTC-date minus 364 days, preserving the inclusive calendar-date coverage within the strict duration limit. This change does not resample H1, alter frozen research data, or convert raw prices to total return. Validation and real D1 retrieval remain pending CI and a new read-only run. Deposit comparison remains NOT_COMPARABLE.
+
+
+## 2026-12-12 — current-main MTF bootstrap audit and H1 artifact verification
+
+- Re-inspected the current main workflow `.github/workflows/research-agent-multi-timeframe.yml` at main SHA `557c96a4c566c01f1731b7b970174123a77d6f75`. The two curl command continuations still contain doubled backslashes. This is the exact defect documented by MTF run #42 and proposed in PR #276. PR #276 is based on old base `401148e790e32d935c0384d8623a11735c686cc7`; its fix should be re-applied on current main, not merged from its stale base.
+- The all-44 incremental H1 collector is independent of the MTF workflow. Its successful run 48841910012 uploaded artifact 16553972673. Latest snapshot contains 44/44 symbols, 17 completed bars each (748 total), with no duplicate timestamps and no OHLC consistency violations. This proves the short H1 collection path works for that snapshot only; it does not prove the MTF D1 path works.
+- The successful read-only options scan run 48866677753 produced five underlying evaluations and no signals. Its rules have no trend, spread, quote-age, volatility, open-interest or liquidity filters; it is a simple H1 breakout probe, not a validated option strategy.
+- Current comparison with deposits remains `NOT_COMPARABLE`; no dividend/ex-date or corporate-action adjustments are applied.
