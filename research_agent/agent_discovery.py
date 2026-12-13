@@ -197,6 +197,13 @@ def call_groq_discovery(
             if not isinstance(result["proposals"], list) or not isinstance(result["strategy_hypotheses"], list):
                 raise RuntimeError("Groq discovery response arrays are malformed")
             return result
+        except json.JSONDecodeError as exc:
+            if attempt < 2:
+                sleeper(1)
+                continue
+            raise RuntimeError(
+                f"Groq discovery returned malformed JSON after 3 attempts: {exc.msg}"
+            ) from None
         except urllib.error.HTTPError as exc:
             if exc.code == 429 and attempt < 2:
                 retry = 2 ** attempt
@@ -282,6 +289,13 @@ def call_openrouter_discovery(
             if not isinstance(result["proposals"], list) or not isinstance(result["strategy_hypotheses"], list):
                 raise RuntimeError("OpenRouter discovery response arrays are malformed")
             return result
+        except json.JSONDecodeError as exc:
+            if attempt < 2:
+                sleeper(1)
+                continue
+            raise RuntimeError(
+                f"OpenRouter discovery returned malformed JSON after 3 attempts: {exc.msg}"
+            ) from None
         except urllib.error.HTTPError as exc:
             if exc.code == 429 and attempt < 2:
                 retry = 2 ** attempt
