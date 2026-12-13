@@ -200,6 +200,54 @@ class AgentDiscoveryTests(unittest.TestCase):
         self.assertEqual(seen["authorization"], "Bearer test-key")
         self.assertEqual(seen["model"], "openrouter/free")
 
+    def test_openrouter_retries_malformed_model_json(self):
+        calls = []
+        payload = {"proposals": [], "strategy_hypotheses": []}
+
+        class Response:
+            def __init__(self, content):
+                self.content = content
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def read(self):
+                return json.dumps({"choices": [{"message": {"content": self.content}}]}).encode()
+
+        def opener(request, timeout):
+            calls.append(1)
+            content = '{"proposals": [' if len(calls) == 1 else json.dumps(payload)
+            return Response(content)
+
+        result = call_openrouter_discovery(
+            "probe", api_key="test-key", model="openrouter/free",
+            opener=opener, sleeper=lambda _: None,
+        )
+        self.assertEqual(result, payload)
+        self.assertEqual(len(calls), 2)
+
+    def test_openrouter_fails_cleanly_after_three_malformed_responses(self):
+        calls = []
+
+        class Response:
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def read(self):
+                return json.dumps({"choices": [{"message": {"content": '{"proposals": ['}}]}).encode()
+
+        def opener(request, timeout):
+            calls.append(1)
+            return Response()
+
+        with self.assertRaisesRegex(RuntimeError, "malformed JSON after 3 attempts"):
+            call_openrouter_discovery(
+                "probe", api_key="test-key", model="openrouter/free",
+                opener=opener, sleeper=lambda _: None,
+            )
+        self.assertEqual(len(calls), 3)
+
     def test_openrouter_failure_falls_back_to_groq_and_preserves_provider_label(self):
         calls = []
 
