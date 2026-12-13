@@ -42,7 +42,7 @@ class MultiTimeframeD1FallbackTests(unittest.TestCase):
         self.assertEqual(client.calls, [("SBER@MISX", "TIME_FRAME_D")])
         # The request must include the first calendar day's midnight stamp.
         # This is the boundary that was rejected in the 2026-12-04 batch.
-        daily_start = datetime.fromisoformat(client.call_args[0][2])
+        daily_start = datetime.fromisoformat(client.call_args[2])
         self.assertEqual(daily_start.hour, 0)
         self.assertEqual(daily_start.minute, 0)
         self.assertEqual(daily_start.utcoffset().total_seconds(), 0)
