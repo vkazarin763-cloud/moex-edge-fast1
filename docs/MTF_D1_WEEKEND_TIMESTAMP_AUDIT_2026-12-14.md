@@ -21,19 +21,28 @@ The downloaded ZIP contained the candle JSON and validation JSON. Recounting the
 
 H1 coverage is 427–431 bars per symbol; D1 coverage is 330–336 bars per symbol.
 
-**New finding:** 3,512 D1 rows have UTC timestamps falling on Saturday or Sunday. These rows have non-zero reported volume in the inspected sample (for example AFKS on 2025-12-13 and 2025-12-14). Therefore the earlier assumption that weekend rows might simply be harmless zero-volume placeholders is not supported by this artifact.
+**Observed:** 3,512 D1 rows have Saturday/Sunday UTC timestamp labels. These rows can carry non-zero volume (for example AFKS on 2025-12-13 and 2025-12-14).
 
-## Interpretation and guardrail
+## Official-calendar context
 
-This finding is not yet proof that the bars are invalid. A UTC date label is not necessarily the exchange trading-session date, and special weekend sessions may exist. Do not silently drop, relabel, or merge these rows.
+Weekend labels are not, by themselves, evidence of bad data. MOEX's official materials state that weekend trading on the equity market began on 1 March 2025. MOEX also published a 2026 weekend-session schedule: most weekends were scheduled, with explicit exceptions; weekend sessions run 09:50–19:00 Moscow time and form part of the following trading day.
 
-Before using D1 for strategy research:
+References:
+- [MOEX: weekend trading schedule for 2026](https://www.moex.com/n95564?nt=106)
+- [MOEX: 2026 trading schedule update](https://www.moex.com/n103931?nt=112)
+- [MOEX annual report: weekend trading launched on the Equity Market on 1 March 2025](https://www.moex.com/media/gosa-docx/en/04-mosbirzha-ar2025-eng.pdf#page=15)
 
-1. Map each daily bar to the exchange-local session date using the provider's documented timestamp semantics.
-2. Compare those dates against an authoritative MOEX trading calendar, including exceptional weekend sessions.
-3. Investigate why weekend-labelled rows carry volume and whether the daily candle endpoint is returning a non-standard calendar aggregation.
-4. Add regression tests for UTC-to-Moscow date boundaries and known official weekend sessions.
-5. Keep the affected D1 series marked `CALENDAR_UNVERIFIED` until reconciled.
+Therefore the correct question is not “are weekend bars invalid?” but “does each Finam D1 bar's timestamp identify the calendar date of the trading session, the following exchange trading day, or a provider aggregation boundary?” The examples from December 2025 fall after the launch of weekend equity sessions, so they cannot be rejected merely by weekday.
+
+## Required reconciliation before strategy use
+
+1. Confirm Finam's documented daily-bar timestamp convention and map it to the MOEX trading-day/session date.
+2. Compare each weekend-labelled bar with the official MOEX equity-market weekend calendar for the relevant year, including exceptions and changes.
+3. Check whether weekend sessions are represented as separate D1 bars or incorporated into the following trading day. Do not infer this from OHLCV alone.
+4. Add regression tests for UTC-to-Moscow boundaries, additional weekend sessions, and dates explicitly closed by MOEX.
+5. Keep the affected D1 series marked `CALENDAR_UNVERIFIED` until the mapping is demonstrated.
+
+Do not silently drop, relabel, or merge rows. The current structural validation (`PASS`) does not establish calendar correctness.
 
 No strategy performance calculation or deposit comparison is justified by this audit. Raw prices are not total return. Finam dividend date remains a register-closure date, not an ex-date; corporate actions and fund distributions require separate verification. Deposit comparison remains `NOT_COMPARABLE`.
 
