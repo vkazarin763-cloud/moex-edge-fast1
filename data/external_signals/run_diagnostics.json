@@ -1,92 +1,145 @@
 {
-  "timestamp_utc": "2026-12-16T03:31:52+00:00",
+  "timestamp_utc": "2026-12-16T17:49:47+00:00",
   "intake": {
     "rss_items": 700,
     "telegram_items": 0,
     "total_items": 700,
-    "unparsed_or_ambiguous": 1,
-    "stale": 691,
-    "already_seen": 8,
+    "unparsed_or_ambiguous": 44,
+    "stale": 656,
+    "already_seen": 0,
     "undated_items": 0,
     "rejection_reasons": {
-      "no_ticker": 1
+      "no_ticker": 33,
+      "no_direction": 11
     },
     "stale_samples": [
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Tue, 15 Dec 2026 22:30:10 +0300",
-        "age_hours": 8.03,
-        "text": "Дефицит бюджета по итогам 2026 года ожидается на уровне 2,7% ВВП Об этом Мишустин сообщил Путину..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Tue, 15 Dec 2026 21:11:51 +0300",
-        "age_hours": 9.33,
-        "text": "Рынок растерял оптимизм Перед заседанием ЦБ РФ индексы падают, а инвесторы фиксируют прибыль..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Tue, 15 Dec 2026 20:23:03 +0300",
-        "age_hours": 10.15,
-        "text": "\"Сегежу\" переведут из первого уровня листинга во второй Решение Мосбиржи вступит в силу 17 декабря..."
+        "published_at": "Wed, 16 Dec 2026 12:48:20 +0300",
+        "age_hours": 8.02,
+        "text": "Ценовые ожидания бизнеса в России выросли в декабре Ожидания предприятий составили 20,2 пункта..."
       },
       {
         "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-15&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Tue, 15 Dec 2026 17:20:00 GMT",
-        "age_hours": 10.2,
-        "text": "Новый топ-10 акций от ВТБ Инвестиции⁠ - Smart-Lab Новый топ-10 акций от ВТБ Инвестиции⁠ Smart-Lab"
+        "published_at": "Wed, 16 Dec 2026 09:40:16 GMT",
+        "age_hours": 8.16,
+        "text": "Информационный центр СК России - ВКонтакте Информационный центр СК России ВКонтакте"
+      },
+      {
+        "source": "https://news.google.com/rss/search?q=(%22%D0%9D%D0%BE%D1%80%D0%B8%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BD%D0%B8%D0%BA%D0%B5%D0%BB%D1%8C%22%20OR%20HeadHunter%20OR%20%22%D0%98%D0%BD%D1%82%D0%B5%D1%80%20%D0%A0%D0%90%D0%9E%22%20OR%20%D0%9B%D1%83%D0%BA%D0%BE%D0%B9%D0%BB%20OR%20%D0%9C%D0%9C%D0%9A%20OR%20%22%D0%9C%D0%B0%D1%82%D1%8C%20%D0%B8%20%D0%B4%D0%B8%D1%82%D1%8F%22%20OR%20%22%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%B1%D0%B8%D1%80%D0%B6%D0%B0%22%20OR%20%D0%9C%D0%A2%D0%A1%20OR%20%D0%9D%D0%9B%D0%9C%D0%9A%20OR%20%D0%9D%D0%BE%D0%B2%D0%B0%D1%82%D1%8D%D0%BA%20OR%20%D0%9E%D0%B7%D0%BE%D0%BD)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-15&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Wed, 16 Dec 2026 09:33:00 GMT",
+        "age_hours": 8.28,
+        "text": "Акции Озон (OZON) — котировки и график | IF - InvestFuture Акции Озон (OZON) — котировки и график | IF InvestFuture"
       },
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Tue, 15 Dec 2026 19:13:43 +0300",
-        "age_hours": 11.3,
-        "text": "Российский рынок удерживается чуть выше декабрьских минимумов Геополитический и монетарный фон пока не располагают к росту рынка..."
+        "published_at": "Wed, 16 Dec 2026 12:20:31 +0300",
+        "age_hours": 8.49,
+        "text": "Мировые фондовые рынки демонстрируют негативную динамику Российский рынок акций 16 декабря умеренно растёт..."
       },
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Tue, 15 Dec 2026 19:07:58 +0300",
-        "age_hours": 11.4,
-        "text": "Рынок снижается на фоне сохраняющейся геополитической напряженности Трамп на саммите G20 назвал Зеленского главным препятствием на пути к урегулированию конфликта..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Tue, 15 Dec 2026 19:05:45 +0300",
-        "age_hours": 11.44,
-        "text": "ЛСР совершает последний рывок Акции растут на ожиданиях делистинга..."
+        "published_at": "Wed, 16 Dec 2026 11:58:04 +0300",
+        "age_hours": 8.86,
+        "text": "Цена на золото у нижней границы восходящего канала Сможет ли металл удержать поддержку канала?..."
       },
       {
         "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
-        "published_at": "Tue, 15 Dec 2026 18:49:16 +0300",
-        "age_hours": 11.71,
-        "text": "Главным поводом для фиксации прибыли стало ожидание решения ЦБ Кроме того, у многих есть настроение зафиксировать прибыль перед новогодними праздниками..."
+        "published_at": "Wed, 16 Dec 2026 11:31:43 +0300",
+        "age_hours": 9.3,
+        "text": "Доллар торгуется у максимумов за 21 месяц Влияние на доллар оказывают \"ястребиная\" риторика ФРС и слабость ключевых валют корзины DXY..."
       },
       {
-        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-15&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Tue, 15 Dec 2026 15:35:09 GMT",
-        "age_hours": 11.95,
-        "text": "Совкомбанк: доход со счета при покупке в рассрочку (15 декабря 2026 г.) - mondiara.com Совкомбанк: доход со счета при покупке в рассрочку (15 декабря 2026 г.) mondiara.com"
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Wed, 16 Dec 2026 11:22:47 +0300",
+        "age_hours": 9.45,
+        "text": "В отчетности «Банка \"Санкт-Петербург\"» появился позитивный сигнал Банк показал рост чистого процентного дохода второй месяц подряд в годовом выражении..."
       },
       {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Tue, 15 Dec 2026 17:57:29 +0300",
-        "age_hours": 12.57,
-        "text": "По данным Росавиации, пассажиропоток российских авиакомпаний составил за январь-октябрь почти 88 млн человек Российские аэропорты в январе – октябре обслужили 175,63 млн пассажиров..."
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Wed, 16 Dec 2026 11:15:36 +0300",
+        "age_hours": 9.57,
+        "text": "Ключевая ставка 14%: зачем сейчас смотреть на флоатеры Флоатеры интересны, если не хочется фиксировать ставку на весь срок..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Wed, 16 Dec 2026 10:25:35 +0300",
+        "age_hours": 10.4,
+        "text": "Что грозит рублю в январе Счет текущих операций РФ будет ухудшаться, что будет оказывать давление на российскую валюту..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Wed, 16 Dec 2026 10:06:01 +0300",
+        "age_hours": 10.73,
+        "text": "Рынок алмазов далек от разворота, и признаков изменения тренда не видно Импорт и экспорт алмазов вновь сокращаются, негативно..."
       }
     ],
     "rejection_samples": [
       {
         "reason": "no_ticker",
-        "text": "Лавров подтвердил, что США отказались от танкеров с российским топливом По его словам, это произошло из-за закона времен Байдена...",
-        "published_at": "Tue, 15 Dec 2026 22:33:45 +0300",
+        "text": "ФАС России предупредила, что текущие цены на куриные яйца могут стать основанием для проверок При формировании отпускных цен нужно учитывать снижение стоимости зерна...",
+        "published_at": "Wed, 16 Dec 2026 20:43:47 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "В истории \"Полипласта\" - классическая ловушка агрессивного роста на заемные деньги Для держателей облигаций высокая доходность уже не компенсация за риск, а плата за неопределенность...",
+        "published_at": "Wed, 16 Dec 2026 20:02:00 +0300",
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Минэнерго России прорабатывает меры поддержки строительства новых ГЭС и ГАЭС Разработан проект о применении механизма договоров о предоставлении мощности для строительства ГЭС и ГАЭС...",
+        "published_at": "Wed, 16 Dec 2026 20:00:58 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Инфляция замедлилась до 0,25%. Поводов снижать ставку ЦБ не прибавилось Если ЦБ даст понять, что пауза затянется, длинным ОФЗ будет сложнее расти в цене...",
+        "published_at": "Wed, 16 Dec 2026 19:58:48 +0300",
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
+      },
+      {
+        "reason": "no_direction",
+        "text": "Рынок в плюсе вместе с нефтью, в лидерах префы «Сургутнефтегаза» и акции «Татнефти» Данные по инфляции не оказали существенного влияния на ход торгов..."
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Скачок цен на нефть поддержал российский рынок Статистика подтверждает высокую вероятность сохранения ключевой ставки ЦБ РФ на уровне 14%...",
+        "published_at": "Wed, 16 Dec 2026 19:36:54 +0300",
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Рынок сделал технический шаг вверх, но это не импульс, а выжидательная пауза перед пятницей Решение по ставке — ключевой спусковой крючок недели...",
+        "published_at": "Wed, 16 Dec 2026 19:29:06 +0300",
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Российский рынок акций закрывает торги ростом Поддержку рынку оказывает возобновившийся рост цен на нефть...",
+        "published_at": "Wed, 16 Dec 2026 19:22:56 +0300",
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Годовая инфляция в России на 14 декабря ускорилась до 7,78% В ноябре месячная замедлилась до 0,81%...",
+        "published_at": "Wed, 16 Dec 2026 19:20:47 +0300",
+        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
+      },
+      {
+        "reason": "no_ticker",
+        "text": "Бензин за неделю в России подорожал на 1%, дизтопливо - на 0,5% Цены продолжают разгоняться...",
+        "published_at": "Wed, 16 Dec 2026 19:10:49 +0300",
         "source": "https://www.finam.ru/analysis/conews/rsspoint/"
       }
     ]
   },
   "classification": {
-    "attempts": 0,
+    "attempts": 4,
     "inferred_long_short": 0,
     "abstentions": 0,
-    "errors": 0,
+    "errors": 4,
     "max_attempts_per_run": 4
   },
   "groq": {
@@ -94,10 +147,33 @@
     "model": "openai/gpt-oss-20b",
     "api_key_present": false,
     "api_key_prefix_looks_like_groq": false,
-    "attempts": 0,
+    "attempts": 4,
     "successes": 0,
-    "errors": [],
-    "by_purpose": {}
+    "errors": [
+      {
+        "purpose": "classification",
+        "error": "RuntimeError: GROQ_API_KEY missing"
+      },
+      {
+        "purpose": "classification",
+        "error": "RuntimeError: GROQ_API_KEY missing"
+      },
+      {
+        "purpose": "classification",
+        "error": "RuntimeError: GROQ_API_KEY missing"
+      },
+      {
+        "purpose": "classification",
+        "error": "RuntimeError: GROQ_API_KEY missing"
+      }
+    ],
+    "by_purpose": {
+      "classification": {
+        "attempts": 4,
+        "successes": 0,
+        "errors": 4
+      }
+    }
   },
   "processing": {
     "candidates": 0,
