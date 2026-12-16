@@ -1,145 +1,92 @@
 {
-  "timestamp_utc": "2026-12-15T07:25:43+00:00",
+  "timestamp_utc": "2026-12-16T03:31:52+00:00",
   "intake": {
     "rss_items": 700,
     "telegram_items": 0,
     "total_items": 700,
-    "unparsed_or_ambiguous": 19,
-    "stale": 666,
-    "already_seen": 15,
+    "unparsed_or_ambiguous": 1,
+    "stale": 691,
+    "already_seen": 8,
     "undated_items": 0,
     "rejection_reasons": {
-      "no_ticker": 17,
-      "no_direction": 2
+      "no_ticker": 1
     },
     "stale_samples": [
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Mon, 14 Dec 2026 21:50:13 +0300",
-        "age_hours": 12.59,
-        "text": "Достижение цели по инфляции в России в 2027 году потребует средней ставки 14,5%, оценили в «Сбере» Эффекты базы замедлят инфляцию, но не вернут ее к цели на уровне 4%..."
-      },
-      {
-        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-14&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Mon, 14 Dec 2026 18:32:38 GMT",
-        "age_hours": 12.88,
-        "text": "Аналитика ВТБ: в декабре рубль может удивить - Горком36 Аналитика ВТБ: в декабре рубль может удивить Горком36"
-      },
-      {
-        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-14&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Mon, 14 Dec 2026 18:29:40 GMT",
-        "age_hours": 12.93,
-        "text": "Акции ВТБ готовятся к пробою важной поддержки 54 рубля (14 декабря 2026 г.) - mondiara.com Акции ВТБ готовятся к пробою важной поддержки 54 рубля (14 декабря 2026 г.) mondiara.com"
+        "published_at": "Tue, 15 Dec 2026 22:30:10 +0300",
+        "age_hours": 8.03,
+        "text": "Дефицит бюджета по итогам 2026 года ожидается на уровне 2,7% ВВП Об этом Мишустин сообщил Путину..."
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Mon, 14 Dec 2026 21:14:51 +0300",
-        "age_hours": 13.18,
-        "text": "«Сбер» прогнозирует начало снижения ставки ЦБ в апреле, к концу 2027 года ждет 12,5% Центр макроэкономических исследований «Сбербанка» ожидает сохранения ставки 18 декабря, 12 февраля и 19 марта..."
+        "published_at": "Tue, 15 Dec 2026 21:11:51 +0300",
+        "age_hours": 9.33,
+        "text": "Рынок растерял оптимизм Перед заседанием ЦБ РФ индексы падают, а инвесторы фиксируют прибыль..."
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Mon, 14 Dec 2026 21:02:52 +0300",
-        "age_hours": 13.38,
-        "text": "Оксана Буторина назначена заместителем министра финансов России Ранее Буторина возглавляла департамент проектного финансирования и инвестиционной политики министерства..."
+        "published_at": "Tue, 15 Dec 2026 20:23:03 +0300",
+        "age_hours": 10.15,
+        "text": "\"Сегежу\" переведут из первого уровня листинга во второй Решение Мосбиржи вступит в силу 17 декабря..."
+      },
+      {
+        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-15&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Tue, 15 Dec 2026 17:20:00 GMT",
+        "age_hours": 10.2,
+        "text": "Новый топ-10 акций от ВТБ Инвестиции⁠ - Smart-Lab Новый топ-10 акций от ВТБ Инвестиции⁠ Smart-Lab"
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Tue, 15 Dec 2026 19:13:43 +0300",
+        "age_hours": 11.3,
+        "text": "Российский рынок удерживается чуть выше декабрьских минимумов Геополитический и монетарный фон пока не располагают к росту рынка..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Tue, 15 Dec 2026 19:07:58 +0300",
+        "age_hours": 11.4,
+        "text": "Рынок снижается на фоне сохраняющейся геополитической напряженности Трамп на саммите G20 назвал Зеленского главным препятствием на пути к урегулированию конфликта..."
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Mon, 14 Dec 2026 20:54:51 +0300",
-        "age_hours": 13.51,
-        "text": "Путин заявил о необходимости двигаться к мирному разрешению кризисов и конфликтов Россия готова к работе по урегулированию с Украиной, США и Европой..."
+        "published_at": "Tue, 15 Dec 2026 19:05:45 +0300",
+        "age_hours": 11.44,
+        "text": "ЛСР совершает последний рывок Акции растут на ожиданиях делистинга..."
+      },
+      {
+        "source": "https://www.finam.ru/analysis/nslent/rsspoint/",
+        "published_at": "Tue, 15 Dec 2026 18:49:16 +0300",
+        "age_hours": 11.71,
+        "text": "Главным поводом для фиксации прибыли стало ожидание решения ЦБ Кроме того, у многих есть настроение зафиксировать прибыль перед новогодними праздниками..."
+      },
+      {
+        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-15&hl=ru&gl=RU&ceid=RU:ru",
+        "published_at": "Tue, 15 Dec 2026 15:35:09 GMT",
+        "age_hours": 11.95,
+        "text": "Совкомбанк: доход со счета при покупке в рассрочку (15 декабря 2026 г.) - mondiara.com Совкомбанк: доход со счета при покупке в рассрочку (15 декабря 2026 г.) mondiara.com"
       },
       {
         "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Mon, 14 Dec 2026 20:47:38 +0300",
-        "age_hours": 13.63,
-        "text": "Россия вошла в число наиболее устойчивых экономик мира, заявил Путин По сравнению с 2022 годом российская экономика выросла на 11,4%..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Mon, 14 Dec 2026 20:44:45 +0300",
-        "age_hours": 13.68,
-        "text": "Путин заявил, что мир стоит перед фундаментальным выбором между хаосом и упорядоченным развитием Глобальная экономическая архитектура меняется под воздействием сразу нескольких основополагающих трендов..."
-      },
-      {
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/",
-        "published_at": "Mon, 14 Dec 2026 20:35:32 +0300",
-        "age_hours": 13.84,
-        "text": "От провала к росту Рынок растет в ожиданиях рождественского перемирия..."
-      },
-      {
-        "source": "https://news.google.com/rss/search?q=(%D0%A1%D0%BE%D0%B2%D0%BA%D0%BE%D0%BC%D0%B1%D0%B0%D0%BD%D0%BA%20OR%20%22%D0%A2-%D0%91%D0%B0%D0%BD%D0%BA%22%20OR%20%D0%A2%D0%B0%D1%82%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BD%D0%B5%D1%84%D1%82%D1%8C%20OR%20UGLD%20OR%20VK%20OR%20%D0%92%D0%A2%D0%91%20OR%20%22X5%20Group%22%20OR%20%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81)%20(%D0%BE%D1%82%D1%87%D0%B5%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20OR%20%D0%BF%D1%80%D0%B8%D0%B1%D1%8B%D0%BB%D1%8C%20OR%20%D1%83%D0%B1%D1%8B%D1%82%D0%BE%D0%BA%20OR%20%D0%B2%D1%8B%D1%80%D1%83%D1%87%D0%BA%D0%B0%20OR%20%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B4%D1%8B%20OR%20%D0%BF%D1%80%D0%BE%D0%B3%D0%BD%D0%BE%D0%B7%20OR%20%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20OR%20%D0%B8%D0%BD%D0%B2%D0%B5%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B8%20OR%20%D1%81%D0%B4%D0%B5%D0%BB%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE%20OR%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20%D1%81%D0%B0%D0%BD%D0%BA%D1%86%D0%B8%D0%B8%20OR%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%20OR%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20OR%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%20OR%20buyback%20OR%20guidance%20OR%20acquisition)%20after%3A2026-12-14&hl=ru&gl=RU&ceid=RU:ru",
-        "published_at": "Mon, 14 Dec 2026 17:16:00 GMT",
-        "age_hours": 14.16,
-        "text": "Прогноз цены акций Яндекс на ближайшее время (14 декабря 2026 г.) - mondiara.com Прогноз цены акций Яндекс на ближайшее время (14 декабря 2026 г.) mondiara.com"
+        "published_at": "Tue, 15 Dec 2026 17:57:29 +0300",
+        "age_hours": 12.57,
+        "text": "По данным Росавиации, пассажиропоток российских авиакомпаний составил за январь-октябрь почти 88 млн человек Российские аэропорты в январе – октябре обслужили 175,63 млн пассажиров..."
       }
     ],
     "rejection_samples": [
       {
         "reason": "no_ticker",
-        "text": "«Т-Технологии» утвердили программу buyback на 2027 год в объеме до 5% акций Программа приобретения акций не влияет на регулярные дивидендные выплаты группы...",
-        "published_at": "Tue, 15 Dec 2026 10:07:33 +0300",
+        "text": "Лавров подтвердил, что США отказались от танкеров с российским топливом По его словам, это произошло из-за закона времен Байдена...",
+        "published_at": "Tue, 15 Dec 2026 22:33:45 +0300",
         "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "«Альфа-банк» выделит «Самолету» допфинансирование в 9,1 млрд рублей на достройку проектов Банк заинтересован в том, чтобы девелопер своевремено выполнил обязательства перед дольщиками...",
-        "published_at": "Tue, 15 Dec 2026 09:58:58 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Доходности длинных ОФЗ на максимумах Давление на котировки до конца года вполне может сохраниться...",
-        "published_at": "Tue, 15 Dec 2026 09:46:00 +0300",
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Россия намерена вернуться к рыночным механизмам регулирования топливного рынка Власти планируют сохранить инструменты, которые позволяют быстро реагировать на дисбалансы спроса и предложения...",
-        "published_at": "Tue, 15 Dec 2026 09:45:22 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "no_direction",
-        "text": "Московская биржа. Отчет за 3 кв 2026 по МСФО - Smart-Lab Московская биржа. Отчет за 3 кв 2026 по МСФО Smart-Lab"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Китай демонстрирует замедление экономики В целом ситуация остается прежней - внутренний спрос слабый, кредитная активность низкая, спад в недвижимости...",
-        "published_at": "Tue, 15 Dec 2026 09:42:05 +0300",
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Новак допустил рост экономики России в 2026 году сильнее прогнозов Официальный прогноз составляет 0,6%...",
-        "published_at": "Tue, 15 Dec 2026 09:40:15 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "«АвтоВАЗ» рассчитывает увеличить объем производства на 10% по итогам 2026 года Глава концерна Соколов заявил о безубыточности «АвтоВАЗа» в последние 4 года...",
-        "published_at": "Tue, 15 Dec 2026 09:36:24 +0300",
-        "source": "https://www.finam.ru/analysis/conews/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Стоимость юаня может сместиться выше 12,5 рублей в краткосрочной перспективе Прогнозный таргет на конец года остается на уровне 12,7 рублей за юань...",
-        "published_at": "Tue, 15 Dec 2026 09:35:54 +0300",
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
-      },
-      {
-        "reason": "no_ticker",
-        "text": "Дивидендные фавориты на следующий год На рынке не так много бумаг, которые по доходности способны обогнать десятилетние ОФЗ...",
-        "published_at": "Tue, 15 Dec 2026 09:34:51 +0300",
-        "source": "https://www.finam.ru/analysis/nslent/rsspoint/"
       }
     ]
   },
   "classification": {
-    "attempts": 2,
+    "attempts": 0,
     "inferred_long_short": 0,
     "abstentions": 0,
-    "errors": 2,
+    "errors": 0,
     "max_attempts_per_run": 4
   },
   "groq": {
@@ -147,25 +94,10 @@
     "model": "openai/gpt-oss-20b",
     "api_key_present": false,
     "api_key_prefix_looks_like_groq": false,
-    "attempts": 2,
+    "attempts": 0,
     "successes": 0,
-    "errors": [
-      {
-        "purpose": "classification",
-        "error": "RuntimeError: GROQ_API_KEY missing"
-      },
-      {
-        "purpose": "classification",
-        "error": "RuntimeError: GROQ_API_KEY missing"
-      }
-    ],
-    "by_purpose": {
-      "classification": {
-        "attempts": 2,
-        "successes": 0,
-        "errors": 2
-      }
-    }
+    "errors": [],
+    "by_purpose": {}
   },
   "processing": {
     "candidates": 0,
