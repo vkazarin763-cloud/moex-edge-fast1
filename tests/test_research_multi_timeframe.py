@@ -183,6 +183,41 @@ class MultiTimeframeTests(unittest.TestCase):
             self.assertEqual(client.fetch_bars("SBER@MISX", "TIME_FRAME_M1", None, None), ["ok"])
             self.assertEqual(factory.call_count, 2)
 
+    def test_finam_client_retries_truncated_http_body(self):
+        from http.client import IncompleteRead
+
+        class FakeClient:
+            def __init__(self):
+                self.calls = 0
+            def fetch_bars(self, *args):
+                self.calls += 1
+                if self.calls == 1:
+                    raise IncompleteRead(b"partial", 100)
+                return ["complete"]
+
+        fake = FakeClient()
+        with patch("research_agent.multi_timeframe.FinamMarketDataClient.from_api_token", return_value=fake), patch("research_agent.multi_timeframe.time.sleep"):
+            client = RefreshingFinamClient("secret", "app-id")
+            self.assertEqual(client.fetch_bars("DOMRF@MISX", "TIME_FRAME_H1", None, None), ["complete"])
+        self.assertEqual(fake.calls, 2)
+
+    def test_finam_client_fails_closed_after_three_truncated_bodies(self):
+        from http.client import IncompleteRead
+
+        class FakeClient:
+            def __init__(self):
+                self.calls = 0
+            def fetch_bars(self, *args):
+                self.calls += 1
+                raise IncompleteRead(b"partial", 100)
+
+        fake = FakeClient()
+        with patch("research_agent.multi_timeframe.FinamMarketDataClient.from_api_token", return_value=fake), patch("research_agent.multi_timeframe.time.sleep"):
+            client = RefreshingFinamClient("secret", "app-id")
+            with self.assertRaisesRegex(FinamAPIError, "after 3 attempts"):
+                client.fetch_bars("DOMRF@MISX", "TIME_FRAME_H1", None, None)
+        self.assertEqual(fake.calls, 3)
+
     def test_moex_collection_reports_incomplete_bars_excluded(self):
         def moex_fetcher(ticker, start, end, *, interval, board):
             if interval == 10:
