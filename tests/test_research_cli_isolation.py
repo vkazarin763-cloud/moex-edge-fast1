@@ -55,10 +55,15 @@ class CliHoldoutIsolationTests(unittest.TestCase):
             HistoryRecord(date(2026, 11, 19), 10, 101.0, 102.0, 100.0, 101.5, 1000.0),
             HistoryRecord(date(2026, 11, 20), 10, 102.0, 103.0, 101.0, 102.5, 1000.0),
         ]
+        def fetch_history(ticker, date_from, date_till, *, board, trading_session):
+            start = date.fromisoformat(date_from)
+            end = date.fromisoformat(date_till)
+            return [row for row in history_records if start <= row.trade_date <= end]
+
         with (
             patch.object(cli, "run_experiment_lab", return_value={"status": "SHOULD_NOT_RUN"}) as experiment_lab,
             patch.object(cli, "cap_to_last_completed_moscow_date", return_value="2026-11-20"),
-            patch.object(cli, "fetch_history_records", return_value=history_records) as history_fetch,
+            patch.object(cli, "fetch_history_records", side_effect=fetch_history) as history_fetch,
             patch.object(cli, "fetch_candles", return_value=candles) as fetch,
             patch.object(cli, "candle_quality_report", return_value={"status": "TEST"}),
             patch.object(cli, "walk_forward_report", side_effect=capture_development),
@@ -85,8 +90,14 @@ class CliHoldoutIsolationTests(unittest.TestCase):
         self.assertEqual(report["experiment_lab"]["status"], "SKIPPED_NOT_REQUESTED")
         experiment_lab.assert_not_called()
         fetch.assert_called_once()
-        history_fetch.assert_called_once_with(
-            "TEST", "2023-11-19", "2026-11-20", board="TQBR"
+        self.assertEqual(
+            [(call.args[1], call.args[2]) for call in history_fetch.call_args_list],
+            [
+                ("2023-11-19", "2024-11-17"),
+                ("2024-11-18", "2025-11-17"),
+                ("2025-11-18", "2026-11-17"),
+                ("2026-11-18", "2026-11-20"),
+            ],
         )
         self.assertLessEqual(
             date.fromisoformat(fetch.call_args.args[1]),
@@ -100,9 +111,14 @@ class CliHoldoutIsolationTests(unittest.TestCase):
             HistoryRecord(date(2026, 11, 19), 10, 101.0, 102.0, 100.0, 101.5, 1000.0),
             HistoryRecord(date(2026, 11, 20), 10, 102.0, 103.0, 101.0, 102.5, 1000.0),
         ]
+        def fetch_history(ticker, date_from, date_till, *, board, trading_session):
+            start = date.fromisoformat(date_from)
+            end = date.fromisoformat(date_till)
+            return [row for row in history_records if start <= row.trade_date <= end]
+
         with (
             patch.object(cli, "cap_to_last_completed_moscow_date", return_value="2026-11-20"),
-            patch.object(cli, "fetch_history_records", return_value=history_records),
+            patch.object(cli, "fetch_history_records", side_effect=fetch_history),
             patch.object(cli, "fetch_candles", side_effect=RuntimeError("raw candles unavailable")),
             patch.object(cli, "walk_forward_report", return_value={"status": "TEST"}),
             patch.object(cli, "adversarial_cost_check", return_value={"status": "TEST"}),

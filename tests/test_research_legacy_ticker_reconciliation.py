@@ -41,9 +41,12 @@ class LegacyTickerReconciliationTests(unittest.TestCase):
         raw_candles = [pair[0] for pair in legacy_pairs + current_pairs]
         fetch_calls = []
 
-        def fetch_history(ticker, date_from, date_till, board):
-            fetch_calls.append((ticker, date_from, date_till, board))
-            return legacy_history if ticker == "TCSG" else current_history
+        def fetch_history(ticker, date_from, date_till, *, board, trading_session):
+            fetch_calls.append((ticker, date_from, date_till, board, trading_session))
+            start = date.fromisoformat(date_from)
+            end = date.fromisoformat(date_till)
+            source = legacy_history if ticker == "TCSG" else current_history
+            return [row for row in source if start <= row.trade_date <= end]
 
         with (
             patch.object(cli, "cap_to_last_completed_moscow_date", return_value="2026-11-20"),
@@ -64,8 +67,12 @@ class LegacyTickerReconciliationTests(unittest.TestCase):
         self.assertEqual(
             fetch_calls,
             [
-                ("T", "2023-11-19", "2026-11-20", "TQBR"),
-                ("TCSG", "2023-11-19", "2024-11-27", "TQBR"),
+                ("T", "2023-11-19", "2024-11-17", "TQBR", 3),
+                ("T", "2024-11-18", "2025-11-17", "TQBR", 3),
+                ("T", "2025-11-18", "2026-11-17", "TQBR", 3),
+                ("T", "2026-11-18", "2026-11-20", "TQBR", 3),
+                ("TCSG", "2023-11-19", "2024-11-17", "TQBR", 3),
+                ("TCSG", "2024-11-18", "2024-11-27", "TQBR", 3),
             ],
         )
         # T's 2026 split means pre-event candles are excluded from model input.

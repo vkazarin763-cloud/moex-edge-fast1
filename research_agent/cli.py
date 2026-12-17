@@ -40,6 +40,51 @@ def cap_to_last_completed_moscow_date(
     return min(requested_date, last_completed_date).isoformat()
 
 
+def fetch_history_records_in_chunks(
+    ticker: str, date_from: str, date_till: str, *,
+    board: str = "TQBR", chunk_days: int = 365, trading_session: int = 3,
+):
+    """Fetch long TQBR history in bounded date windows and reject overlaps.
+
+    The autonomous three-year request timed out for 42/44 symbols, while the
+    independent one-year MTF history request completed for 44/44. Keep each
+    public ISS request at no more than one calendar year and fail closed if
+    any chunk is missing, malformed, or overlapping.
+    """
+    start_date = date.fromisoformat(date_from)
+    end_date = date.fromisoformat(date_till)
+    if start_date > end_date:
+        raise ValueError("date_from must be on or before date_till")
+    if chunk_days < 1:
+        raise ValueError("chunk_days must be positive")
+
+    records = []
+    seen_dates = set()
+    cursor = start_date
+    while cursor <= end_date:
+        chunk_end = min(cursor + timedelta(days=chunk_days - 1), end_date)
+        chunk = fetch_history_records(
+            ticker, cursor.isoformat(), chunk_end.isoformat(),
+            board=board, trading_session=trading_session,
+        )
+        for record in chunk:
+            if not cursor <= record.trade_date <= chunk_end:
+                raise ValueError(
+                    f"{ticker}: MOEX ISS returned {record.trade_date} outside "
+                    f"requested chunk {cursor}..{chunk_end}"
+                )
+            if record.trade_date in seen_dates:
+                raise ValueError(
+                    f"{ticker}: duplicate TQBR date across history chunks: "
+                    f"{record.trade_date}"
+                )
+            seen_dates.add(record.trade_date)
+            records.append(record)
+        cursor = chunk_end + timedelta(days=1)
+
+    return sorted(records, key=lambda record: record.trade_date)
+
+
 MOEX_FIRST_LISTING_44 = [
     "AFKS", "AFLT", "ALRS", "BSPB", "CBOM", "CHMF", "CNRU", "DOMRF",
     "ENPG", "FLOT", "GAZP", "GMKN", "HEAD", "IRAO", "LKOH", "MAGN",
@@ -74,7 +119,7 @@ def run_universe(
     legacy_history_errors = {}
     for ticker in selected:
         try:
-            history_records_by_ticker[ticker] = fetch_history_records(
+            history_records_by_ticker[ticker] = fetch_history_records_in_chunks(
                 ticker, fetch_from, history_fetch_till, board="TQBR"
             )
         except Exception as history_exc:
@@ -84,7 +129,7 @@ def run_universe(
             legacy_till = min(history_fetch_till, "2024-11-27")
             if fetch_from <= legacy_till:
                 try:
-                    legacy_reconciliation_history_by_ticker[ticker] = fetch_history_records(
+                    legacy_reconciliation_history_by_ticker[ticker] = fetch_history_records_in_chunks(
                         "TCSG", fetch_from, legacy_till, board="TQBR"
                     )
                 except Exception as alias_exc:
