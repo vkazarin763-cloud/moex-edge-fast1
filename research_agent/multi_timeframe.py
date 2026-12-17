@@ -4,6 +4,8 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import time
+from http.client import IncompleteRead, RemoteDisconnected
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -70,17 +72,27 @@ class RefreshingFinamClient:
         self._client = FinamMarketDataClient.from_api_token(api_token, source_app_id)
 
     def fetch_bars(self, *args):
-        try:
-            return self._client.fetch_bars(*args)
-        except FinamAPIError as exc:
-            if "HTTP 401" not in str(exc):
+        refreshed = False
+        for attempt in range(3):
+            try:
+                return self._client.fetch_bars(*args)
+            except FinamAPIError as exc:
+                if "HTTP 401" in str(exc) and not refreshed:
+                    self._client = FinamMarketDataClient.from_api_token(
+                        self._api_token, self._source_app_id
+                    )
+                    refreshed = True
+                    continue
                 raise
-            # Re-authenticate once; if the retry still fails, surface the
-            # original symbol/timeframe failure to the caller.
-            self._client = FinamMarketDataClient.from_api_token(
-                self._api_token, self._source_app_id
-            )
-            return self._client.fetch_bars(*args)
+            except (IncompleteRead, RemoteDisconnected, ConnectionResetError, TimeoutError) as exc:
+                # DOMRF H1 returned a truncated HTTP body. Retry only known
+                # transient transport failures; never accept partial data.
+                if attempt >= 2:
+                    raise FinamAPIError(
+                        f"Finam transient transport failure after 3 attempts: {type(exc).__name__}"
+                    ) from None
+                time.sleep(0.5 * (2 ** attempt))
+        raise AssertionError("unreachable Finam retry state")
 
 
 FINAM_FRAME_MINUTES = {
