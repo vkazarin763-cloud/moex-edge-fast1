@@ -17,8 +17,6 @@ on:
       - "tests/test_research_mtf_scanner.py"
       - ".github/workflows/research-agent-multi-timeframe.yml"
       - ".github/workflows/research-agent-mtf-signals.yml"
-  schedule:
-    - cron: "0 5 * * 1-5"
   workflow_dispatch:
     inputs:
       tickers:

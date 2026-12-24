@@ -2,10 +2,6 @@ name: AI Virtual Agent
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 7-20 * * 1-5"   # Будни: каждый час с 10:00 до 23:00 МСК
-    - cron: "0 7-16 * * 6,0"   # Выходные: каждый час с 10:00 до 19:00 МСК
-    - cron: "0 20 * * 0"       # Воскресенье 23:00 МСК: запуск тренера
 
 permissions:
   contents: write
